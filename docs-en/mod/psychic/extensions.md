@@ -134,13 +134,4 @@ Protection integrations can cancel `SpiritAccessEvent`. For `psychic:extract_mat
 
 ## Extend with KubeJS
 
-Place callbacks in `kubejs/server_scripts/` and reference their IDs from task actions.
-
-```js title="kubejs/server_scripts/psychic.js"
-PsychicEvents.action('example:greet', event => {
-  event.setReply('Ready to help.')
-  event.success()
-})
-```
-
-Replace the greeting task's `action` with `{"type":"psychic:script","callback":"example:greet"}` to use this callback. For work that spans multiple ticks, use `psychic:script_task` and `PsychicEvents.task`. `event.tick` counts actual running ticks starting at 1. Call `event.success()` to finish. Callbacks can read `event.player`, `event.arguments`, `event.item`, `event.blockEntity`, `event.entity`, and `event.origin` as applicable. Use Saturn's KubeJS conditions in Saturn rules when scripting awakening requirements.
+Bind a script to a task by setting `action.callback` to its registered ID. The integration guide includes a complete furnace example, the event API, and a custom routing slot. [KubeJS integration](./kubejs.md)

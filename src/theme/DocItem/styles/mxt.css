@@ -1,5 +1,5 @@
 /* Songyan parchment and wooden controls, shared with the AUI theme. */
-html.dir-mod-mxt {
+html:is(.dir-mod-mxt, .dir-mod-psychic) {
   color-scheme: light;
   --ink: #3a322a;
   --ink-muted: #756553;
@@ -108,7 +108,7 @@ html.dir-mod-mxt {
   --paper-line: rgba(139, 119, 95, .03);
 }
 
-html.dir-mod-mxt[data-theme='dark'] {
+html:is(.dir-mod-mxt, .dir-mod-psychic)[data-theme='dark'] {
   color-scheme: dark;
   --ink: #e6dcc8;
   --ink-muted: #b3a28a;
@@ -202,7 +202,7 @@ html.dir-mod-mxt[data-theme='dark'] {
 }
 
 /* Docusaurus keeps its layout; Songyan supplies the document and component palette. */
-html.dir-mod-mxt {
+html:is(.dir-mod-mxt, .dir-mod-psychic) {
   --ifm-color-primary: var(--green);
   --ifm-color-primary-dark: var(--green-hover);
   --ifm-color-primary-darker: var(--green-hover);
@@ -247,35 +247,35 @@ html.dir-mod-mxt {
   --ifm-table-stripe-background: var(--surface-soft);
 }
 
-html.dir-mod-mxt body {
+html:is(.dir-mod-mxt, .dir-mod-psychic) body {
   background-image: repeating-linear-gradient(0deg, var(--paper-line) 0 1px, transparent 1px 4px);
 }
 
-html.dir-mod-mxt ::selection {
+html:is(.dir-mod-mxt, .dir-mod-psychic) ::selection {
   background: var(--selection);
   color: var(--ink-dark);
 }
 
-html.dir-mod-mxt .theme-doc-sidebar-container {
+html:is(.dir-mod-mxt, .dir-mod-psychic) .theme-doc-sidebar-container {
   background: var(--surface-soft);
   border-color: var(--edge);
 }
 
-html.dir-mod-mxt .navbar {
+html:is(.dir-mod-mxt, .dir-mod-psychic) .navbar {
   border-bottom: 1px solid var(--edge);
   box-shadow: inset 0 -3px 0 var(--paper-rim);
 }
 
-html.dir-mod-mxt .menu__link--active:not(.menu__link--sublist) {
+html:is(.dir-mod-mxt, .dir-mod-psychic) .menu__link--active:not(.menu__link--sublist) {
   box-shadow: inset 2px 0 0 var(--red);
 }
 
-html.dir-mod-mxt .table-of-contents__link--active {
+html:is(.dir-mod-mxt, .dir-mod-psychic) .table-of-contents__link--active {
   color: var(--red);
 }
 
 /* footer--dark declares its own variables, so apply the palette on the footer. */
-html.dir-mod-mxt .footer {
+html:is(.dir-mod-mxt, .dir-mod-psychic) .footer {
   --ifm-footer-background-color: var(--surface-soft);
   --ifm-footer-color: var(--ink-muted);
   --ifm-footer-title-color: var(--ink-dark);
@@ -284,30 +284,30 @@ html.dir-mod-mxt .footer {
   border-top: 1px solid var(--edge);
 }
 
-html.dir-mod-mxt .navbar__title,
-html.dir-mod-mxt .theme-doc-markdown :is(h1, h2, h3, h4, h5, h6) {
+html:is(.dir-mod-mxt, .dir-mod-psychic) .navbar__title,
+html:is(.dir-mod-mxt, .dir-mod-psychic) .theme-doc-markdown :is(h1, h2, h3, h4, h5, h6) {
   color: var(--ink-dark);
   font-family: var(--font-display);
   font-weight: 500;
   overflow-wrap: anywhere;
 }
 
-html.dir-mod-mxt .theme-doc-markdown h1 {
+html:is(.dir-mod-mxt, .dir-mod-psychic) .theme-doc-markdown h1 {
   font-size: 36px;
   line-height: 1.45;
   letter-spacing: .02em;
 }
 
-html.dir-mod-mxt .theme-doc-markdown h2 {
+html:is(.dir-mod-mxt, .dir-mod-psychic) .theme-doc-markdown h2 {
   padding-bottom: .35em;
   border-bottom: 1px solid var(--edge-light);
   font-size: 28px;
   line-height: 1.5;
 }
-html.dir-mod-mxt .theme-doc-markdown h3 { font-size: 23px; }
-html.dir-mod-mxt .theme-doc-markdown h1 code { font-family: var(--font-mono); font-size: .8em; }
+html:is(.dir-mod-mxt, .dir-mod-psychic) .theme-doc-markdown h3 { font-size: 23px; }
+html:is(.dir-mod-mxt, .dir-mod-psychic) .theme-doc-markdown h1 code { font-family: var(--font-mono); font-size: .8em; }
 
-html.dir-mod-mxt :is(.card, .pagination-nav__link) {
+html:is(.dir-mod-mxt, .dir-mod-psychic) :is(.card, .pagination-nav__link) {
   border: 1px solid var(--edge);
   border-radius: var(--radius-md);
   background: var(--canvas);
@@ -315,65 +315,65 @@ html.dir-mod-mxt :is(.card, .pagination-nav__link) {
   box-shadow: inset 0 0 0 2px var(--paper-rim), inset 0 0 0 3px var(--edge-light);
 }
 
-html.dir-mod-mxt :is(.card, .pagination-nav__link):hover {
+html:is(.dir-mod-mxt, .dir-mod-psychic) :is(.card, .pagination-nav__link):hover {
   border-color: var(--edge-hover);
 }
 
-html.dir-mod-mxt .button {
+html:is(.dir-mod-mxt, .dir-mod-psychic) .button {
   border-width: 1px;
   font-family: var(--font-body);
 }
 
-html.dir-mod-mxt .button--secondary {
+html:is(.dir-mod-mxt, .dir-mod-psychic) .button--secondary {
   --ifm-button-background-color: var(--wood);
   --ifm-button-border-color: var(--edge);
   --ifm-button-color: var(--wood-ink);
 }
 
-html.dir-mod-mxt .button--secondary:not(.button--outline):hover {
+html:is(.dir-mod-mxt, .dir-mod-psychic) .button--secondary:not(.button--outline):hover {
   background: var(--wood-hover);
   border-color: var(--edge-hover);
   box-shadow: inset 0 0 0 1px var(--gold-trim);
 }
 
-html.dir-mod-mxt .button--primary {
+html:is(.dir-mod-mxt, .dir-mod-psychic) .button--primary {
   --ifm-button-background-color: var(--green);
   --ifm-button-border-color: var(--green-shadow);
   --ifm-button-color: var(--ink-on-accent);
 }
 
-html.dir-mod-mxt .button--primary:not(.button--outline):hover {
+html:is(.dir-mod-mxt, .dir-mod-psychic) .button--primary:not(.button--outline):hover {
   background: var(--green-hover);
   border-color: var(--green-shadow);
 }
 
-html.dir-mod-mxt .button--danger {
+html:is(.dir-mod-mxt, .dir-mod-psychic) .button--danger {
   --ifm-button-background-color: var(--red);
   --ifm-button-border-color: var(--red-shadow);
   --ifm-button-color: var(--ink-on-accent);
 }
 
-html.dir-mod-mxt .button--danger:not(.button--outline):hover {
+html:is(.dir-mod-mxt, .dir-mod-psychic) .button--danger:not(.button--outline):hover {
   background: var(--red-hover);
   border-color: var(--red-shadow);
 }
 
-html.dir-mod-mxt .button:is(.button--primary, .button--secondary, .button--danger).button--outline {
+html:is(.dir-mod-mxt, .dir-mod-psychic) .button:is(.button--primary, .button--secondary, .button--danger).button--outline {
   --ifm-button-background-color: transparent;
   --ifm-button-color: var(--ifm-button-border-color);
 }
 
-html.dir-mod-mxt .button:is(.button--primary, .button--danger).button--outline:is(:hover, :active, .button--active) {
+html:is(.dir-mod-mxt, .dir-mod-psychic) .button:is(.button--primary, .button--danger).button--outline:is(:hover, :active, .button--active) {
   --ifm-button-background-color: var(--ifm-button-border-color);
   --ifm-button-color: var(--ink-on-accent);
 }
 
-html.dir-mod-mxt .button--secondary.button--outline:is(:hover, :active, .button--active) {
+html:is(.dir-mod-mxt, .dir-mod-psychic) .button--secondary.button--outline:is(:hover, :active, .button--active) {
   --ifm-button-background-color: var(--wood-hover);
   --ifm-button-color: var(--wood-ink);
 }
 
-html.dir-mod-mxt .tabs__item {
+html:is(.dir-mod-mxt, .dir-mod-psychic) .tabs__item {
   margin-inline-end: 4px;
   border: 1px solid var(--edge);
   border-bottom: 2px solid var(--edge);
@@ -381,23 +381,23 @@ html.dir-mod-mxt .tabs__item {
   font-family: var(--font-display);
 }
 
-html.dir-mod-mxt .tabs__item:hover {
+html:is(.dir-mod-mxt, .dir-mod-psychic) .tabs__item:hover {
   background: var(--wood-hover);
   box-shadow: inset 0 0 0 1px var(--gold-trim);
 }
 
-html.dir-mod-mxt .tabs__item--active {
+html:is(.dir-mod-mxt, .dir-mod-psychic) .tabs__item--active {
   border-bottom-color: var(--red);
   background: var(--selection);
 }
 
-html.dir-mod-mxt .cmd-tree ul { list-style: none; margin: 0; padding-left: 1.6em; }
-html.dir-mod-mxt .cmd-tree > ul { padding-left: 0; }
-html.dir-mod-mxt .cmd-tree li { margin: 0; padding-top: .5em; }
-html.dir-mod-mxt .cmd-tree li > p { margin: 0; }
-html.dir-mod-mxt .cmd-tree li > p + p { margin-top: .25em; }
+html:is(.dir-mod-mxt, .dir-mod-psychic) .cmd-tree ul { list-style: none; margin: 0; padding-left: 1.6em; }
+html:is(.dir-mod-mxt, .dir-mod-psychic) .cmd-tree > ul { padding-left: 0; }
+html:is(.dir-mod-mxt, .dir-mod-psychic) .cmd-tree li { margin: 0; padding-top: .5em; }
+html:is(.dir-mod-mxt, .dir-mod-psychic) .cmd-tree li > p { margin: 0; }
+html:is(.dir-mod-mxt, .dir-mod-psychic) .cmd-tree li > p + p { margin-top: .25em; }
 
-html.dir-mod-mxt .theme-doc-markdown table {
+html:is(.dir-mod-mxt, .dir-mod-psychic) .theme-doc-markdown table {
   display: block;
   width: 100%;
   max-width: 100%;
@@ -405,30 +405,30 @@ html.dir-mod-mxt .theme-doc-markdown table {
   border-radius: var(--radius-sm);
 }
 
-html.dir-mod-mxt .theme-doc-markdown th { background: var(--surface-deep); font-weight: 500; }
-html.dir-mod-mxt .theme-doc-markdown :is(th, td) { border-color: var(--edge); }
-html.dir-mod-mxt .theme-doc-markdown tr:nth-child(2n) { background: var(--surface-soft); }
-html.dir-mod-mxt .theme-doc-markdown tr:hover { background: var(--selection); }
+html:is(.dir-mod-mxt, .dir-mod-psychic) .theme-doc-markdown th { background: var(--surface-deep); font-weight: 500; }
+html:is(.dir-mod-mxt, .dir-mod-psychic) .theme-doc-markdown :is(th, td) { border-color: var(--edge); }
+html:is(.dir-mod-mxt, .dir-mod-psychic) .theme-doc-markdown tr:nth-child(2n) { background: var(--surface-soft); }
+html:is(.dir-mod-mxt, .dir-mod-psychic) .theme-doc-markdown tr:hover { background: var(--selection); }
 
-html.dir-mod-mxt .theme-code-block {
+html:is(.dir-mod-mxt, .dir-mod-psychic) .theme-code-block {
   border: 1px solid var(--edge);
   border-radius: var(--radius-sm);
 }
 
-html.dir-mod-mxt .theme-code-block pre,
-html.dir-mod-mxt .theme-code-block code {
+html:is(.dir-mod-mxt, .dir-mod-psychic) .theme-code-block pre,
+html:is(.dir-mod-mxt, .dir-mod-psychic) .theme-code-block code {
   background: var(--surface-soft);
   text-shadow: none;
 }
 
-html.dir-mod-mxt .theme-code-block [class*='codeBlockTitle'] { background: var(--surface-deep); border-color: var(--edge); }
-html.dir-mod-mxt .theme-doc-markdown > blockquote { border-color: var(--edge); background: var(--surface-soft); color: var(--ink-muted); }
-html.dir-mod-mxt .alert { color: var(--ink); border-radius: var(--radius-sm); box-shadow: none; }
-html.dir-mod-mxt .alert--info { --ifm-alert-background-color: var(--tint-blue); --ifm-alert-border-color: var(--blue); }
-html.dir-mod-mxt .alert--secondary { --ifm-alert-background-color: var(--surface-soft); --ifm-alert-border-color: var(--edge); }
-html.dir-mod-mxt .alert--success { --ifm-alert-background-color: var(--tint-green); --ifm-alert-border-color: var(--green); }
-html.dir-mod-mxt .alert--warning { --ifm-alert-background-color: var(--tint-gold); --ifm-alert-border-color: var(--warning); }
-html.dir-mod-mxt .alert--danger { --ifm-alert-background-color: var(--tint-red); --ifm-alert-border-color: var(--danger); }
+html:is(.dir-mod-mxt, .dir-mod-psychic) .theme-code-block [class*='codeBlockTitle'] { background: var(--surface-deep); border-color: var(--edge); }
+html:is(.dir-mod-mxt, .dir-mod-psychic) .theme-doc-markdown > blockquote { border-color: var(--edge); background: var(--surface-soft); color: var(--ink-muted); }
+html:is(.dir-mod-mxt, .dir-mod-psychic) .alert { color: var(--ink); border-radius: var(--radius-sm); box-shadow: none; }
+html:is(.dir-mod-mxt, .dir-mod-psychic) .alert--info { --ifm-alert-background-color: var(--tint-blue); --ifm-alert-border-color: var(--blue); }
+html:is(.dir-mod-mxt, .dir-mod-psychic) .alert--secondary { --ifm-alert-background-color: var(--surface-soft); --ifm-alert-border-color: var(--edge); }
+html:is(.dir-mod-mxt, .dir-mod-psychic) .alert--success { --ifm-alert-background-color: var(--tint-green); --ifm-alert-border-color: var(--green); }
+html:is(.dir-mod-mxt, .dir-mod-psychic) .alert--warning { --ifm-alert-background-color: var(--tint-gold); --ifm-alert-border-color: var(--warning); }
+html:is(.dir-mod-mxt, .dir-mod-psychic) .alert--danger { --ifm-alert-background-color: var(--tint-red); --ifm-alert-border-color: var(--danger); }
 
 html.dir-mod-mxt .mxt-tool-open { margin: 0 0 14px; text-align: right; }
 html.dir-mod-mxt .mxt-tool-open a {
@@ -450,7 +450,7 @@ html.dir-mod-mxt:has(.mxt-tool--standalone) [class*='docItemCol'] { max-width: 1
 html.dir-mod-mxt .mxt-bare { padding: 22px 26px 30px; }
 
 @media (max-width: 640px) {
-  html.dir-mod-mxt .theme-doc-markdown h1 { font-size: 30px; }
-  html.dir-mod-mxt .theme-doc-markdown h2 { font-size: 25px; }
+  html:is(.dir-mod-mxt, .dir-mod-psychic) .theme-doc-markdown h1 { font-size: 30px; }
+  html:is(.dir-mod-mxt, .dir-mod-psychic) .theme-doc-markdown h2 { font-size: 25px; }
   html.dir-mod-mxt .mxt-bare { padding: 12px; }
 }

@@ -46,6 +46,7 @@ The local router first looks for a structured directive. It identifies an operat
 
 - Define synonyms and concept weights in `data/<namespace>/assistant_core/routing_lexicon/`. Use `scope: "psychic:spirit_call"` and language key `en` or `zh`. A module's `trigger_words` maps task IDs to lexicon concept IDs. [Routing lexicon examples](../../library/assistant-core/text-routing.md#routing-lexicon)
 - Add phrases that populate directive fields in `data/<namespace>/assistant_core/routing_grammar/`. Use the same scope and language keys. Grammar phrases can reuse slots such as `<item>` and `<container>` across tasks.
+- Resolve a custom slot in a server script with `PsychicEvents.routingSlot`. [Routing slot example](./kubejs.md#routing-slots)
 
 Run `/reload` to apply changes to the lexicon and grammar. Reopen the world or restart the server after changing task and module registry entries.
 

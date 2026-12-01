@@ -134,13 +134,4 @@ sidebar_position: 3
 
 ## KubeJS 扩展
 
-把回调放在 `kubejs/server_scripts/`，在任务动作里引用对应的 ID。
-
-```js title="kubejs/server_scripts/psychic.js"
-PsychicEvents.action('example:greet', event => {
-  event.setReply('在，随时可以开始。')
-  event.success()
-})
-```
-
-把问候任务的 `action` 改为 `{"type":"psychic:script","callback":"example:greet"}` 即可使用此回调。持续任务使用 `psychic:script_task` 和 `PsychicEvents.task`。`event.tick` 从 1 开始，只累计实际运行的刻数，调用 `event.success()` 结束。回调可以按目标读取 `event.player`、`event.arguments`、`event.item`、`event.blockEntity`、`event.entity` 和 `event.origin`。需要用脚本判断唤醒条件时，在 Saturn 规则中使用 Saturn 的 KubeJS 条件。
+把任务的 `action.callback` 设为已注册的脚本回调 ID，即可将任务接入脚本。集成页提供完整的熔炉示例、事件接口和自定义路由槽位。[KubeJS 集成](./kubejs.md)

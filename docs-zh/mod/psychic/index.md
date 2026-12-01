@@ -35,7 +35,8 @@ sidebar_position: 0
 - 了解任务如何启动和执行。[任务概念](./concepts.md)
 - 查询默认任务、指令和蓝量消耗。[内置行为](./behaviors.md)
 - 配置名称识别、本地路由和 AI 回退。[聊天配置](./chat.md)
-- 用数据包、资源包、Java 或 KubeJS 添加伙伴和任务。[扩展指南](./extensions.md)
+- 用数据包、资源包或 Java 添加伙伴和任务。[扩展指南](./extensions.md)
+- 在服务端脚本中编写任务回调和自定义路由槽位。[KubeJS 集成](./kubejs.md)
 
 ## 从源码构建
 

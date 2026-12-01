@@ -45,6 +45,7 @@ sidebar_position: 2
 
 - 在 `data/<命名空间>/assistant_core/routing_lexicon/` 定义同义词和概念权重。使用 `scope: "psychic:spirit_call"`，语言键为 `zh` 或 `en`。模块的 `trigger_words` 把任务 ID 对应到词表中的概念 ID。[路由词表示例](../../library/assistant-core/text-routing.md#routing-lexicon)
 - 在 `data/<命名空间>/assistant_core/routing_grammar/` 添加用于填充指令字段的短语，沿用相同的作用域与语言键。语法短语可在不同任务间复用 `<item>`、`<container>` 等槽位。
+- 可以用 `PsychicEvents.routingSlot` 在服务端脚本中解析自定义槽位。[路由槽位示例](./kubejs.md#routing-slots)
 
 修改词表或语法后，用 `/reload` 应用修改。修改任务和模块注册表后，重新进入世界或重启服务端。
 

@@ -35,7 +35,8 @@ Built-in orders work offline. Servers can optionally configure an AI model for f
 - Understand what starts a task and how it runs. [Task Concepts](./concepts.md)
 - Look up default tasks, commands, and mana costs. [Built-in behaviors](./behaviors.md)
 - Configure names, local routing, and model fallback. [Chat configuration](./chat.md)
-- Add companions and tasks with data packs, resource packs, Java, or KubeJS. [Extension guide](./extensions.md)
+- Add companions and tasks with data packs, resource packs, or Java. [Extension guide](./extensions.md)
+- Write task callbacks and register custom routing slots in server scripts. [KubeJS integration](./kubejs.md)
 
 ## Build from source
 
