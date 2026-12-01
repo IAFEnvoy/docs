@@ -20,7 +20,7 @@ MiXianTu registers `mxt:aura` for aura bursts and `mxt:behavior` for contract or
 
 ## Where the twelve cells come from {#where-the-twelve-cells-come-from}
 
-Use `/wheel` to configure the main wheel. All kinds share one scrollable candidate grid, deduplicated by kind id and entry id. Abilities granted only by the current hands remain on hand pages. Armor, extension equipment, and learned abilities may be configured; aura entries must also meet their burst requirements.
+Use `/wheel` to configure the main wheel. All kinds share one scrollable candidate grid, deduplicated by kind id and entry id. Abilities granted only by the current hands remain on hand pages. Armor, extension equipment, and learned abilities may be configured. An aura can be assigned if it declares `aura_type` and its `burst_amount` is a finite positive constant or a dynamic value. The server checks use conditions and evaluates the burst amount when the player fires.
 
 `WheelEntryProvider` distinguishes configurable options from entries that can resolve saved cells. `WheelMenuProvider` supplies derived pages. See the Saturn documentation for registration examples and replacement rules.
 

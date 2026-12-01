@@ -7,7 +7,7 @@ description: 'Simulate a Cost array, then deduct in order; simulation refusals s
 
 <span id="mxtresources-whole-cost-arrays" />
 
-`MxtResources` has a single method, but it is the one that pays **several entries together**: the whole `Cost` array is simulated in order before any real deduction. Real failures only log WARN, and later fees and business effects continue without rollback or cancellation. For a single `Cost`, use [MxtCosts](./costs.md).
+`MxtResources` pays several entries together. It simulates the whole `Cost` array in order before any deduction. When a deduction fails, it logs a warning and proceeds with the later entries. [MxtCosts](./costs.md)
 
 ## Methods {#methods}
 
@@ -15,7 +15,7 @@ description: 'Simulate a Cost array, then deduct in order; simulation refusals s
 | --- | --- | --- | --- |
 | `consume(entity, costs)` | a living entity, `Cost[]` | `Result<Map<Identifier, Double>>` | Diagnoses duplicate targets, then simulates and deducts in array order without merging or reordering. Simulation refusals deduct nothing; real failures only warn and continue. |
 
-`costs` is the **unified `Cost` array**: all five shapes can be written directly, and the older `{"id": ..., "amount": ...}` shorthand still works (it is read as `saturn:resource`). The payer has to be a **living entity** — it does not have to be a player, but `mxt:item` (which needs a player's inventory) and `mxt:js` (which needs a player) are unpayable for a non-player payer. An entry that cannot be decoded fails the call rather than being dropped silently.
+`costs` is the **unified `Cost` array**: all five shapes can be written directly, and the older `{"id": ..., "amount": ...}` shorthand still works (it is read as `saturn:resource`). The payer has to be a **living entity** — it does not have to be a player, but `saturn:item` (which needs a player's inventory) and `saturn:js` (which needs a player) are unpayable for a non-player payer. An entry that cannot be decoded fails the call rather than being dropped silently.
 
 ```js
 const result = MxtResources.consume(player, [
@@ -27,11 +27,21 @@ if (result.getFailure().isEmpty()) {
   console.info(`Deducted: ${result.getData().orElse({})}`)
 } else {
   const failure = result.getFailure().get()
-  console.warn(`Could not pay: ${failure.resource().orElse(failure.name())}`)
+  console.warn(`Payment refused: ${failure.name()}`)
 }
 ```
 
-The return value is a `Result<Map<Identifier, Double>>`: `getData()` is the table of what was really deducted (non-empty only on success) and `getFailure()` is the reason for a refusal, whose `resource()` names the resource that ran short. Client calls, invalid formulas and simulation refusals leave `getFailure()` non-empty. Once simulation passes and real attempts finish, success is returned without promising full collection. `getData()` totals only known actual resource spending; it excludes items, pool aura and unknown amounts inside scripts.
+`getData()` totals known numeric debits. The call succeeds once preflight passes and deduction attempts finish, including when some deductions fail. If preflight fails, `getFailure()` returns the reason. To read the resource ID when available, use `getFailure().flatMap(failure => failure.resource())`.
+
+## Saturn Detailed Payment Methods
+
+Use `SaturnResources.consumeDetailed` to read the full payment result.
+
+| Method | Parameters | Return value | Description |
+| --- | --- | --- | --- |
+| `consumeDetailed(entity, costs)` | a living entity, `Cost[]` | `Result<Settlement>` | Runs one payment and reports known debits and deduction issues. |
+
+On a successful `consumeDetailed` call, `resources()` totals the known account debits, `debits()` lists known deductions, and `issues()` lists deduction problems in execution order. Each issue provides `target()` and `failure()`. A failed preflight returns its reason from `getFailure()`. Call only `consumeDetailed` when you need this information, as each call starts a payment.
 
 ## Related {#related}
 

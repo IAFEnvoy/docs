@@ -66,4 +66,4 @@ hide_table_of_contents: true
 ]
 ```
 
-数据包不能向固有注册表**新增 `type`**，只能选已注册的；`mxt:js` 是其中唯一能把行为交给脚本的类型，它的 `mxt:js` 字段与注册方法见[类型参考总览](../types/index.md)。
+数据包不能向固有注册表**新增 `type`**，只能选已注册的；`saturn:js` 是其中唯一能把行为交给脚本的类型，它的 `saturn:js` 字段与注册方法见[类型参考总览](../types/index.md)。

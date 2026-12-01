@@ -236,14 +236,16 @@ Each envelope independently carries its schema, known/missing state, origin, and
 
 ## Default screen and integration boundaries
 
-Client-side calls only:
+Use the screen factory on the client.
 
 ```java
 minecraft.setScreen(PlayerInformationScreens.create(parent, view));
 minecraft.setScreen(PlayerInformationScreens.create(parent, view, group));
 ```
 
-The default screen displays the generic text rows, lists, item slot text, and tables of the supplied snapshot, with scrolling and tooltips. `InformationText` provides the same text projection, and AUI/cards can also render typed `InformationValue` directly.
+`PlayerInformationScreens.create` returns a `Screen`. It selects the ApricityUI implementation with the Ore UI theme when ApricityUI is installed on the client. Clients without ApricityUI use the Minecraft screen. Recompile integrations built against a factory overload that returned `PlayerInformationScreen`. The `PlayerInformationScreen` constructors still open the Minecraft implementation directly.
+
+Both implementations display text rows, lists, item slot text, and tables from the supplied snapshot, with scrolling and tooltips. They share the text projection in `InformationText`. Custom screens and cards can also render typed `InformationValue` directly.
 
 The screen's `selectedGroups` uses a Set, and an empty set means all groups and ungrouped rows are shown; `PlayerInformationScreens.create(..., context, groups)` follows the same convention. When the collector `PlayerInformation.collect(..., groups)` is called directly, an empty set still means no rows are collected.
 
@@ -263,7 +265,7 @@ Both `/information query <target> [<group>]` and `/information gui <target> [<gr
 
 `target` is a player name, UUID, or single-entity selector; omitting `group` collects all rows, providing a group filters by ID, and group suggestions complete IDs from the current world's Group registry. Non-player entities only yield the data they support, and the rest is displayed according to the existing missing-data policy. Both modes resolve entities on the spot, share the `PlayerInformation` collection path, and return the number of logical rows. An unknown group produces an explicit error, and an empty group shows "No information". Prompts and built-in rows both use translation keys, and clients display them in their own language.
 
-`query` uses `InformationText` to output titles, text rows, and tables, and replies only to the executor; it is usable from the console. `gui` requires a player executor and sends only the evaluated document and group selection to the executor through `network.payload.InformationGuiS2CPayload` (`saturn:information_gui`), then opens `PlayerInformationScreen`. The payload uses the registry-aware stream encoding of `InformationDocument.CODEC`, preserving Component styles, tooltips, and groups; when querying by group, the screen also shows only that group. This entry point does not send the raw entity snapshot, store archives, or auto-refresh; when the transfer size limit is exceeded, it prompts the user to view by group. Both client and server need to support this payload. Network registration is done uniformly in the `RegisterPayloadHandlersEvent` subscription of `network.NetworkManager`; dedicated servers only register the payload type and Codec, and clients route through `MainThreadPayloadHandler` to `ClientNetworkHandler` to open the screen. Payloads only define data and codecs; they do not register themselves or handle screens.
+`query` uses `InformationText` to output titles, text rows, and tables, and replies only to the executor; it is usable from the console. `gui` requires a player executor and sends only the evaluated document and group selection to the executor through `network.payload.InformationGuiS2CPayload` (`saturn:information_gui`). The client's `PlayerInformationScreens` factory selects the screen. The payload uses the registry-aware stream encoding of `InformationDocument.CODEC`, preserving Component styles, tooltips, and groups; when querying by group, the screen also shows only that group. This entry point does not send the raw entity snapshot, store archives, or auto-refresh; when the transfer size limit is exceeded, it prompts the user to view by group. Both client and server need to support this payload. Network registration is done uniformly in the `RegisterPayloadHandlersEvent` subscription of `network.NetworkManager`; dedicated servers only register the payload type and Codec, and clients route through `MainThreadPayloadHandler` to `ClientNetworkHandler` to open the screen. Payloads only define data and codecs; they do not register themselves or handle screens.
 
 ## Legacy API and data migration
 

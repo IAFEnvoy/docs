@@ -5,6 +5,12 @@ sidebar_position: 1
 
 安装与 Minecraft 26.1.2 匹配的 NeoForge 和 Saturn JAR。依赖 Saturn 的玩法模组通常需要客户端与服务端同时安装。Saturn 的 exp4j 公式库已经包含在 JAR 内，不必另装；KubeJS 可选。
 
+客户端可选安装 ApricityUI 1.2.9 或更新版本。安装后，Saturn 的轮盘、轮盘配置和信息界面会自动切换到 ApricityUI。信息界面使用 Ore UI 主题。
+
+安装 Jupiter 后，可在「模组 → Saturn → 配置」中调整轮盘、资源条和本地指令别名。界面会保存到 `config/saturn-client.toml` 和 `config/saturn-common.toml`。本地指令别名重新进入世界后生效。独立服务端的指令别名需编辑服务端的 `config/saturn-common.toml`，重启后生效。[Jupiter 文档](../jupiter/index.md)
+
+Jupiter 2.4.2 要求 NeoForge 多人连接的两端都有匹配的网络通道。客户端使用该版本时，独立服也需安装。
+
 ## 定义文件与类型对象
 
 Saturn 有两种注册表：

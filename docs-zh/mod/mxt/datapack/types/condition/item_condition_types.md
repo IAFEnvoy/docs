@@ -59,7 +59,7 @@ description: 模组注册的所有内置物品条件类型，以及每种类型�
 | --- | --- | --- |
 | `mxt:always` | — | 始终通过。 |
 | `mxt:never` | — | 始终失败。 |
-| `mxt:js` | `id`、`params?` | 调用通过 KubeJS 桥接注册的物品条件处理器。 |
+| `saturn:js` | `id`、`params?` | 调用通过 KubeJS 桥接注册的物品条件处理器。 |
 | `mxt:and` | `conditions` | 所有嵌套物品条件都通过时通过。 |
 | `mxt:or` | `conditions` | 至少有一个嵌套物品条件通过时通过。 |
 | `mxt:not` | `condition` | 对嵌套物品条件取反。 |
@@ -67,13 +67,13 @@ description: 模组注册的所有内置物品条件类型，以及每种类型�
 
 | 字段 | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
-| `id` | String | **必填** | `mxt:js` 的处理器 id，写给 `MxtConditions.item(id, callback)` 的那个 id。 |
+| `id` | String | **必填** | `saturn:js` 的处理器 id，写给 `MxtConditions.item(id, callback)` 的那个 id。 |
 | `params` | JSON 对象 | `{}` | 透传给处理器的参数，处理器原样收到。 |
 | `conditions` | 物品条件数组 | **必填** | `mxt:and` / `mxt:or` 的嵌套条件。 |
 | `condition` | 物品条件 | **必填** | `mxt:not` 的嵌套条件。 |
 | `chance` | Double | **必填** | 通过的概率，取值 `0` 到 `1`；超出范围在加载期报错。 |
 
-`mxt:js` 的处理器未注册、或回调抛异常，都算不通过。`mxt:chance` 取 `0` 永远不通过、取 `1` 永远通过。数组简写和 `mxt:and` 是同一件事，嵌套几层都行。
+`saturn:js` 的处理器未注册、或回调抛异常，都算不通过。`mxt:chance` 取 `0` 永远不通过、取 `1` 永远通过。数组简写和 `mxt:and` 是同一件事，嵌套几层都行。
 
 `mxt:always` 与 `mxt:never` 没有字段，`{"type": "mxt:always"}` 就是整个条件。可选条件字段不写时等于 `mxt:always`。
 

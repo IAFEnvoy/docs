@@ -49,7 +49,7 @@ Anywhere a bi-entity condition is wanted, an array of conditions is accepted too
 
 The array shorthand only works where a condition itself is expected: inside the `conditions` of `mxt:and` and `mxt:or`, every entry still has to be a condition object, not another array.
 
-Seven types — `mxt:always`, `mxt:never`, `mxt:js`, `mxt:and`, `mxt:or`, `mxt:not` and `mxt:chance` — do not look at the entities at all; they answer with a constant, call a script, or combine other conditions. Every other type looks at the actor and target it is handed.
+Seven types — `mxt:always`, `mxt:never`, `saturn:js`, `mxt:and`, `mxt:or`, `mxt:not` and `mxt:chance` — do not look at the entities at all; they answer with a constant, call a script, or combine other conditions. Every other type looks at the actor and target it is handed.
 
 :::info Directed and Undirected Use
 Most bi-entity conditions tell the actor from the target, so swapping the two entities changes the result. `mxt:undirected` runs a nested condition once in each direction and passes when either one holds; `mxt:mutual` is its counterpart and passes only when **both** directions hold — that is what "the two of them are friends with each other" is written as. `mxt:both` / `mxt:either` deliberately apply the same entity condition to both ends. Nested entity checks use the [entity condition types](./entity_condition_types.md).

@@ -80,9 +80,9 @@ MiXianTu 是 [Saturn](../../../../library/saturn/index.md) 的扩展：行为、
 
 ## 交给脚本的类型 {#交给脚本的类型}
 
-除个别例外，每一族都预注册了一个 `mxt:js` 类型，它也是唯一能把行为交给脚本的类型。脚本在 `kubejs/server_scripts/` 里注册回调用它，数据包按 `id` 引用：
+下表的类型族由 Saturn 在安装 KubeJS 时登记 `saturn:js`。脚本在 `kubejs/server_scripts/` 注册回调，数据包通过 `id` 引用。MiXianTu 仍为这些类型提供 `mxt:js` 兼容别名。
 
-| 分派 | `mxt:js` 的字段 | 注册方法 |
+| 分派 | `saturn:js` 的字段 | 注册方法 |
 | --- | --- | --- |
 | 实体 / 双实体 / 方块 / 物品行为 | `id`、`params` | `MxtActions.entity` / `biEntity` / `block` / `item` |
 | 实体 / 双实体 / 方块 / 物品 / 伤害条件 | `id`、`params` | `MxtConditions.entity` / `biEntity` / `block` / `item` / `damage` |
@@ -91,11 +91,10 @@ MiXianTu 是 [Saturn](../../../../library/saturn/index.md) 的扩展：行为、
 | 消耗 | `id`、`params` | `MxtCosts.register` |
 | 触发器 | `signal`、`id`、`params` | `MxtTriggers.matcher` |
 | 技能目标选择器 | `id`、`params` | `MxtAbilities.selector` |
-| 原版战利品条件 / 函数 | `id`、`params` | `MxtLoot.condition` / `MxtLoot.function` |
 
-`mxt:js` 的触发器要多写一个 `signal`：运行时要按信号分层派发。回调都在服务端跑。回调缺失或抛异常时各自退化成安全值（行为什么也不做、条件为假、数值为 `0`、消耗无法支付、触发器不匹配、选择器选不出实体），并记一条警告。
+`saturn:js` 的触发器要多写一个 `signal`：运行时要按信号分层派发。回调都在服务端跑。回调缺失或抛异常时各自退化成安全值（行为什么也不做、条件为假、数值为 `0`、消耗无法支付、触发器不匹配、选择器选不出实体），并记一条警告。
 
-`Trigger` 之所以要 `signal`，是因为运行时按「信号 → 所有者 → 订阅」分层索引派发。除 `Cost` 之外，回调都能获取本次派发的公式上下文；`Cost` 只用玩家求值，所以它的上下文仅由该玩家构建、不含事件载荷。战利品条件与函数写在原版战利品表里（`condition` / `function` 两个分派键），同样只在服务端生成战利品时执行。
+`Trigger` 之所以要 `signal`，是因为运行时按「信号 → 所有者 → 订阅」分层索引派发。除 `Cost` 之外，回调都能获取本次派发的公式上下文；`Cost` 只用玩家求值，所以它的上下文仅由该玩家构建、不含事件载荷
 
 ## 相关 {#相关}
 

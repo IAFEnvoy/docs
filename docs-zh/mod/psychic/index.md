@@ -4,25 +4,41 @@ description: 在 Minecraft 唤醒工具、武器和机器，通过聊天向伙�
 sidebar_position: 0
 ---
 
-万物通灵（Psychic，暂定译名）让剑、工具和机器通灵成为伙伴。工具可以待在背上、在身旁悬停，或者飞出去工作。通灵熔炉可以从容器取料、烧炼，再把产物送回去。你可以给多个伙伴命名，在 Minecraft 聊天栏里点名下达指令。
+万物通灵可以唤醒你的工具、武器和机器，让它们成为伙伴。给伙伴取个名字，就能在 Minecraft 聊天栏里点名，让它去挖矿、取料或照看工坊。
+
+- **随身飞行和战斗。** 手持自己的通灵工具时按 **Q**，它会飞到身旁悬停。你也可以让它自由飞行，或召回背上。通灵剑能协击、护主，还能带回自己击杀生物后的掉落物。
+- **指挥工具和机器干活。** 让镐去挖方块，向箱子索取物资，或在聊天栏指挥钟敲响。熔炉可以自行取料、补充燃料，还能持续检查附近的木桶，把新放入的粗铁烧成铁锭后放回来源木桶。
+- **工作与成长。** 飞行和工作会消耗蓝量，蓝量随时间恢复。部分任务会奖励经验，升级能提高蓝量上限和恢复速度。
+
+## 安装
 
 | 项目 | 版本 |
 | --- | --- |
 | Minecraft | 26.1.2 |
 | NeoForge | 26.1.2.129 或更新的 26.1.2 构建 |
-| 万物通灵 | 1.0.0 |
-| Assistant Core | 1.0-beta.1，随万物通灵打包 |
-| Saturn | 1.4-beta.1 |
+| 万物通灵 | 1.0-beta.1 |
+| Saturn | 1.4-beta.1 或更新版本 |
 | Jupiter | 2.4.2 或更新版本 |
 | Java | 25 |
-| KubeJS | 可选，编写脚本时使用 26.1.2-8.0.8。 |
+| KubeJS | 可选，用于编写脚本。项目构建使用 26.1.2-8.0.8。 |
+| Jade | 可选，用于显示伙伴名称和蓝量条。 |
 
-在客户端和服务端的 `mods/` 放入万物通灵、Saturn 和 Jupiter 的 JAR。NeoForge 会从万物通灵的 JAR 内加载 Assistant Core。
+在客户端和服务端的 `mods/` 中安装万物通灵、Saturn 和 Jupiter。万物通灵已内置 Assistant Core。安装 Jade 后，看向飞行伙伴或通灵方块，即可在提示框查看名字和蓝量。
 
-从源码构建时，先运行 `git submodule update --init --recursive`，再运行 `./gradlew build`。打包后的万物通灵 JAR 位于 `build/libs/`。
+## 快速上手
 
-- 唤醒、命名并指挥你的第一个伙伴。[玩家指南](./play.md)
-- 配置物资词表、离线路由及 AI 回退。[聊天配置](./chat.md)
-- 用数据包、资源包、Java 或 KubeJS 添加伙伴和 Task。[扩展指南](./extensions.md)
+管理员手持支持通灵的物品，执行 `/psychic awaken`，或看向支持通灵的方块，执行 `/psychic awaken block`。只有主人可以给伙伴下令。整合包可以通过 Saturn 配置自己的生存模式唤醒规则。
+
+内置指令支持离线使用。服务端也可以选配 AI 模型，用于自由聊天和本地无法解析的指令。
+
+- 唤醒第一个伙伴并试用内置指令。[玩家指南](./play.md)
+- 了解任务如何启动和执行。[任务概念](./concepts.md)
+- 查询默认任务、指令和蓝量消耗。[内置行为](./behaviors.md)
+- 配置名称识别、本地路由和 AI 回退。[聊天配置](./chat.md)
+- 用数据包、资源包、Java 或 KubeJS 添加伙伴和任务。[扩展指南](./extensions.md)
+
+## 从源码构建
+
+克隆源码时使用 `--recurse-submodules`，已有源码可运行 `git submodule update --init --recursive`。使用 Java 25 运行 `./gradlew build`，打包后的 JAR 位于 `build/libs/`。可以用 `./gradlew runTestClient` 或 `./gradlew runTestServer` 在开发环境加载单独的 `psychic_test` 测试模组及其示例数据包。
 
 [Assistant Core](../../library/assistant-core/index.md) · [Saturn](../../library/saturn/index.md) · [Jupiter](../../library/jupiter/index.md)

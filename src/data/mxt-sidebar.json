@@ -911,11 +911,6 @@
             "en": "MxtTriggers"
           },
           {
-            "page": "kubejs/api/loot",
-            "zh": "MxtLoot",
-            "en": "MxtLoot"
-          },
-          {
             "page": "kubejs/api/events",
             "zh": "MxtEvents",
             "en": "MxtEvents"
@@ -961,6 +956,11 @@
               "en": "Aura Storage"
             },
             "items": [
+              {
+                "page": "java/interfaces/aura/aura-handler",
+                "zh": "AuraHandler",
+                "en": "AuraHandler"
+              },
               {
                 "page": "java/interfaces/aura/aura-access",
                 "zh": "AuraAccess",

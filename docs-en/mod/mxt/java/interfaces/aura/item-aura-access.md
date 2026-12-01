@@ -6,7 +6,7 @@ title: ItemAuraAccess
 
 <span id="itemauraaccess" />
 
-The item aura transfer contract. Capacities and transferred amounts are `double` values for the entire stack, including fractions; item counts, slots and durability remain integral. Modes and remainders follow [AuraAccess](./aura-access.md).
+The item aura transfer contract. Capacities and transferred amounts are `double` values for the entire stack, including fractions. Item counts, slots and durability remain integral.
 
 | Member | Meaning |
 | --- | --- |

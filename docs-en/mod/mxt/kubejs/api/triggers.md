@@ -1,6 +1,6 @@
 ---
 title: 'MxtTriggers: Trigger Signals'
-description: Register mxt:js trigger matchers, publish custom signals and subscribe scripts to them; subscriptions live in runtime memory only.
+description: Register saturn:js trigger matchers, publish custom signals and subscribe scripts to them; subscriptions live in runtime memory only.
 ---
 
 # `MxtTriggers`: Trigger Signals
@@ -13,7 +13,7 @@ A trigger signal is the notification a data pack ability waits for, for example 
 
 | Method | Parameters | Return value | Description |
 | --- | --- | --- | --- |
-| `matcher(id, callback)` | Callback ID, `(signal, params, context) => boolean` | `void` | Registers a datapack trigger matcher (`mxt:js`). |
+| `matcher(id, callback)` | Callback ID, `(signal, params, context) => boolean` | `void` | Registers a datapack trigger matcher (`saturn:js`). |
 | `publish(entity, signal, values)` | `Entity`, namespaced signal ID, `object` or `null` | `boolean` | Publishes a server-authoritative signal for that entity; `false` when the entity is on the client. |
 | `subscribe(entity, signal, key, callback)` | `Entity`, signal ID, a stable key, `(signal: TriggerSignal) => void` | `boolean` | Registers a runtime subscription for that entity. |
 | `subscribeOnce(entity, signal, key, callback)` | Same | `boolean` | Registers a subscription that removes itself after the first matching signal. |
@@ -21,9 +21,9 @@ A trigger signal is the notification a data pack ability waits for, for example 
 | `has(entity, key)` | `Entity`, the key used at registration | `boolean` | Whether that subscription exists right now. |
 | `subscriptions(entity)` | `Entity` | `number` | How many script subscriptions the entity currently has. |
 
-## The Data Pack Side: `mxt:js` Matchers {#the-data-pack-side-mxt-js-matchers}
+## The Data Pack Side: `saturn:js` Matchers {#the-data-pack-side-mxt-js-matchers}
 
-`matcher` is the data pack side of the same mechanism: a `mxt:js` trigger declares the signal it listens to and lets a callback decide whether it fires. It is how an ability or a breakthrough condition waits for a custom signal id, which the built-in `mxt:tick`-style matchers cannot express:
+`matcher` is the data pack side of the same mechanism: a `saturn:js` trigger declares the signal it listens to and lets a callback decide whether it fires. It is how an ability or a breakthrough condition waits for a custom signal id, which the built-in `mxt:tick`-style matchers cannot express:
 
 ```js
 MxtTriggers.matcher('example:on_pill', (signal, params, context) => {

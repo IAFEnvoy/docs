@@ -37,7 +37,7 @@ Like every other datapack registry this one is read **while the world loads**, s
 | `blocks` | Block entries | **required, must not be empty** | Which blocks this definition claims: one block id, a `#`-prefixed block tag, or an array of them. |
 | `max_temperature` | Double | **required** | The highest temperature this block can give the furnace; finite and greater than `0`. |
 | `heating_per_tick` | Double | **required** | How many degrees it adds every tick; finite and greater than `0`. |
-| `priority` | Integer | `0` | Order between several definitions hitting one block: the larger number wins, and **a tie falls back to registry order**. |
+| `priority` | Integer | `0` | Order between several definitions hitting one block: the larger number wins, and ties use ascending ID path, then ascending namespace. |
 
 `data/example/mxt/heat_source/fire.json`:
 
@@ -49,7 +49,7 @@ Like every other datapack registry this one is read **while the world loads**, s
 }
 ```
 
-When several definitions hit one block only one of them is used: `priority` decides first and the larger number wins; only on a tie does it fall back to registry order. The numbers are never added together.
+When several definitions hit one block only one of them is used: `priority` decides first and the larger number wins; ties are resolved by the entry ID. Only the selected entry provides temperatures.
 
 ## Where the Heat Cell Is {#where-the-heat-cell-is}
 

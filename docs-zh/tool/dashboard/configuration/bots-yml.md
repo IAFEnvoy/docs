@@ -38,6 +38,7 @@ QQ 事件固定通过 **WebSocket** 接收，无需设置 `webhook_url` 或回�
 | `dashboard_url` | string | `""` | 可选的看板外部 HTTP(S) 地址，用于生成无需登录的最终报告分享链接；不能含凭据、查询参数或片段 |
 | `providers` | object | QQ 默认关闭 | 平台配置，目前支持 `qq` |
 | `targets` | array | `[]` | 固定接收目标；可留空，之后通过网站绑定群聊 |
+| `subscriptions` | array | `[]` | 按目标限定推送仓库，支持完整仓库名和正则；无规则的目标接收全部仓库 |
 
 ## providers.qq
 
@@ -74,6 +75,42 @@ targets:
 群聊推荐采用[网站一次性码绑定](../features/bot-notifications.md)，无需手动获取 OpenID。固定目标与网站绑定并存；网页解绑不移除配置文件中的目标。添加目标只接收之后的通知，不补发历史内容。
 
 群主仍需在手机 QQ 的机器人**群消息设置**中允许主动推送；配置目标或绑定成功不会自动获得该权限。
+
+## 按群配置仓库订阅
+
+`subscriptions` 同时筛选新增 Issue 和预处理报告摘要，适用于网站绑定的群和固定 `targets`。先完成群绑定，或将群加入 `targets`；订阅规则本身不会创建接收目标。
+
+```yaml
+subscriptions:
+  - provider: qq
+    type: group
+    id: "GROUP_A_OPENID"
+    repos:
+      - "IAFEnvoy/IceAndFire-CE"
+      - 'regex:IAFEnvoy/Re-Avaritia.*'
+  - provider: qq
+    type: group
+    id: "GROUP_B_OPENID"
+    repos:
+      - 'regex:IAFEnvoy/.*'
+  - provider: qq
+    type: group
+    id: "PAUSED_GROUP_OPENID"
+    repos: []
+```
+
+| 字段或写法 | 行为 |
+| --- | --- |
+| `provider`、`type`、`id` | 精确标识一个目标；群 `id` 是 OpenID，可从登录后的 Agent → 设置 → 群绑定列表复制 |
+| `repos: ["owner/repo"]` | 仅接收该仓库，名称不区分大小写 |
+| `repos: ['regex:Owner/Repo.*']` | Go 正则，不区分大小写，匹配整个 `owner/repo` |
+| `repos: ["*"]` | 接收全部仓库 |
+| `repos: []` 或省略 `repos` | 暂停该目标的所有仓库通知，保留绑定与指令回复 |
+| 某目标没有规则 | 继续接收所有仓库，兼容已有配置 |
+
+同一目标只能有一条规则，名单中多个条目按“或”匹配，可以混用仓库名与正则。`'regex:IAFEnvoy/(IceAndFire.*|Re-Avaritia.*)'` 可匹配两个仓库系列。正则不支持前后查找、反向引用；建议使用 YAML 单引号以保留反斜杠，例如 `'regex:Owner/Repo\d+'`。正则或仓库格式错误时启动日志会给出原因，通知模块不启用。
+
+修改后重启生效，不补发旧通知；重启加载队列时会丢弃不再匹配的待发消息。旧报告消息缺少可恢复仓库标识时，对显式限定仓库的目标也会丢弃，避免误发。报告摘要在筛选后生成，没有接收目标时不会调用摘要模型或创建分享链接。
 
 ## 生效与存储
 

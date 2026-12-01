@@ -24,6 +24,22 @@ The mod's root command: registries, attachments, profiling, values, cultivation,
 
     Shows your own attachment counts and cultivation data: resources, abilities, cooldowns, curses, spirit roots and physiques.
 
+  - `... match creature <target>`
+
+    Checks a mob's current eligibility and reports the selected profile ID, its priority, and why earlier candidates were skipped. The check neither applies a profile nor runs a spawn action.
+
+  - `... match artifact`
+
+    Shows the selected artifact definition ID and priority for the main-hand item.
+
+  - `... match heat_source <pos>`
+
+    Shows the selected heat source ID and priority at a loaded block position or reports that the block supplies dynamic heat.
+
+  - `... match aura_zone <pos>`
+
+    Shows the effective aura zone ID, template priority, and source at a loaded position. All four `match` commands require permission level 2.
+
   - `... debug ...`
 
     Module profiling, described below.

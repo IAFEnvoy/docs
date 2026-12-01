@@ -123,11 +123,11 @@ new AuraPool(initial * fluctuation, value.max().resolve(initial), value.regenPer
 权重统一是 `1 / max(1, d²)`（避免零距离产生无穷值）。每一项再乘一个可用度：
 
 ```java
-double available = Math.clamp((shared.amount() - environmental) / aggregate.amount(), 0.0D, 1.0D);
+double available = Math.clamp((shared.amount() - environmental / sections) / aggregate.amount(), 0.0D, 1.0D);
 return available / Math.max(1, visitors);
 ```
 
-也就是「共享库存里已经消耗掉多少」按比例折算，再按**访问者数**平分——同一份方块灵气被 N 个玩家索取时不能每人拿满。最后把当前区块的库存改成「扣掉本区块聚合、加上加权视图」，方案数、上限和再生都这么处理，`supplied` 记的就是加进来的那份加权 `amount`。
+共享库存和方块聚合都是子区块值，环境模板按整区块给出，因此先除以子区块数。可用份额再按访问者数分摊。实际浓度读取当前子区块的库存，以距离加权贡献替换本段原有的方块聚合，`supplied` 记录加权后的贡献。
 
 未加载的区块直接跳过：**边界处的灵气会凭空低一截**，这是刻意的取舍（不为查询生成地形）。
 
@@ -241,7 +241,8 @@ sequenceDiagram
 
 - **雾**：按区域定义的 `client_render` 改雾色与远端距离，强度乘以「环境浓度 / 该区域灵气值之和」。
 - **资源条与 HUD**：按区域定义的 `client_hud` 绘制浓度条。
-- **公式上下文**：`mxt:actual_concentration` / `mxt:environment_concentration` 在客户端读快照，在服务端读实时查询——同一个变量名，两边来源不同。
+- **公式上下文**使用 `mxt:actual_concentration` 和 `mxt:environment_concentration`。服务端按实体坐标查询，客户端仅为本地玩家读取插值采样，其他实体返回 `0`。
+- **脚本读取**通过 [`MxtAura.getLocal()`](../kubejs/api/aura.md) 取得最近一次原始采样。切换世界或断线时清除采样。
 - **粒子**由服务端直接发，不经过快照。
 
 「实际值」包含库存与方块贡献；「环境值」（`getSensedAura`）仅按模板重新计算环境贡献。两者均以浓度表示，但计算来源不同。

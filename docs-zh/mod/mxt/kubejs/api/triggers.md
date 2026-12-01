@@ -1,6 +1,6 @@
 ---
 title: MxtTriggers：触发器信号
-description: 注册 mxt:js 触发器匹配器，发布自定义信号，并让脚本订阅信号；订阅只存在于运行时。
+description: 注册 saturn:js 触发器匹配器，发布自定义信号，并让脚本订阅信号；订阅只存在于运行时。
 ---
 
 # `MxtTriggers`：触发器信号
@@ -13,7 +13,7 @@ description: 注册 mxt:js 触发器匹配器，发布自定义信号，并让�
 
 | 方法 | 参数 | 返回值 | 说明 |
 | --- | --- | --- | --- |
-| `matcher(id, callback)` | 回调 ID、`(signal, params, context) => boolean` | `void` | 注册数据包触发器匹配器（`mxt:js`）。 |
+| `matcher(id, callback)` | 回调 ID、`(signal, params, context) => boolean` | `void` | 注册数据包触发器匹配器（`saturn:js`）。 |
 | `publish(entity, signal, values)` | `Entity`、带命名空间的信号 ID、`object` 或 `null` | `boolean` | 为该实体发布一次服务端权威信号；实体在客户端时返回 `false`。 |
 | `subscribe(entity, signal, key, callback)` | `Entity`、信号 ID、稳定 key、`(signal: TriggerSignal) => void` | `boolean` | 为该实体注册一个运行时订阅。 |
 | `subscribeOnce(entity, signal, key, callback)` | 同上 | `boolean` | 注册一次性订阅，首次匹配后自行移除。 |
@@ -21,9 +21,9 @@ description: 注册 mxt:js 触发器匹配器，发布自定义信号，并让�
 | `has(entity, key)` | `Entity`、注册时使用的 key | `boolean` | 当前是否存在该订阅。 |
 | `subscriptions(entity)` | `Entity` | `number` | 该实体当前的脚本订阅数量。 |
 
-## 数据包侧：`mxt:js` 匹配器 {#数据包侧-mxt-js-匹配器}
+## 数据包侧：`saturn:js` 匹配器 {#数据包侧-mxt-js-匹配器}
 
-`matcher` 是同一套机制的数据包侧：`mxt:js` 触发器声明自己监听哪个信号，再由回调决定是否触发。这是数据包技能或突破条件等待**自定义**信号 ID 的唯一方式，内置的 `mxt:tick` 一类匹配器表达不了：
+`matcher` 是同一套机制的数据包侧：`saturn:js` 触发器声明自己监听哪个信号，再由回调决定是否触发。这是数据包技能或突破条件等待**自定义**信号 ID 的唯一方式，内置的 `mxt:tick` 一类匹配器表达不了：
 
 ```js
 MxtTriggers.matcher('example:on_pill', (signal, params, context) => {

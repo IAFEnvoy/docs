@@ -10,12 +10,12 @@ title: MxtValues：脚本数值
 
 | 方法 | 回调参数 | 返回值 | 用途 |
 | --- | --- | --- | --- |
-| `number(id, callback)` | `(context: FormulaContext, params: object)` | 有限 `number` | `mxt:js` NumberProvider。 |
-| `resourceValue(id, callback)` | `(holder: ResourceHolderAttachment, resource: Holder<Resource>, context: FormulaContext, params: object)` | 有限 `number` | `mxt:js` ResourceValueProvider。 |
+| `number(id, callback)` | `(context: FormulaContext, params: object)` | 有限 `number` | `saturn:js` NumberProvider。 |
+| `resourceValue(id, callback)` | `(holder: ResourceHolderAttachment, resource: Holder<Resource>, context: FormulaContext, params: object)` | 有限 `number` | `saturn:js` ResourceValueProvider。 |
 
 ### `FormulaContext` {#formulacontext}
 
-所有获取公式上下文的回调用的都是同一个对象：`MxtValues.number`、`MxtValues.resourceValue`，以及 Action、Condition 的 `mxt:js` 回调。它提供：
+所有获取公式上下文的回调用的都是同一个对象：`MxtValues.number`、`MxtValues.resourceValue`，以及 Action、Condition 的 `saturn:js` 回调。它提供：
 
 | 方法 | 说明 |
 | --- | --- |

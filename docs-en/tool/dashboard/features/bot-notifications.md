@@ -46,6 +46,8 @@ Binding and proactive-message authorization are separate steps. Receiving a `/bi
 
 ## Notification scope and recovery
 
+Configure [`subscriptions`](../configuration/bots-yml.md#subscribe-groups-to-repositories) in `bots.yml` to choose repositories for each group using full `owner/repo` names or `regex:` patterns. Rules apply to both new issues and report summaries. Find the group OpenID in the website binding list and restart after configuration changes.
+
 | Notification | Trigger |
 | --- | --- |
 | New issue | A successful GitHub TTL or manual cache-clear refresh finds a new Open issue in an unarchived project; each repository's first fetch after every restart only establishes its baseline |

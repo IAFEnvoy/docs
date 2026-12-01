@@ -32,6 +32,7 @@ Hold `R` to select by pointer direction, then use `V` or left click. Releasing `
 Open `/wheel` or `/wheel configure`, or bind Open Wheel Configuration. Slots 1–12 are under Saturn: Wheel Slots; the remaining wheel bindings use the main Saturn category.
 
 - The top is **one combined candidate pool** for abilities and aura. Scroll or drag its scrollbar when entries do not fit.
+- Aura bursts can be assigned ahead of time, including bursts smaller than one unit. Firing still requires enough aura and any required realm or other use conditions.
 - Twelve fixed main slots sit below and wrap in narrow windows. Left-click a candidate, then a slot to place it; click the selected candidate again to deselect. Right-click a slot, or click with no candidate selected, to clear it.
 - Bottom color strips still distinguish kinds and states. Stale entries retain their position with a red border and explanatory tooltip until cleared.
 - Closing saves automatically. Derived pages follow equipment and contracts and are not edited here. Abilities granted only by the hands remain on their own derived pages.

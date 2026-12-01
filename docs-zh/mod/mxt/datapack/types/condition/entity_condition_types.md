@@ -55,9 +55,9 @@ description: 模组注册的全部内置实体条件类型，以及每种类型�
 | `mxt:or` | `conditions` | 只要有一个嵌套实体条件通过就通过。 |
 | `mxt:not` | `condition` | 对嵌套实体条件取反。 |
 | `mxt:chance` | `chance` | 按给定概率随机通过，概率取值在 `0` 与 `1` 之间。 |
-| `mxt:js` | `id`、`params?` | 调用通过 KubeJS 桥接注册的实体条件处理器。 |
+| `saturn:js` | `id`、`params?` | 调用通过 KubeJS 桥接注册的实体条件处理器。 |
 
-`mxt:js` 的 `id` 是 `MxtConditions.entity(...)` 注册的回调；回调缺失时判定为 `false`。
+`saturn:js` 的 `id` 是 `MxtConditions.entity(...)` 注册的回调；回调缺失时判定为 `false`。
 
 :::info 比较字段
 有若干类型把一个数值与某个数字相比较。类型把 `comparison` 与 `compare_to` 列为两个独立键时，它们直接写在条件对象上，如上面的示例。少数类型只写一个 `comparison` 键，其值是一个嵌套的比较对象，内部含有 `comparison` 与 `compare_to`；这些类型会在自己的说明里注明。比较运算符为 `==`、`!=`、`<`、`<=`、`>` 和 `>=`，而 `compare_to` 本身始终是普通数字。
@@ -241,7 +241,7 @@ description: 模组注册的全部内置实体条件类型，以及每种类型�
 
 ### `mxt:aura_range` {#mxt-aura-range}
 
-把服务端解析出的实体所在位置的灵气浓度与逐灵气的需求相比较。
+在服务端逐项比较实体所在位置的灵气浓度。客户端判定为假。
 
 | 字段 | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
@@ -257,7 +257,7 @@ description: 模组注册的全部内置实体条件类型，以及每种类型�
 
 ### `mxt:aura_element` {#mxt-aura-element}
 
-按**元素**而不是按具名灵气测试实体所在位置的灵气。
+在服务端按元素汇总实体所在位置的灵气。客户端判定为假。
 
 | 字段 | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |

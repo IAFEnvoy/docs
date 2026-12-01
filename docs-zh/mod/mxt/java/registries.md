@@ -6,96 +6,62 @@ title: 注册表与 Codec
 
 <span id="注册表与-codec" />
 
-MiXianTu 有两类注册表。**固有注册表**装的是数据包用 `type` 选中的 `MapCodec` 实现，由 Java 代码填充；**数据包注册表**的条目写在 JSON 文件里，由 Minecraft 在世界加载时读取、由注册表系统同步给客户端。因为它们在世界加载时读，`/reload` 不会重读——见[加载、同步与调试](../datapack/overview.md#加载、同步与调试)。
+固有注册表由 Java 注册，数据包通过 `type` 选择实现。数据包注册表的定义随世界加载，已配置网络 Codec 的表同步到客户端。配方、战利品表、进度、函数和服务端脚本可以用 `/reload` 重载。重新进入世界或重启专用服务器才会重读数据包注册表。
 
 ## 固有类型注册表 {#固有类型注册表}
 
-固有注册表用 NeoForge 的 `DeferredRegister<MapCodec<?>>`，数据包通过 `type` 分派到对应实现：
+`MxtRegistries` 声明以下固有注册表，键在 `MxtResourceKeys` 中定义。
+
+| 字段 | 注册表 ID | 用途 |
+| --- | --- | --- |
+| `TALISMAN_TYPE` | `mxt:talisman_type` | 符箓类型 |
+| `CURSE_TYPE` | `mxt:curse_type` | 诅咒类型 |
+| `AURA_MAXIMUM_TYPE` | `mxt:aura_maximum_type` | 环境灵气上限 |
+| `MOUNT_RENDER_TYPE` | `mxt:mount_render_type` | 载具渲染方式 |
+| `FORMATION_ACTION_TYPE` | `mxt:formation_action_type` | 阵法功能 |
+| `FORMATION_STROKE_TYPE` | `mxt:formation_stroke_type` | 阵法线条 |
+| `SECRET_REALM_GENERATION_TYPE` | `mxt:secret_realm_generation_type` | 秘境生成方式 |
+
+消耗、技能、Action、Condition 等通用表由 `SaturnRegistries` 声明，键在 `SaturnResourceKeys` 中定义。下面以附属登记一种费用为例。
 
 ```java
-public static final DeferredRegister<MapCodec<? extends Cost>> REGISTRY =
-        DeferredRegister.create(MxtRegistries.COST_TYPE, MiXianTu.MOD_ID);
+import com.iafenvoy.saturn.data.cost.Cost;
+import com.iafenvoy.saturn.registry.SaturnRegistries;
+import com.mojang.serialization.MapCodec;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+static final DeferredRegister<MapCodec<? extends Cost>> COSTS =
+        DeferredRegister.create(SaturnRegistries.COST_TYPE, "example");
 ```
 
-注册表实例声明在 `MxtRegistries`，它们的 key 只在 `MxtResourceKeys` 声明一次：
-
-| 注册表 | Key | 内容 |
-| --- | --- | --- |
-| `MxtRegistries.ABILITY_TYPE` | `saturn:ability_type` | 技能类型 codec。 |
-| `MxtRegistries.ABILITY_TARGET_SELECTOR_TYPE` | `saturn:ability_target_selector_type` | 技能目标选择器 codec。 |
-| `MxtRegistries.COST_TYPE` | `saturn:cost_type` | 消耗类型 codec。 |
-| `MxtRegistries.CURSE_TYPE` | `mxt:curse_type` | 诅咒类型 codec。 |
-| `MxtRegistries.DATA_STORAGE_TYPE` | `saturn:data_storage_type` | 状态种类 codec；一个宿主声明哪些种类由它自己的类型决定（`AbilityType.createComponents`），内置的登记在 `MxtDataStorages`。 |
-| `MxtRegistries.TRIGGER_TYPE` | `saturn:trigger_type` | 技能触发器 codec。 |
-| `MxtRegistries.NUMBER_PROVIDER_TYPE` | `saturn:number_provider_type` | 数值提供器 codec。 |
-| `MxtRegistries.AURA_MAXIMUM_TYPE` | `mxt:aura_maximum_type` | 环境灵气上限 codec。 |
-| `MxtRegistries.FORMULA_FUNCTION` | `saturn:formula_function` | 表达式可用的公式函数。 |
-| `MxtRegistries.FORMULA_VARIABLE` | `saturn:formula_variable` | 内置公式变量。每条条目从公式上下文带着的对象里读一个数，数据包不能加条目；名字列在[公式变量](../datapack/types/formula_variables.md)。 |
-| `MxtRegistries.RESOURCE_VALUE_PROVIDER_TYPE` | `saturn:resource_value_provider_type` | 资源数值来源 codec。 |
-| `MxtRegistries.ENTITY_ACTION_TYPE` | `saturn:entity_action_type` | 实体行为 codec。 |
-| `MxtRegistries.BI_ENTITY_ACTION_TYPE` | `saturn:bi_entity_action_type` | 双实体行为 codec。 |
-| `MxtRegistries.BLOCK_ACTION_TYPE` | `saturn:block_action_type` | 方块行为 codec。 |
-| `MxtRegistries.ITEM_ACTION_TYPE` | `saturn:item_action_type` | 物品行为 codec。 |
-| `MxtRegistries.ENTITY_CONDITION_TYPE` | `saturn:entity_condition_type` | 实体条件 codec。 |
-| `MxtRegistries.BI_ENTITY_CONDITION_TYPE` | `saturn:bi_entity_condition_type` | 双实体条件 codec。 |
-| `MxtRegistries.BLOCK_CONDITION_TYPE` | `saturn:block_condition_type` | 方块条件 codec。 |
-| `MxtRegistries.ITEM_CONDITION_TYPE` | `saturn:item_condition_type` | 物品条件 codec。 |
-| `MxtRegistries.DAMAGE_CONDITION_TYPE` | `saturn:damage_condition_type` | 伤害条件 codec。 |
-| `MxtRegistries.RESOURCE_BAR_RENDER_DATA_TYPE` | `saturn:resource_bar_render_data_type` | 资源条绘制数据 codec。 |
-| `MxtRegistries.MOUNT_RENDER_TYPE` | `mxt:mount_render_type` | 载具渲染方式 codec。 |
-| `MxtRegistries.RESOURCE_BAR_CONTEXT` | `saturn:resource_bar_context` | 资源条上下文。 |
-| `MxtRegistries.RESOURCE_BAR_VISIBILITY_TYPE` | `saturn:resource_bar_visibility_type` | 资源条显示条件 codec。 |
-| `MxtRegistries.ITEM_MATCHER_ENTRY_TYPE` | `saturn:item_matcher_entry_type` | 物品匹配器条目 codec。 |
-| `MxtRegistries.FORMATION_ACTION_TYPE` | `mxt:formation_action_type` | 阵法功能 codec，按模块的 `type` 分派；内置的登记在 `MxtFormationActionTypes`。 |
-| `MxtRegistries.TIMELINE_ENTRY_TYPE` | `saturn:timeline_entry_type` | 天劫节拍 codec，按条目的 `type` 分派；内置的登记在 `MxtTimelineEntries`。 |
-| `MxtRegistries.SECRET_REALM_GENERATION_TYPE` | `mxt:secret_realm_generation_type` | 秘境生成方式 codec。 |
-
-固有类型按族分在 `MxtEntityActions`、`MxtBiEntityActions`、`MxtBlockActions`、`MxtItemActions`、`MxtEntityConditions` 这类类里注册。加一个固有类型就是提供一个 `MapCodec` 并加进对应的 `DeferredRegister`；数据包不能往这些注册表里加条目。
-
-这些注册表对别的模组开放：第三方模块可以往其中任何一个加自己的 codec（内置触发器那一页明确写了这一点），加进去的 `type` id 随之对数据包可用。
+用 `COSTS.register("ritual", () -> RitualCost.CODEC)` 登记你的实现，并将 `COSTS` 绑定到附属的 mod event bus。数据包使用 `example:ritual`。
 
 ## 公式变量 {#公式变量}
 
-`saturn:formula_variable` 装的是公式能读的内置变量。一条条目实现 `FormulaVariable`，按需从 `FormulaContext` 带着的对象里读出数值，所以什么都不预计算：
-
-| 成员 | 说明 |
-| --- | --- |
-| `names()` | 这个变量提供的准确名字。名字只索引一次，一个名字只能被一个变量占用；冲突会被报出来。 |
-| `prefixes()` | 这个变量提供的前缀，每个都含自己的分隔符，例如 `caster_`。以某个前缀开头的名字交给那个变量，并把前缀去掉。 |
-| `value(key, suffix, context)` | 这个名字的值。`key` 是命中的名字或前缀，`suffix` 是它后面的部分，所以 `caster_mxt_common` 到达时是 `caster_` 加后缀 `mxt_common`。返回 `Double.NaN` 表示不认这个名字，于是下一个占用它的变量会被问；解析器对"答不出来"与非有限值各报一次，然后按 `0` 继续。 |
-
-用 `DeferredRegister.create(MxtRegistries.FORMULA_VARIABLE, MODID)` 注册。查不到的名字与非有限值都走 `FormulaDiagnostics`：开发环境打完整错误，生产环境按不同消息各留一行警告，所以附属模组不用自己定错误策略；codec 在解析期可以看出的问题按解码错误报。`FormulaNames` 把注册表 id 摊成公式标识符，并维护资源名与属性名的索引。
-
-一个名字拆给哪些变量只做一次、而且按表达式做：`Expression` 把绑定存在编译好的 exp4j 表达式旁边，所以每 tick 求值的公式每个名字只解析一次，之后只重读数值。名字本身列在[公式变量](../datapack/types/formula_variables.md)。
+使用 `SaturnRegistries.FORMULA_VARIABLE` 和 `SaturnRegistries.FORMULA_FUNCTION` 注册扩展。接口见 [Saturn 开发 API](../../../library/saturn/development/api.md)，本体可用变量见[公式变量](../datapack/types/formula_variables.md)。
 
 ## 数据包注册表 {#数据包注册表}
 
-本模组声明的每一张注册表——文件目录、用途与每个字段——都列在 [JSON 数据格式](../datapack/json/index.md)。附属模组通常是往这些注册表里加条目，而不是新增注册表。
+`MxtDatapackRegistries.register(event, key, codec)` 接受 `DataPackRegistryEvent.NewRegistry`、`ResourceKey<Registry<T>>` 和 `Codec<T>`。同一个 Codec 用于加载与客户端同步，登记的表会出现在 `/mxt registries`。本体的表见 [JSON 数据格式](../datapack/json/index.md)，Saturn 的表见 [Saturn 数据包](../../../library/saturn/data/index.md)。
 
 ## 读取注册表 {#读取注册表}
 
-`MxtDatapackRegistries` 是服务端与已同步的客户端副本共用的入口。每次读都是普通注册表读，**不过滤任何东西**。把一条定义停用是加载期的事——定义文件里的 `neoforge:conditions` 让那条条目根本不进注册表——所以注册表里有它，就一定能用（见[停用一条定义](../datapack/conventions.md#停用一条定义)）。
+`MxtDatapackRegistries` 与 `SaturnDatapackRegistries` 均接受显式的 `HolderLookup.Provider`。在客户端应传入当前世界的注册表访问器，并确认目标表已同步。
 
-| 成员 | 说明 |
+| 方法 | 结果 |
 | --- | --- |
-| `registries()` | 本模组拥有的每个注册表 key，按注册顺序。 |
-| `get(key, id)` | 按 ID 读一条定义的值。 |
-| `holder(key, id)` | 解析一条条目并保留它稳定的 holder 引用。 |
-| `holders(key)` | 流式读出某个注册表的每条条目。 |
-| `holders(access, key)` / `holders(provider, key)` | 从 `RegistryAccess` 或 `HolderLookup.Provider` 读，客户端读同步副本走的就是这条路。 |
-| `get(access, key, id)` | 从客户端同步的 lookup 里读一个值。 |
-| `holderOrEmpty(key, id)` | 与 `holder(key, id)` 相同，但没有服务端在跑时给空而不是抛异常。 |
-| `isTagged(key, id, tagId)` / `isTagged(key, holder, tagId)` | 查一条条目上的原版数据包标签。 |
-| `size(key)` / `registry(key)` | 获取底层 `Registry`；只在服务端运行时可用。 |
+| `get(access, key, id)` | `Optional<T>`，按 `Identifier` 读取定义值。 |
+| `holder(access, key, id)` | `Optional<Holder<T>>`，读取定义引用。 |
+| `holders(access, key)` | `Stream<Holder.Reference<T>>`。访问器须含目标表。 |
+| `registries()` | 当前注册助手维护的注册表键列表。 |
 
-:::info
+```java
+var aura = MxtDatapackRegistries.holder(level.registryAccess(), MxtResourceKeys.AURA, id);
+var ability = SaturnDatapackRegistries.get(level.registryAccess(), SaturnResourceKeys.ABILITY, id);
+```
 
-没有服务端在跑时 `registry(key)` 与 `size(key)` 抛 `IllegalStateException`。客户端请改用带同步 lookup 的 `holders(access, key)` 与 `get(access, key, id)`。
-
-:::
+标签检查使用 `holder.is(TagKey.create(key, tagId))`。
 
 ## Codec {#codec}
 
-一个定义类暴露两个 codec。`CODEC` 读写 `Holder<Definition>` 引用，字段或另一份 JSON 指向一条定义时用它；`DIRECT_CODEC` 读写整个对象，注册表拿它读条目本身。要一条定义的字段值就读 `DIRECT_CODEC`，例如 `Resource.DIRECT_CODEC` 或 `ItemQuality.DIRECT_CODEC`。
-
-注册表如何分成内容层与绑定层、一份定义从文件到一次结算经过什么、组件与声明谁压过谁，见[数据加载](../technical/data-loading.md)。
+`CODEC` 读写指向定义的 `Holder<T>`，例如 `Aura.CODEC`。`DIRECT_CODEC` 读写定义对象本身，例如 `Aura.DIRECT_CODEC`，用于登记数据包注册表。

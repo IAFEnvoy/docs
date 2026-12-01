@@ -36,7 +36,7 @@ An entry with only `id` and `amount` is the **shorthand**, and it is read as `sa
 
 ```json
 "costs": [
-  {"type": "mxt:resource", "resource": "example:qi", "amount": 10}
+  {"type": "saturn:resource", "resource": "example:qi", "amount": 10}
 ]
 ```
 
@@ -60,23 +60,23 @@ The four that write `type` are dispatched by the built-in `saturn:cost_type` reg
 | --- | --- | --- |
 | `saturn:resource` | `resource`, `amount` | The payer's own account for that value. |
 | `mxt:aura` | `aura`, `amount` | By aura identity; which store it takes from depends on the paying channel, see below. |
-| `mxt:item` | `items`, `amount` | Matching items, rounded up. |
-| `mxt:js` | `id`, `params` | Handed to a server script callback. |
+| `saturn:item` | `items`, `amount` | Matching items, rounded up. |
+| `saturn:js` | `id`, `params` | Handed to a server script callback. |
 
 ```json
 "costs": [
-  {"type": "mxt:resource", "resource": "example:qi", "amount": 10},
+  {"type": "saturn:resource", "resource": "example:qi", "amount": 10},
   {"type": "mxt:aura", "aura": "example:qi", "amount": 2},
-  {"type": "mxt:item", "items": ["minecraft:emerald", "#c:gems"], "amount": 2},
+  {"type": "saturn:item", "items": ["minecraft:emerald", "#c:gems"], "amount": 2},
   {"type": "saturn:js", "id": "example:quest_token", "params": {"count": 3}}
 ]
 ```
 
 **`saturn:resource` names a value; `mxt:aura` names an aura identity** — two different things. An aura is an identity and a value is a stored amount: the aura definition says which value that aura is measured in, so when the payer pays an `mxt:aura` entry out of their own pocket, what comes out is that value.
 
-An `mxt:item` entry's `items` is an [`ItemMatcher`](../datapack/types/other/item-matcher.md): a bare item id, an `#item tag`, or matching entries that write a `type`, all mixed in one array. Its `amount` is **rounded up**, so `1.5` takes 2; a rounded amount that is not positive or not finite means the entry cannot be paid, not that it takes nothing.
+An `saturn:item` entry's `items` is an [`ItemMatcher`](../datapack/types/other/item-matcher.md): a bare item id, an `#item tag`, or matching entries that write a `type`, all mixed in one array. Its `amount` is **rounded up**, so `1.5` takes 2; a rounded amount that is not positive or not finite means the entry cannot be paid, not that it takes nothing.
 
-`mxt:aura` can do one thing the other three cannot: **it can charge more than one store.** When the payer pays it themselves, it takes the value that aura is measured in; when the venue pays it out of the **shared aura pool** (an aura entry of a cultivation's `costs`), the amounts are first scaled by each cultivator's share of the pool in that chunk and the pool then pays all-or-nothing; and when a **block entity's own store** pays it (the `aura` of a spirit-crafting recipe), it takes that aura itself in whole units rounded up. The same `mxt:aura` entry charges whichever of those the call site offers — the entry does not carry that choice.
+`mxt:aura` can do one thing the other three cannot: **it can charge more than one store.** When the payer uses their own account, it takes the value that aura is measured in; when the venue pays it out of the **shared aura pool** (an aura entry of a cultivation's `costs`), the amounts are first scaled by each cultivator's share of the pool in that chunk and the pool then pays all-or-nothing; and when a **block entity's own store** pays it (the `aura` of a spirit-crafting recipe), it takes that aura itself with fractions preserved. The same `mxt:aura` entry charges whichever of those the call site offers — the entry does not carry that choice.
 
 The `aura` of a spirit-crafting recipe **accepts `mxt:aura` entries only**, and any other type in it is a load error. It also accepts the map form: the keys are aura ids and the values are number providers.
 
@@ -92,7 +92,7 @@ Open the qi bolt the example pack already has and replace nothing but `costs`:
   "costs": [
     {"id": "example:qi", "amount": 10},
     {"type": "mxt:aura", "aura": "example:qi", "amount": 2},
-    {"type": "mxt:item", "items": ["minecraft:emerald", "#c:gems"], "amount": 2}
+    {"type": "saturn:item", "items": ["minecraft:emerald", "#c:gems"], "amount": 2}
   ],
   "cooldown": 40,
   "condition": {"type": "mxt:has_realm", "aura": "example:qi"}
@@ -135,13 +135,13 @@ Payment happens before the action, so a refusal looks like "nothing happened, pl
 
 **The refusal happens before the action runs**, and that matters more than the wording: an ability is not put on cooldown before the money is taken, a talisman is not burned before the error, and a formation is not activated before it falls behind on its fee. `CostFailure` is an enum value, not an exception — the same definition always loads, it stops cleanly at the step where it ran out.
 
-A missing channel is **only ever reported as "cannot be paid", never as "the definition is broken"**: `mxt:item` needs a player inventory, so a payer who is not a player (or a formation with no owner) cannot pay it, and `mxt:js` needs a player. The payer itself is **a living entity** — a player, a creature or a summon; it does not have to be a player.
+A missing channel is **only ever reported as "cannot be paid", never as "the definition is broken"**: `saturn:item` needs a player inventory, so a payer who is not a player (or a formation with no owner) cannot pay it, and `saturn:js` needs a player. The payer itself is **a living entity** — a player, a creature or a summon; it does not have to be a player.
 
 The other way round, **an entry that cannot be decoded fails the whole definition** (an unknown `type` or a missing required field will do it): the `costs` array **does not use** the tolerant-list convention, so there is no "log a warning and drop that entry".
 
 ## Step 6 — Script Costs {#step-6-—-script-costs}
 
-The `mxt:js` type is the door for a script that implements a price of its own, and it is registered from a server script:
+The `saturn:js` type is the door for a script that implements a price of its own, and it is registered from a server script:
 
 ```js
 // kubejs/server_scripts/mxt_costs.js
@@ -165,7 +165,7 @@ Then the data pack side writes:
 {"type": "saturn:js", "id": "example:quest_token", "params": {"count": 3}}
 ```
 
-Three things to remember: **do not register the same id twice** (the later registration replaces the earlier one); **an entry whose callback was never registered can never be paid**, and the log writes `Unknown KubeJS cost` with that id and that the cost cannot be paid — the type still loads, there is just nobody to answer for it; and **this type does not need KubeJS to be present**: `mxt:js` is registered unconditionally, so a pack that uses it always loads and merely fails to pay while the script is absent.
+Use a unique ID for each callback. Saturn registers the `saturn:js` type when KubeJS is installed. A missing callback fails simulation.
 
 ## Verify {#verify}
 
@@ -193,7 +193,7 @@ Data pack registries are read while the world loads, so `/reload` is not enough:
 | `Every entry of an aura cost list must be an mxt:aura cost` | A spirit-crafting recipe's `aura` carries another type. That field accepts `mxt:aura` only. |
 | `Unknown KubeJS cost` (with that id, and that the cost cannot be paid) | The script cost's callback was never registered (the script did not load, the id is misspelled, or it was registered from a client script). The type itself still loads. |
 | The whole definition fails to load | One entry of the `costs` array cannot be decoded (an unknown `type`, a missing required field). This array does not use the tolerant-list convention and does not drop just that entry. |
-| The cost is never collected | The payer offers no such channel: `mxt:item` and `mxt:js` need a player. That is reported as "cannot be paid", not as a broken definition. |
+| The cost is never collected | The payer offers no such channel: `saturn:item` and `saturn:js` need a player. That is reported as "cannot be paid", not as a broken definition. |
 | The cost is charged twice | Each `MxtCosts.consume` call is independent. Use `MxtResources` to simulate an entire array together; real failures still only warn and continue. |
 | Deduction logs WARN but the business effect still runs | Simulation passed; real failures continue without rollback or cancellation. Only known spending is reported. Check duplicate fees, stock changes and script callbacks. |
 | Editing the data pack files changes nothing | Data pack registries are read when the world loads, and `/reload` does not read them again. Server scripts are the other way round: `/reload` runs them again. |

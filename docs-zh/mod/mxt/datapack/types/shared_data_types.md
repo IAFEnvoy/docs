@@ -42,9 +42,9 @@ description: 多个注册表共用的复杂值：Cost、AuraGain、AttributeEntr
 | 写法 | 字段 | 说明 |
 | --- | --- | --- |
 | `{"id": "example:qi", "amount": 5}` | `id`、`amount` | 简写，等价于 `saturn:resource`；定义 id 写在 `id` 里。 |
-| `{"type": "mxt:resource", ...}` | `resource`、`amount` | 消耗一个数值；数值定义 id 写在 `resource` 里。 |
+| `{"type": "saturn:resource", ...}` | `resource`、`amount` | 消耗一个数值；数值定义 id 写在 `resource` 里。 |
 | `{"type": "mxt:aura", ...}` | `aura`、`amount` | 消耗一门灵气；灵气 id 写在 `aura` 里。扣什么由通道决定：付款者支付时扣**这门灵气所度量的那个数值**，从共享灵气池或方块存量支付时扣这门灵气本身。 |
-| `{"type": "mxt:item", ...}` | `items`、`amount` | 消耗物品；`items` 是物品/标签匹配列表（物品 id、`#标签`，或带 `type` 的匹配条目，见下面的 [`ItemMatcher`](#itemmatcher)）。 |
+| `{"type": "saturn:item", ...}` | `items`、`amount` | 消耗物品；`items` 是物品/标签匹配列表（物品 id、`#标签`，或带 `type` 的匹配条目，见下面的 [`ItemMatcher`](#itemmatcher)）。 |
 | `{"type": "saturn:js", ...}` | `id`、`params` | 交给服务端脚本；`id` 是 `MxtCosts.register` 注册的回调 id，`params` 可省略。 |
 
 `amount` 一律是数值提供器，使用时必须求值为**有限正数**，否则这一项无法支付。`saturn:resource` 与 `mxt:aura` 检查的是两件不同的事：前者点的是一个**数值**，后者点的是一门**灵气身份**。
@@ -52,9 +52,9 @@ description: 多个注册表共用的复杂值：Cost、AuraGain、AttributeEntr
 ```json
 "costs": [
   {"id": "example:qi", "amount": 5},
-  {"type": "mxt:resource", "resource": "example:stamina", "amount": "5 + level"},
+  {"type": "saturn:resource", "resource": "example:stamina", "amount": "5 + level"},
   {"type": "mxt:aura", "aura": "example:fire_qi", "amount": 2},
-  {"type": "mxt:item", "items": ["minecraft:emerald", "#c:gems"], "amount": 2}
+  {"type": "saturn:item", "items": ["minecraft:emerald", "#c:gems"], "amount": 2}
 ]
 ```
 
@@ -76,8 +76,8 @@ description: 多个注册表共用的复杂值：Cost、AuraGain、AttributeEntr
 | --- | --- |
 | `saturn:resource` | 付款者自己的数值账户。 |
 | `mxt:aura` | 扣该灵气所度量的那个数值：付款者自己支付时从数值账户出；由场地从**共享灵气池**支付时（修炼 `costs` 里的灵气条目），先按同区块多人修炼的池子分配份额缩放，再由池子全有或全无地扣；从**方块实体的自有存量**支付时（灵气合成配方的 `aura`），扣这门灵气本身、保留小数。 |
-| `mxt:item` | 需要玩家背包。付款者不是玩家（或阵法没有阵主）就是**无法支付**，不是定义有问题。 |
-| `mxt:js` | 需要玩家，并且在其它通道全部付完之后**最后**运行。脚本消耗不做暂存，所以脚本必须自己对它保持幂等。 |
+| `saturn:item` | 需要玩家背包。付款者不是玩家（或阵法没有阵主）就是**无法支付**，不是定义有问题。 |
+| `saturn:js` | 需要玩家。模拟调用预检回调，实际扣除时按数组顺序调用扣款回调。 |
 
 缺少某个通道只会被报成「无法支付」，永远不会被报成定义坏了。**解不出来的条目会让整份定义加载失败**（未知 `type`、缺必填字段都会）：`costs` 数组不套用容错列表的口径，不存在「打一条警告然后把这一项丢掉」。
 

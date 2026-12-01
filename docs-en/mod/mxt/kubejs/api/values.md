@@ -10,12 +10,12 @@ title: "MxtValues: Script Providers"
 
 | Method | Callback parameters | Return value | Purpose |
 | --- | --- | --- | --- |
-| `number(id, callback)` | `(context: FormulaContext, params: object)` | Finite `number` | `mxt:js` number provider. |
-| `resourceValue(id, callback)` | `(holder: ResourceHolderAttachment, resource: Holder<Resource>, context: FormulaContext, params: object)` | Finite `number` | `mxt:js` resource value provider. |
+| `number(id, callback)` | `(context: FormulaContext, params: object)` | Finite `number` | `saturn:js` number provider. |
+| `resourceValue(id, callback)` | `(holder: ResourceHolderAttachment, resource: Holder<Resource>, context: FormulaContext, params: object)` | Finite `number` | `saturn:js` resource value provider. |
 
 ### `FormulaContext` {#formulacontext}
 
-Every callback that receives a formula context uses the same object: `MxtValues.number`, `MxtValues.resourceValue`, and the `mxt:js` action and condition callbacks. It exposes:
+Every callback that receives a formula context uses the same object: `MxtValues.number`, `MxtValues.resourceValue`, and the `saturn:js` action and condition callbacks. It exposes:
 
 | Method | Description |
 | --- | --- |

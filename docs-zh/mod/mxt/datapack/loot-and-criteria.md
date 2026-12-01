@@ -62,7 +62,6 @@ description: MiXianTu 提供的战利品函数、战利品条件与进度准则�
 | `mxt:has_element` | 该实体**启用**的灵根命名的元素中有一个出现在 `elements` 里 | `elements` |
 | `mxt:has_physique` | 该实体拥有该体质 | `physique` |
 | `mxt:technique` | 该实体学过所列出的功法 | — |
-| `mxt:js` | 一个服务端脚本回调返回 `true` | `id` |
 
 每个条件都有的那个字段：
 
@@ -101,12 +100,6 @@ description: MiXianTu 提供的战利品函数、战利品条件与进度准则�
 }
 ```
 
-`mxt:js` 接受一个用 `MxtLoot.condition(...)` 注册的 `id`，以及一个可选的 `params` 对象。与内置条件不同，它没有 `entity` 字段：回调收到完整的原版战利品上下文，由它自己决定读取哪个实体。回调缺失时条件为假，回调抛异常时也为假，两者都会记一条日志。
-
-```json
-{"condition": "saturn:js", "id": "example:first_clear", "params": {"dungeon": "example:fire_temple"}}
-```
-
 ## 战利品函数 {#战利品函数}
 
 战利品函数使用原版的 `"function"` 分派键：`{"function": "mxt:grant_ability", ...}`。每个函数也都接受原版的 `conditions` 字段。
@@ -116,7 +109,6 @@ description: MiXianTu 提供的战利品函数、战利品条件与进度准则�
 | `mxt:grant_ability` | 授予实体一个持久技能来源，并刷新它的事件规则订阅 |
 | `mxt:set_artifact_owner` | 把掉落出的法器归属给某个实体，然后运行该法器的 `claim_action` |
 | `mxt:apply_curse` | 对某个实体施加一个诅咒，以 `mxt:loot` 作为施加来源 |
-| `mxt:js` | 用服务端脚本返回的内容替换生成的物品栈 |
 
 ### `mxt:grant_ability` {#mxt-grant-ability}
 
@@ -166,22 +158,7 @@ description: MiXianTu 提供的战利品函数、战利品条件与进度准则�
 }
 ```
 
-### `mxt:js` {#mxt-js}
-
-| 字段 | 类型 | 默认 | 说明 |
-| --- | --- | --- | --- |
-| `id` | String | **必填** | 用 `MxtLoot.function(...)` 注册的回调 ID |
-| `params` | Object | `{}` | 传给回调的任意 JSON |
-
-```json
-{
-  "function": "saturn:js",
-  "id": "example:bless",
-  "params": {"multiplier": 3}
-}
-```
-
-回调收到生成的物品栈和战利品上下文，并返回要保留的物品栈：原样返回入参表示不动掉落物，返回新的物品栈表示替换它，返回 `null` 表示保留原物品。回调缺失或执行失败时，物品栈保持不变，并记录一条日志。
+脚本可使用 KubeJS 的 `EntityEvents.drops` 与 `BlockEvents.drops` 修改生物和方块生成的掉落。 [KubeJS 事件](../kubejs/api/events.md)
 
 ## 综合示例 {#综合示例}
 

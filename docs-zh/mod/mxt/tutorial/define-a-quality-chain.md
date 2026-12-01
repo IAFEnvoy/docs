@@ -89,7 +89,7 @@ description: 配置品质链名称、入口档、升级条件与消耗。
 - 某一档没写 `upgrade_costs` 时，升进它的那一步免费；空数组也是免费。
 - 想让某一档当顶端，就不写它的 `next`。写了 `next` 却没写 `upgrade_costs`，那一步仍然存在，只是代价为空。
 - 一档没有 `next` 却写了 `upgrade_costs` 或非 `mxt:always` 的 `upgrade_condition`，报 `declares upgrade_costs or upgrade_condition but no next tier`。
-- 升级是原子的：条件不满足或代价无法支付时，物品一点不动，也不写新档。
+- 升级条件和费用模拟均通过后才会写入新档。实扣失败会记录 WARN，升级继续。
 
 `upgrade_condition` 管这一步能不能走，在扣费之前判；`condition` 管用这档品质的物品能不能用。
 

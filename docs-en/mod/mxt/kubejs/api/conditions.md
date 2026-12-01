@@ -16,7 +16,7 @@ title: "MxtConditions: Script Conditions"
 | `item(id, callback)` | `(holder, stack, params, context)` | `boolean` |
 | `damage(id, callback)` | `(source: DamageSource, amount: number, params, context)` | `boolean` |
 
-They correspond to the `mxt:js` built-in types of the Entity, BiEntity, Block, Item and Damage conditions respectively. Returning `true` means the condition is met; an unregistered condition and a callback that throws are both treated as `false`. The trailing `context` argument is the formula context of the test, exactly as for script actions.
+They correspond to the `saturn:js` built-in types of the Entity, BiEntity, Block, Item and Damage conditions respectively. Returning `true` means the condition is met; an unregistered condition and a callback that throws are both treated as `false`. The trailing `context` argument is the formula context of the test, exactly as for script actions.
 
 ## Testing Any Built-in Condition Directly {#testing-any-built-in-condition-directly}
 

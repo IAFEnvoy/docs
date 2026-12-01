@@ -22,60 +22,30 @@ description: 别的模组可以直接调用的运行时入口：读数据包注�
 | 读一张数据包注册表里的定义 | [`MxtDatapackRegistries`](#mxtdatapackregistries) | `registry` |
 | 把定义翻成显示名 | [`DefinitionText`](#definitiontext) | `util` |
 | 拼一行提示框数值 | [`TooltipText`](#tooltiptext) | `util` |
-| 求一个数据包数值 | [`NumberProvider`](#numberprovider) | `util.formula` |
-| 判断"这件物品算不算该定义" | [`ItemMatcher`](#itemmatcher) | `util.matcher` |
+| 求一个数据包数值 | [`NumberProvider`](#numberprovider) | Saturn `util.formula` |
+| 判断"这件物品算不算该定义" | [`ItemMatcher`](#itemmatcher) | Saturn `util.matcher` |
 | 查询物品品质、让自己的定义参与定档 | [`QualityService` / `QualityProvider`](#qualityservice) | `runtime.item` / `api` |
 | 问某个坐标有多少灵气 | [`AuraService`](#auraservice) | `runtime.world` |
-| 读写实体身上的一条数值 | [`ResourceService`](#resourceservice) | `runtime.resource` |
+| 读写实体身上的一条数值 | [`ResourceService`](#resourceservice) | Saturn `runtime.resource` |
 | 加修炼进度、突破、设置境界 | [`CultivationService`](#cultivationservice) | `runtime.cultivation` |
 | 读写一个生物的寿元、让它转世 | [`LifespanApi`](#lifespanservice) | Reincarnation `api` |
-| 执行一个技能、受理一次按键 | [`AbilityService`](#abilityservice) | `runtime.ability` |
+| 执行一个技能、受理一次按键 | [`AbilityService`](#abilityservice) | Saturn `runtime.ability` |
 | 自己造成一次伤害 | [`DamageCalculationService`](#damagecalculationservice) | `runtime.damage` |
 | 给阵法加一种功能模块 | [`FormationActionType`](#formationactiontype) | `data.formation` |
 | 问"这一下会不会被阵法拦下" | [`FormationProtection`](#formationprotection) | `runtime.formation` |
 | 问"它算不算我的人" | [`FriendService`](#friendservice) | `runtime.friend` |
 | 算一件物品的货币价值 | [`CurrencyValueService`](#currencyvalueservice) | `runtime.economy` |
-| 添加一种运行期长按用途 | [`ItemUseCycle` / `ItemUseCycles`](#itemusecycles) | `api` / `runtime.hold` |
+| 添加一种运行期长按用途 | [`ItemUseCycle` / `ItemUseCycles`](#itemusecycles) | Saturn `api` / `runtime.hold` |
 
 ## 数据定义读取 {#definitions}
 
 ### `MxtDatapackRegistries` {#mxtdatapackregistries}
 
-包 `com.iafenvoy.mxt.registry`。本体 34 张原生数据包注册表的声明与统一读取入口；炼丹附属的 2 张与锻器附属的 4 张工艺表也通过此入口登记，`/reload` 重建与客户端同步都交给原版注册表系统，这个类**不持有任何快照**。
+`com.iafenvoy.mxt.registry.MxtDatapackRegistries` 查询本体与附属登记的定义。技能、数值资源和触发器等通用定义由 `SaturnDatapackRegistries` 管理，注册表键取自 `SaturnResourceKeys`。
 
-物品/方块绑定表（`item_aura`、`currency`、`default_quality`、`item_binding`、`weapon_binding`、`tool_binding`、`blueprint_binding`、`block_aura`、`heat_source`）使用同一读取入口；其中 `tool_binding`、`blueprint_binding` 由锻器附属提供，`heat_source` 由本体统一提供：它们就是普通的数据包注册表，物品键的按 `items` 认领条目（`currency` 用 `item`）、方块键的按 `blocks` 认领条目，读法与下面完全一样，没有第二套入口。要按物品堆查"哪条定义适用于它"用 `ItemMatcher.find(...)`。字段与文件位置见[注册表总览](../datapack/json/index.md)。
+所有查询均显式传入当前世界的 `HolderLookup.Provider`。服务端使用 `level.registryAccess()`，客户端只能查询已同步的注册表。完整签名与扩展注册示例见[注册表与 Codec](./registries.md)。
 
-所有读取方法都显式接收注册表访问器，服务端与客户端使用同一套签名：
-
-| 方法 | 作用 |
-| --- | --- |
-| `get(HolderLookup.Provider access, key, Identifier id)` | 按 id 读取定义值，缺失时返回 `Optional.empty()` |
-| `holder(Provider access, key, Identifier id)` | 按 id 读取 Holder |
-| `holders(Provider access, key)` | 遍历该表的全部 Holder |
-| `register(NewRegistry event, key, codec)` | 附属在数据包注册事件中登记并同步自己的表，自动纳入 `/mxt registries` 列表 |
-
-**该层不过滤任何东西**：条目在不在注册表里就是全部答案，而"停用一条定义"是加载期的事（`neoforge:conditions`，见[停用一条定义](../datapack/conventions.md#停用一条定义)），被条件挡掉的条目根本不在表里。所以读了 holder 可以直接动用，没有"读到了一条被关掉的定义"这种状态。
-
-标签查询：
-
-| 方法 | 作用 | 备注 |
-| --- | --- | --- |
-| `isTagged(key, Identifier id, Identifier tagId)` / `isTagged(key, Holder<T> holder, Identifier tagId)` | 在不在某个标签里 | 条目不存在返回 `false` |
-
-带容错与规模：
-
-| 方法 | 作用 | 备注 |
-| --- | --- | --- |
-| `holderOrEmpty(key, Identifier id)` | 与 `holder(key, id)` 同义，但**没有服务端时不抛**，给空 | 给同时在客户端跑的读者用（例如 `CurseService.definitionState`） |
-| `registry(key)` | 获取原版 `Registry<T>` 本体 | 没有运行中的服务端时抛 `IllegalStateException` |
-| `size(key)` | 该表的条目数 | 与 `registry(...)` 同一条服务端断言 |
-| `registries()` | 本类登记过的全部注册表 key | |
-
-要点：
-
-- 类里**不缓存注册表实例**。要缓存就按**注册表实例**开键（`/reload` 不换实例，世界加载才换），参考 `DamageElements`。
-- 附件里存着、而当前包已经不提供的 `Holder`（条目被 `neoforge:conditions` 挡掉，或直接删了文件）**在两次世界加载之间不会自己消失**：附件只在**世界加载**时解码，那一刻找不到定义的引用会被容错列表丢掉、重新进一次世界就干净了；而 `/reload` 不重解附件，所以旧引用在本次会话里还在。要问"现在还在不在"就按 id 回查注册表（`Elements.of` / `activeSpiritRoots` / `SecretRealmService.enter` 都是这么做的），别拿手里这枚 holder 当它还存在的证据。
-- `newDatapackRegistries(NewRegistry)` 由启动事件调用，**不是给业务代码用的**；表与 codec 的登记在 `MxtResourceKeys`。
+定义在世界加载时读取，`/reload` 会重载配方、战利品表、进度、函数和服务端脚本，但数据包注册表定义要重新进入世界或重启专用服务器才会重新读取。详见[加载、同步与调试](../datapack/overview.md)。
 
 ### `DefinitionText` {#definitiontext}
 
@@ -109,7 +79,7 @@ description: 别的模组可以直接调用的运行时入口：读数据包注�
 
 ### `NumberProvider` {#numberprovider}
 
-包 `com.iafenvoy.mxt.util.formula`。一个"数值"的抽象：JSON 里的常数、exp4j 表达式字符串，或 `saturn:number_provider_type` 里的一种结构化 provider。
+包 `com.iafenvoy.saturn.util.formula`。一个"数值"的抽象：JSON 里的常数、exp4j 表达式字符串，或 `saturn:number_provider_type` 里的一种结构化 provider。
 
 | 成员 | 作用 | 备注 |
 | --- | --- | --- |
@@ -118,7 +88,6 @@ description: 别的模组可以直接调用的运行时入口：读数据包注�
 | `default boolean assertFinite(double value)` | 校验运行期结果是否有限 | 非有限时报一条含 `using 0` 的诊断并返回 `false`；**它本身不改数值**，调用方负责提供默认值 |
 | `NumberProvider.CODEC` | 数据包统一入口 | 按 `double` → 表达式字符串 → `{type:...}` 的顺序尝试解码；编码侧固定写回 `{type:...}` |
 | `NumberProvider.TYPED_CODEC` | 按 `"type"` 分派 | |
-| `NumberProvider.FINITE_DOUBLE_CODEC` | 拒绝非有限 double | 加载期校验用 |
 
 内建类型（`saturn:number_provider_type`）：`constant`（默认）、`expression`、`context_variable`、`sum`、`uniform`、`binomial`、`weighted_list`、`conditional`，以及交给脚本的 `js`。
 
@@ -126,7 +95,7 @@ description: 别的模组可以直接调用的运行时入口：读数据包注�
 
 ### `ItemMatcher` {#itemmatcher}
 
-包 `com.iafenvoy.mxt.util.matcher`。"哪条定义适用于这件物品"的匹配器：`entries()` 里**任意一项命中**即命中（或语义，不是且）。
+包 `com.iafenvoy.saturn.util.matcher`。"哪条定义适用于这件物品"的匹配器：`entries()` 里**任意一项命中**即命中（或语义，不是且）。
 
 | 成员 | 作用 | 备注 |
 | --- | --- | --- |
@@ -223,12 +192,12 @@ public interface QualityProvider {
 
 包 `com.iafenvoy.mxt.runtime.world`。"某坐标的灵气是多少"的**唯一解析器**：biome → dimension → 自定义区域 → 阵法覆写四层依次求解，再把环境池与该区块的可变存量合成最终答案。
 
-查询（双端都能调）：
+坐标查询须在服务端执行。
 
 | 方法 | 作用 | 备注 |
 | --- | --- | --- |
-| `getPositionAura(Level level, BlockPos pos)` | **坐标最终灵气**：环境池 + 该区块存量 + 周围方块的距离衰减贡献 + 阵法的 `max_bonus` 上限加成 | `/mxt aura query` 就是这个口径；内部会取 / 初始化该区块的灵气附件 |
-| `getSensedAura(Level level, BlockPos pos)` | **环境浓度**：只算环境，**刻意不含区块存量** | 资源条的 `mxt:environment_concentration` 是这个口径；查不到区域定义时给空池，其余字段照带 |
+| `getPositionAura(ServerLevel level, BlockPos pos)` | **坐标最终灵气**：环境池 + 该区块存量 + 周围方块的距离衰减贡献 + 阵法的 `max_bonus` 上限加成 | `/mxt aura query` 就是这个口径；内部会取 / 初始化该区块的灵气附件 |
+| `getSensedAura(ServerLevel level, BlockPos pos)` | **环境浓度**：只算环境，**刻意不含区块存量** | 资源条的 `mxt:environment_concentration` 是这个口径；查不到区域定义时给空池，其余字段照带 |
 
 写区块存量：
 
@@ -236,40 +205,23 @@ public interface QualityProvider {
 | --- | --- | --- |
 | `consume(Level level, BlockPos pos, Map<Holder<Aura>, Double> costs)` | 从该区块存量扣一笔灵气，返回扣成功没有 | **全有或全无**：任一项非有限、为负、或存量不足都返回 `false`，并且一点不扣 |
 | `change(Level level, BlockPos pos, Map<Holder<Aura>, Double> amounts)` | 直接增减该区块存量（可为负） | 返回 `void`，**失败没有任何信号**（任一值非有限就整笔静默放弃）；**缺失的灵气永远不会被隐式创建** |
-| `initialize(AuraChunkAttachment chunk, Resolved resolved, BlockPos pos)` | 把一层环境池写进区块存量并打上 template 标记 | 服务端写路径 |
+| `initialize(Level level, AuraChunkAttachment chunk, Resolved resolved, BlockPos pos)` | 把一层环境池写进区块存量并打上 template 标记 | 服务端写路径 |
 
-结果类型：`AuraResult`（一张 `Holder<Aura>` → `AuraPool(amount, maximum, regenPerTick, supplied)` 的表，外加规则、来源与 `SourceKind`）与 `Resolved(holder, definition, kind, maxBonus)`（一层解析结果，`id()` 在没有 holder 时给 `mxt:empty`）。
+结果类型：`AuraResult`包含 `Holder<Aura>` 到 `AuraPool` 的映射，以及规则、来源和 `SourceKind`。
 
 要点：
 
 - **"坐标最终灵气"与"环境浓度"是两个入口**：前者含区块存量，后者不含。两者的池子都**按 `Holder<Aura>` 分开**，而 `aura` 与 `resource` 一对一，所以**没有"给我某个 `resource` 的池子"这种入口**。
-- **真正能花的账面是区块存量**，只有 `consume` / `change` 能改；`getPositionAura` 给的是合成视图（里面还混着方块贡献）。
+- `getPositionAura` 和 `getSensedAura` 返回只读快照，包含的每个池也只读。临时计算可调用池的 `copy()`。区块实际存量通过 `consume` 和 `change` 修改。
 - **查询结果在同一 tick 内保持一致。** `AuraQueryCache` 按坐标与游戏刻缓存结果，每 tick 结束时失效。因此 `consume`、`change` 或阵法激活后的同刻查询仍可能返回旧值；需要即时结果时，应使用修改操作的返回值。详见[灵气计算](../technical/aura.md)。
 - `supplied` 单独记"这份量里有多少来自脚下的方块发射器"，因为允许消耗脚下地形的消费者（例如抽取环境的阵法）必须先扣掉自己这一份，否则重复计账。
 - **优先级是后者胜**：biome < dimension < 自定义区域 < 阵法覆写。dimension 绑定是"替换"biome，不是被 biome 压过——直接读那句英文注释的顺序容易读反。
 - 阵法覆写只在有区域 holder 且是服务端时发 `AuraZoneEvent.Override`，被取消就保留低优先层；没有 holder 的覆写静默穿透。
-- 客户端可调用上述两种查询，但 dimension 标签匹配结果可能与服务端不同，因为 dimension stem 注册表不同步至客户端。应以服务端结果为准。
+- 客户端通过 `AuraClientState.latest()` 读取服务端最近一次发送的本地玩家采样。它返回 `Optional<Snapshot>`，可从中读取 `source()`、`actual()` 和 `environment()`。首次收包前、切换世界后或断线后返回空 Optional。采样中的映射和池是只读的，`AuraClientState.current()` 提供 HUD 使用的插值状态。
 
 ### `ResourceService` {#resourceservice}
 
-包 `com.iafenvoy.mxt.runtime.resource`。把 `resource` 定义的边界（`min` / `max`）一致地施加到**初始化、变更、被动恢复**三条路径上。
-
-| 方法 | 作用 | 备注 |
-| --- | --- | --- |
-| `initialize(ResourceHolderAttachment holder, Holder<Resource> resource, FormulaContext context)` | 按 `default_value` 落户并钳到边界 | **已有值就不动**（`changed = false`）；边界解不出或默认值非有限 → `invalid` |
-| `change(ResourceHolderAttachment holder, Holder<Resource> resource, double amount, FormulaContext context)` | 增减这条数值 | 越界是**钳制**而不是拒绝；内部先 `initialize`（首次访问自动落户）；结果与当前值相同就返回 `unchanged` |
-| `regenerate(ResourceHolderAttachment holder, Holder<Resource> resource, NumberProvider regen, long elapsedTicks, FormulaContext context)` | 被动恢复：`regen × elapsedTicks` 之后走 `change` | **`elapsedTicks < 0` 抛 `IllegalArgumentException`**——这个类里唯一抛异常的地方 |
-| `formulaContext(CultivationAttachment spirit, Holder<Resource> resource, FormulaContext base)` | 给公式挂上这条数值的上下文 | **只读友好**：修炼附件由调用方自己传（读出来用 `getExistingData`） |
-| `formulaContext(LivingEntity entity, Holder<Resource> resource, FormulaContext base)` | 从实体取修炼状态再挂 | **会创建附件**（内部走 `getData(MxtAttachments.CULTIVATION)`），只读场景别用这个重载 |
-| `resolveBounds(Resource definition, FormulaContext context)` | 求 `min` / `max` | 任一非有限或 `min > max` → `Optional.empty()`；要自己做只读检查就用它，别另写一套钳制 |
-
-结果类型：`Result(valid, changed, value)`——**失败时 `value` 是 `NaN`，必须先看 `valid()` 再看数**；以及 `Bounds(min, max)`。
-
-要点：
-
-- 三个写入方法**只改传进来的那个附件**，自己不取、也不创建附件；唯一会隐式创建附件的是收 `LivingEntity` 的 `formulaContext(...)`。
-- 按 id 的重载（`initialize(holder, id, context)`、`change(holder, id, amount, context)` 与一对 `formulaContext(..., id, base)`）每次都**自己按 id 去注册表取定义**，所以当前包里没有的条目（文件被删、或被 `neoforge:conditions` 挡掉）会被跳过；id 解析不到时**静默失败**：写入给 `invalid`，两个 `formulaContext` 原样返回 `base`。
-- 这个类和 `AuraService` 都**没有自己的服务端检查**，是否只在服务端调用靠调用点自律。
+`com.iafenvoy.saturn.runtime.resource.ResourceService` 按资源定义的边界执行 `initialize`、`change` 和 `regenerate`。服务端业务传入相应的 `ResourceHolderAttachment` 和公式上下文。使用 `resolveBounds(definition, context)` 可只读查询边界。资源定义、读取和批量扣款见 [Saturn 开发 API](../../../library/saturn/development/api.md) 与[消耗指南](../../../library/saturn/guides/costs.md)。
 
 ## 修炼与境界 {#cultivation}
 
@@ -332,30 +284,7 @@ public interface QualityProvider {
 
 ### `AbilityService` {#abilityservice}
 
-包 `com.iafenvoy.mxt.runtime.ability`。纯静态工具类。**技能执行只有一条路**，所有入口都在这里。
-
-| 方法 | 作用 | 备注 |
-| --- | --- | --- |
-| `use(Holder<Ability> ability, Entity actor, AbilityAttachment attachment, ResourceHolderAttachment resources, long gameTime, FormulaContext context)` | 施放一个已授予的技能 | `cast_time > 0` 时只登记截止时间，结果是 `casting = true` |
-| `useCarried(..., @Nullable Vec3 origin)` | 物品自带的技能 | 不要求已授予（物品即许可）；非瞬发技能给 `CARRIED_NOT_INSTANT` |
-| `finishCast(Holder<Ability>, Entity, AbilityAttachment, ResourceHolderAttachment, long gameTime, FormulaContext)` | 引导到点后落地 | 没到点就原样返回引导中的结果 |
-| `gate(ToggleContext context)` | 共用校验：授予 / 冷却 / 条件 / 消耗 | **不执行效果**；由 `AbilityActivationService.activate` 在 `Togglable#gated` 为真时调用 |
-| `tickChannel(Holder<Ability>, Entity, AbilityAttachment, ResourceHolderAttachment, long gameTime, FormulaContext)` | 引导每 tick 结算 | 只有服务端实体 tick 桥会调；任何失败都停止引导 |
-| `stopChannel(AbilityAttachment)` | 停止引导 | |
-| `cancelCast(Holder<Ability>, AbilityAttachment, long gameTime)` | 中断蓄力 | **不退费** |
-| `executeTargetAction(Ability definition, Entity actor, Entity target, FormulaContext context)` | 执行技能的目标行为 | 给事件桥复用，`origin` 为空 |
-
-返回类型：`UseResult(committed, casting, failure, failedResource, amounts)`（**三态**：已提交 / 引导中 / 失败）、`GateResult(approved, failure, failedResource)`、`PrepareResult`（`approved()` 即 `use != null`）、`PreparedUse`、`CommitResult`、`ChannelResult(state, failure, nextTick, amounts)`、`enum State {INACTIVE, WAITING, PULSED, STOPPED}`、`enum Failure {DISABLED, NOT_GRANTED, COOLDOWN, INSUFFICIENT_RESOURCE, INSUFFICIENT_COST, INVALID_FORMULA, CONDITION_FAILED, NO_CHARGES, CANCELLED, PERMISSION_DENIED, SERVER_ONLY, CARRIED_NOT_INSTANT, NO_TARGET, NOT_APPLICABLE}`（14 个；元素亲和按 `PERMISSION_DENIED` 拒绝）。
-
-要点：
-
-- 凡是"按下某个开关"，服务端一律先经 `runtime/ability/AbilityActivationService`——轮盘、命令、KubeJS 与符箓都走它，**别在别处再写一套"按下某个开关"的分派**。实现了 `Togglable` 且 `gated(ctx)` 为真时它才回头调这里的 `gate`。
-- **冷却与消耗全由这条路负责**：`cooldown` 字段自己会写 `mxt:cooldown` 状态，内容不需要再声明一遍冷却。
-- **技能生效时做什么由类型回答**：四个动作字段（`entity_action` / `target_selector` / `target_condition` / `bi_entity_action`）由**会执行动作的类型各自声明并各自执行**，所以这条路走到"该做什么"那一步就是 `AbilityEffect.run(definition.type(), actor, context, origin)`——一个静态入口，内部只判断类型有没有实现 `AbilityEffect` 这个**能力接口**，不是按具体类型分派；四个字段的共享执行在 `ActionCarrier` 上。四个字段各自的时机见[技能类型 · 四个动作字段](../datapack/types/other/ability.md#action-fields-by-type)。
-- **定向施放（`mxt:targeted`）共用施放管线。** `AbilityApplier.reach` 在付款前选择目标，`payload` 指定对各目标执行的技能。无目标时返回 `NO_TARGET`，载荷不支持单目标应用时返回 `NOT_APPLICABLE`。消耗、冷却与元素亲和仍由统一管线处理一次。见[定向施放](../../../library/saturn/types/ability.md#saturntargeted)。
-- 世界动作永不回滚，所以复合技能先 `prepare` 校验、再统一 `commit`。
-- 这个类**自己不检查客户端**，也从不产生 `Failure.SERVER_ONLY`——客户端那道 `SERVER_ONLY` 是调用方（例如 KubeJS 桥 `MxtKubeJsApi`）自己返回的。直接调 `use` 在客户端会真的动手。
-- 所有结果里的 `amounts` / `costs` 只用于展示与记录；**别拿它当回滚依据**。
+`com.iafenvoy.saturn.runtime.ability` 提供 `AbilityService` 与 `AbilityActivationService`。服务端的轮盘和脚本通过后者受理激活，施放、持续动作与消耗由 Saturn 结算。技能类型、授予来源与运行接口见 [Saturn 开发 API](../../../library/saturn/development/api.md) 和[技能类型](../../../library/saturn/types/ability.md)。MiXianTu 的数据包可额外配置[元素亲和](../datapack/json/ability_affinity.md)。
 
 ## 伤害 {#damage}
 
@@ -517,31 +446,16 @@ public interface QualityProvider {
 
 ## 运行期物品使用 {#itemusecycles}
 
-`com.iafenvoy.mxt.api.ItemUseCycle` 描述一次长按或消费用途。在 NeoForge 游戏事件总线上监听 `ResolveItemUseCycleEvent`，检查 `getHolder()` / `getStack()` 后调用 `claim(cycle)`；第一个认领者生效。内置 Hold 使用 HIGH，丹药回退使用 NORMAL。
+`com.iafenvoy.saturn.api.ItemUseCycle` 描述长按或消费用途。在 NeoForge 游戏事件总线上监听 `com.iafenvoy.saturn.event.ResolveItemUseCycleEvent`，按持有者与物品堆调用 `claim(cycle)`。第一个成功认领的用途生效。MiXianTu 的内置 Hold 使用 HIGH 优先级，丹药回退使用 NORMAL。
 
-| 方法 | 约定 |
-| --- | --- |
-| `id()` | 用途 Identifier；客户端与服务端一致 |
-| `durationTicks()` / `animation()` | 固定的正整数 tick 时长与使用动画 |
-| `canStart(holder, stack)` | 开始资格；默认允许 |
-| `tick(holder, stack, remainingTicks)` | 两侧调用；业务写入自行限制在服务端 |
-| `finish(level, holder, stack)` | 服务端完成一次，返回最终手部栈；默认保留原栈 |
-| `isConsumption()` | 默认 false；只有消费用途完成才触发丹药结算 |
-
-实现应为不可变描述，不持有实体或实时物品栈。需要消费时由 `finish` 实现扣除，并让 `isConsumption()` 返回 true；创造模式不减数量仍可计作消费。普通阅读用途不结算物品上的丹药效果。
-
-会话由 `runtime.hold.ItemUseCycles` 管理，不写入物品组件。右键自动解析；代码主动开始时，可先调用 `prepare(holder, stack)`，成功后再走物品的 `use` 或实体的 `startUsingItem`。栈须在该实体手中，Shift 点击和自带原生使用行为的物品不被接管。
-
-基础 `Item` 的开始、时长、动画和完成方法支持会话。自定义物品若覆盖这些方法，需委托对应基础实现才能参与。正常结束、取消、空闲、实体移除和断线均由服务清理；原版剩余物品与冷却处理保留。客户端远端姿态由同步后的使用标志重建，不增加网络消息。
-
-基础方法先执行自己的行为。只有 `use` 返回 `PASS`、没有开始使用且手部栈未改变时，才尝试会话；时长仅在原版返回 `0` 时补入，动画仅在返回 `NONE` 时补入。完成方法若已替换物品栈，或改变其数量、组件，就保留该结果并关闭会话，不再调用用途的 `finish`。用途完成回调仍在原版剩余物品和冷却处理之前执行。
+会话由 `com.iafenvoy.saturn.runtime.hold.ItemUseCycles` 管理。回调、原版优先级与堆叠约束见 [Saturn 开发 API](../../../library/saturn/development/api.md)。
 
 ## 服务端与客户端的边界 {#boundary}
 
 这一节把散在各处的边界收在一处——上面每个入口只讲它自己的例外。
 
 - **只有服务端会结算**：扣费、修炼进度、突破、技能、伤害、阵法、货币价值都是服务端事实。客户端调用顶多得到"什么都没发生"的返回值。
-- **但"客户端安全"不是服务类的默认属性**：本体内部的 KubeJS 桥（`MxtKubeJsApi`）在每个入口自己写 `isClientSide()` 检查并返回 `SERVER_ONLY` / `false` / `0`，且不写日志；而 `AbilityService` 与 `CultivationService`（除 `attempt`）**本身没有这道检查**。写给别的模组调用的新入口时，照 KubeJS 桥的做法在**边界**上挡一次。
-- **不要在渲染线程查服务端注册表**：`MxtDatapackRegistries` 里凡是不带 `Provider` / `RegistryAccess` 的重载都读当前服务端，要么改用带访问器的重载，要么把结果缓存下来。
+- 附属模组应在服务端调用结算服务，并在交互入口校验执行端。具体的客户端读写行为请以各入口契约为准。
+- 客户端只使用当前客户端世界的同步注册表访问器。世界灵气显示读取本地玩家快照。
 - **失败用结果记录，不用异常**：所有 `*Result` 记录（`UseResult`、`GateResult`、`BreakthroughResult` …）都带一个 `Failure` 枚举与可选的 `failedResource`，正常拒绝不会抛异常。
 - **客户端只发意图**：新增交互时只传 id 与选择，服务端自己重新解析定义再判定，见[网络协议与服务端权威](./network.md)。

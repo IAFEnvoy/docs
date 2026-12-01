@@ -15,15 +15,15 @@ MiXianTu 的 KubeJS 桥接**按领域一个全局对象**，不提供承载全�
 
 | 对象 | 负责什么 | 页面 |
 | --- | --- | --- |
-| `MxtActions` | 注册 `mxt:js` Action 回调，或直接运行内置 Action。 | [MxtActions](./api/actions.md) |
-| `MxtConditions` | 注册 `mxt:js` Condition 回调，或直接测试内置 Condition。 | [MxtConditions](./api/conditions.md) |
+| `MxtActions` | 注册 `saturn:js` Action 回调，或直接运行内置 Action。 | [MxtActions](./api/actions.md) |
+| `MxtConditions` | 注册 `saturn:js` Condition 回调，或直接测试内置 Condition。 | [MxtConditions](./api/conditions.md) |
 | `MxtValues` | 注册或计算 NumberProvider 与 ResourceValueProvider；`FormulaContext` 的读法在这里。 | [MxtValues](./api/values.md) |
 | `MxtCosts` | 预检或支付**一个** `Cost`。 | [MxtCosts](./api/costs.md) |
-| `MxtResources` | 把**一整份** `Cost` 数组当作一笔原子事务支付。 | [MxtResources](./api/resources.md) |
+| `MxtResources` | 模拟整份 `Cost` 数组，通过后原序扣除。 | [MxtResources](./api/resources.md) |
 | `MxtAbilities` | 施放技能，并授予、撤销、查询实体持有的技能与来源。 | [MxtAbilities](./api/abilities.md) |
 | `MxtCultivation` | 增加修为、按资源链尝试突破。 | [MxtCultivation](./api/cultivation.md) |
 | `MxtCurses` | 施加（可带时长）、释放、移除与查询诅咒。 | [MxtCurses](./api/curses.md) |
-| `MxtAura` | 查询世界灵气，添加与移除服务端灵气区域。 | [MxtAura](./api/aura.md) |
+| `MxtAura` | 查询服务端坐标灵气、读取客户端本地玩家采样，或管理持久化区域。 | [MxtAura](./api/aura.md) |
 | `MxtElements` | 读实体身上的元素与元素附着，并施加附着。 | [MxtElements](./api/elements.md) |
 | `MxtSpiritRoots` | 查询、授予、移除与开关灵根。 | [MxtSpiritRoots](./api/spirit_roots.md) |
 | `MxtPhysiques` | 查询、授予、移除与开关体质。 | [MxtPhysiques](./api/physiques.md) |
@@ -34,10 +34,9 @@ MiXianTu 的 KubeJS 桥接**按领域一个全局对象**，不提供承载全�
 | `ReincarnationLifespan` | 由 Reincarnation 提供：读写寿元、关闭账本与排队转世。 | [ReincarnationLifespan](../../reincarnation/kubejs.md#methods) |
 | `ReincarnationEvents` | 由 Reincarnation 提供：寿元耗尽和转世回调。 | [ReincarnationEvents](../../reincarnation/kubejs.md#events) |
 | `MxtTriggers` | 发布自定义触发器信号，并让脚本订阅信号。 | [MxtTriggers](./api/triggers.md) |
-| `MxtLoot` | 注册脚本战利品条件与战利品函数。 | [MxtLoot](./api/loot.md) |
 | `MxtEvents` | 所有 MXT 服务端生命周期事件。 | [MxtEvents](./api/events.md) |
 
-前四个对象（`MxtActions`、`MxtConditions`、`MxtValues`、`MxtCosts`）与 `MxtLoot`、`MxtTriggers.matcher` 是**数据包回调**的注册处：它们给数据包里预注册的 `mxt:js` 类型提供实现。其余对象是**运行时领域 API**：脚本主动读状态或改状态。
+脚本可通过 `MxtActions`、`MxtConditions`、`MxtValues`、`MxtCosts`、`MxtTriggers.matcher` 和 `MxtAbilities.selector` 注册数据包回调。数据包通过相应类型引用这些回调。
 
 `Entity`、`LivingEntity`、`Player`、`Level`、`BlockPos`、`ItemStack`、`DamageSource` 均为 KubeJS 暴露的原版 Java 对象。`JsonObject`/`JsonElement` 参数可直接传普通 JavaScript 对象或数组。
 
@@ -48,16 +47,18 @@ MiXianTu 的 KubeJS 桥接**按领域一个全局对象**，不提供承载全�
 凡是参数名为 `amount`、`value` 等 NumberProvider 的字段都支持以下写法：
 
 ```js
-10                                      // 常量
-'level * 2 + 1'                         // 公式
-{ type: 'mxt:uniform', min: 1, max: 3 } // 固有类型对象
+const examples = [
+  10, // 常量
+  'level * 2 + 1', // 公式
+  { type: 'saturn:uniform', min: 1, max: 3 } // 固有类型对象
+]
 ```
 
 公式上下文由调用 API 自动从实体或世界创建。脚本回调或 Provider 的计算结果必须是有限数字；`NaN`、`Infinity`、异常或未注册回调都会记录日志并作为 `0` 处理。
 
-### `mxt:js` 回调定义 {#mxt-js-回调定义}
+### `saturn:js` 回调定义 {#mxt-js-回调定义}
 
-Action、Condition、NumberProvider、ResourceValueProvider、触发器匹配器、Cost、技能目标选择器、战利品条件与战利品函数均有一个预注册的 `mxt:js` 类型。先在服务器脚本中注册回调：
+Action、Condition、NumberProvider、ResourceValueProvider、触发器匹配器、Cost 和技能目标选择器支持脚本回调。在服务器脚本中注册回调，例如：
 
 ```js
 MxtActions.entity('example:heal', (entity, params) => {
@@ -75,9 +76,15 @@ MxtActions.entity('example:heal', (entity, params) => {
 }
 ```
 
-`id` 在**同一种回调类别**内唯一。KubeJS 重载服务器脚本前会清空全部回调，随后重新执行脚本注册；不要把注册放入只执行一次的客户端脚本。没有找到回调时，Action 不执行、Condition 返回 `false`、数值返回 `0`，并输出警告日志。
+:::warning 回调 ID 冲突
 
-各类回调的注册方法在它们自己的页面上：[MxtActions](./api/actions.md)、[MxtConditions](./api/conditions.md)、[MxtValues](./api/values.md)、[MxtCosts](./api/costs.md)、[MxtTriggers](./api/triggers.md)、[MxtLoot](./api/loot.md)、[MxtAbilities](./api/abilities.md)。
+请在同一回调类别内使用唯一的带命名空间 ID。两个脚本重复注册同类别、同 ID 的 Action 时，后注册的回调会覆盖先注册的回调。使用各自的命名空间可避免冲突。数据包中 `saturn:js` 的 `id` 用于引用已注册的回调。
+
+:::
+
+KubeJS 重载服务器脚本前会清空全部回调，随后重新执行服务端脚本以注册回调。没有找到回调时，Action 不执行、Condition 返回 `false`、数值返回 `0`，并输出警告日志。
+
+各回调的参数见各对象文档。 [MxtActions](./api/actions.md) · [MxtConditions](./api/conditions.md) · [MxtValues](./api/values.md) · [MxtCosts](./api/costs.md) · [MxtTriggers](./api/triggers.md) · [MxtAbilities](./api/abilities.md)
 
 ## 返回值与错误 {#返回值与错误}
 

@@ -15,11 +15,11 @@ KubeJS 适合注册具体物品、方块、配方和内容对象；MiXianTu 负�
 
 | 全局对象 | 负责什么 |
 | --- | --- |
-| `MxtActions` | 注册 `mxt:js` Action 回调，或直接运行内置 Action。 |
-| `MxtConditions` | 注册 `mxt:js` Condition 回调，或直接测试内置 Condition。 |
+| `MxtActions` | 注册 `saturn:js` Action 回调，或直接运行内置 Action。 |
+| `MxtConditions` | 注册 `saturn:js` Condition 回调，或直接测试内置 Condition。 |
 | `MxtValues` | 注册或计算 NumberProvider 与 ResourceValueProvider。 |
 | `MxtCosts` | 预检或支付一个 `Cost`。 |
-| `MxtResources` | 把一整份 `Cost` 数组当作一笔原子事务支付。 |
+| `MxtResources` | 模拟整份 `Cost` 数组，通过后按顺序扣除。 |
 | `MxtAbilities` | 施放、授予、撤销与查询实体持有的技能。 |
 | `MxtCultivation` | 增加修为、尝试境界突破。 |
 | `MxtCurses` | 施加（可带时长）、释放、移除与查询诅咒。 |
@@ -32,10 +32,9 @@ KubeJS 适合注册具体物品、方块、配方和内容对象；MiXianTu 负�
 | `MxtQuality` | 读物品堆解析出的品质与所属链条，写覆盖组件或沿链条升一档。 |
 | `MxtSouls` | 回收实体可转移的魂魄。 |
 | `MxtTriggers` | 发布自定义触发器信号，并让脚本订阅信号。 |
-| `MxtLoot` | 注册脚本战利品条件与战利品函数。 |
 | `MxtEvents` | 所有 MXT 服务端生命周期事件。 |
 
-每个对象一个页面，完整方法表、通用数据规则（NumberProvider、`mxt:js` 回调）与错误口径都在 [KubeJS API 参考](./api-reference.md)。
+每个对象一个页面，完整方法表、通用数据规则（NumberProvider、`saturn:js` 回调）与错误口径都在 [KubeJS API 参考](./api-reference.md)。
 
 所有会改动游戏状态的 API 都必须从 `kubejs/server_scripts/` 调用，并进入本体既有的服务端事务和事件流程；客户端脚本只应做只读的事。
 
@@ -90,6 +89,25 @@ MxtActions.entity('example:heal', (entity, params, context) => {
 ```
 
 **四、** 按下面的表决定如何让改动生效。
+
+## 覆盖数据包定义 {#datapack-overrides}
+
+:::warning 同路径的定义会整份替换
+
+`ServerEvents.generateData('last', ...)` 生成的文件优先于已启用的数据包及 `kubejs/data/` 中的同路径文件。覆盖 MiXianTu 注册表条目时，沿用原条目的注册表和完整 ID，并提供整份定义。不同 ID 的条目仍可同时匹配同一对象，并按该注册表自身的规则选择，例如默认品质按 `priority` 比较。
+
+:::
+
+下面的服务端脚本覆盖 `data/example/mxt/default_quality/common_materials.json`。`example:fine` 须已在品质注册表中定义。修改脚本后重新载入世界，使注册表重新读取该定义。
+
+```js title="kubejs/server_scripts/quality_overrides.js"
+ServerEvents.generateData('last', event => {
+  event.json('example:mxt/default_quality/common_materials.json', {
+    items: 'minecraft:cobblestone',
+    quality: 'example:fine'
+  })
+})
+```
 
 ## 重载与重启 {#重载与重启}
 

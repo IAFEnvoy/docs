@@ -80,9 +80,9 @@ Complex values shared by many fields are documented once in [Shared Data Types](
 
 ## Types Handed to Scripts {#types-handed-to-scripts}
 
-With a few exceptions every family pre-registers an `mxt:js` type, which is also the only type that hands behaviour to a script. A script registers a callback in `kubejs/server_scripts/` and a data pack refers to it by `id`:
+When KubeJS is installed, Saturn registers `saturn:js` for the type families below. Register callbacks in `kubejs/server_scripts/` and reference them by `id`. MiXianTu supports `mxt:js` as a compatibility alias for these types.
 
-| Dispatch | `mxt:js` fields | Register with |
+| Dispatch | `saturn:js` fields | Register with |
 | --- | --- | --- |
 | Entity / bi-entity / block / item action | `id`, `params` | `MxtActions.entity` / `biEntity` / `block` / `item` |
 | Entity / bi-entity / block / item / damage condition | `id`, `params` | `MxtConditions.entity` / `biEntity` / `block` / `item` / `damage` |
@@ -91,11 +91,10 @@ With a few exceptions every family pre-registers an `mxt:js` type, which is also
 | Cost | `id`, `params` | `MxtCosts.register` |
 | Trigger | `signal`, `id`, `params` | `MxtTriggers.matcher` |
 | Ability target selector | `id`, `params` | `MxtAbilities.selector` |
-| Vanilla loot condition / function | `id`, `params` | `MxtLoot.condition` / `MxtLoot.function` |
 
-A `mxt:js` trigger writes one extra field, `signal`: the runtime dispatches by signal layer. Callbacks run on the server. A missing or throwing callback falls back to a safe value each time — an action does nothing, a condition is false, a number resolves to `0`, a cost cannot be paid, a trigger never matches, a selector selects nobody — and logs a warning.
+A `saturn:js` trigger writes one extra field, `signal`: the runtime dispatches by signal layer. Callbacks run on the server. A missing or throwing callback falls back to a safe value each time — an action does nothing, a condition is false, a number resolves to `0`, a cost cannot be paid, a trigger never matches, a selector selects nobody — and logs a warning.
 
-A `Trigger` needs that `signal` because the runtime indexes subscriptions as "signal → owner → subscriber". Apart from `Cost`, every callback also gets the formula context of the dispatch; `Cost` is only ever evaluated for a player, so its context is built from that player alone and carries no event payload. Loot conditions and functions are written inside a vanilla loot table (the `condition` / `function` dispatch keys) and likewise only run on the server while loot is generated.
+A `Trigger` needs that `signal` because the runtime indexes subscriptions as "signal → owner → subscriber". Apart from `Cost`, every callback also gets the formula context of the dispatch; `Cost` is only ever evaluated for a player, so its context is built from that player alone and carries no event payload.
 
 ## Related {#related}
 

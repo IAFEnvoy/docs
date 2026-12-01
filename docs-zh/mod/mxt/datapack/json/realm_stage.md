@@ -44,7 +44,7 @@ hide_table_of_contents: true
 
 `passive_modifiers` 的条目写 `attribute`、原版 modifier 的 `id/amount/operation`，可选再写一个公式 `value`。
 
-`costs` 整份数组**全有或全无**；写法见[共享数据类型 · `Cost`](../types/shared_data_types.md#cost)。
+`costs` 按数组原序模拟和实扣。任一模拟失败则不扣款，实扣失败会记录警告并继续。事件改价只调整账户费用，已有费用保留原位置，同一数值的多条费用按原金额比例调整。参见[共享数据类型](../types/shared_data_types.md#cost)。
 
 可在 `success_action` 中使用[转生的寿元行为](../../../reincarnation/datapack.md#actions)。该字段在提交境界后执行，可写成数组，将增寿和其他突破奖励一起配置。
 

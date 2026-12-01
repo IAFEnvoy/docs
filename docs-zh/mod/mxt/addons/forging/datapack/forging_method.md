@@ -20,7 +20,7 @@ description: 锻造手法是单次锻打：它把锻打条推动多少、收什�
 | 字段 | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
 | `value_delta` | Integer | **必填** | 锻打条偏移，不能为 `0`。 |
-| `costs` | `Cost` 数组 | `[]` | 每次锻打的消耗，从锻打者身上扣，整份数组**全有或全无**；写法见[共享数据类型 · `Cost`](../../../datapack/types/shared_data_types.md#cost)。 |
+| `costs` | `Cost` 数组 | `[]` | 每次锻打的消耗，从锻打者身上扣。先模拟全部条目，通过后按序实扣。写法见[共享数据类型 · `Cost`](../../../datapack/types/shared_data_types.md#cost)。 |
 | `condition` | `EntityCondition` | `mxt:always` | 使用该方式的条件。 |
 | `icon` | **图标引用** | 无 | 界面里显示的图标；用物品时还会提供该方法在列表中的名称。 |
 | `cooldown` | Integer | `0` | 锻打冷却，单位 tick，范围 `0..72000`。 |

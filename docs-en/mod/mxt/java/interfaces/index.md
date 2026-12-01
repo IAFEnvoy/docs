@@ -13,7 +13,7 @@ Six groups by purpose, one page per interface:
 
 | Group | Interfaces | Where |
 | --- | --- | --- |
-| Aura storage | [AuraAccess](./aura/aura-access.md), [ItemAuraAccess](./aura/item-aura-access.md), [UseItemAuraAccess](./aura/use-item-aura-access.md) | `com.iafenvoy.mxt.api` |
+| Aura storage | [AuraHandler](./aura/aura-handler.md), [ItemAuraAccess](./aura/item-aura-access.md), [UseItemAuraAccess](./aura/use-item-aura-access.md) | `com.iafenvoy.mxt.api` |
 | Creature contracts | [Contractable](./creature/contractable.md), [ContractOperations](./creature/contract-operations.md), [CaptureListener](./creature/capture-listener.md), [Perchable](./creature/perchable.md) | `com.iafenvoy.mxt.api` |
 | Wheel and keys | [WheelMenuEntry](./wheel/wheel-menu-entry.md), [WheelSource](./wheel/wheel-source.md), [WheelEntryKind](./wheel/wheel-entry-kind.md), [Togglable](./wheel/togglable.md) | the first three in `api`, `Togglable` in `data/ability` |
 | Definitions and costs | [Cost](./definition/cost.md), [TooltipAppender](./definition/tooltip-appender.md) | `api`, `data/cost`, NeoForge |

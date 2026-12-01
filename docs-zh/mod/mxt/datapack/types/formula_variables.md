@@ -74,7 +74,9 @@ description: 公式变量、提供来源与无效变量处理。
 | `minecraft:attack_damage` | `caster_minecraft_attack_damage` |
 | `example:fire`（一个元素） | `caster_element_example_fire` |
 
-已加载注册表里的每个数值与属性都能这么点名，实体当前用不用它都无所谓。两个不同的 ID 可能压平成同一个名字（`example:fire_qi` 与 `example_fire:qi` 都会变成 `example_fire_qi`），这种情况会报出来，不会静默取其中一个。
+数据包可用 `caster_ID_<类型>_<完整ID的UTF-8十六进制>` 指定唯一条目，也可将前缀改为 `target_`。类型为 `resource`、`attribute` 或 `element`。例如数值 `example:fire/qi` 对应 `caster_ID_resource_6578616d706c653a666972652f7169`。
+
+同一注册表中有多个 ID 生成同一个旧变量名时，旧名失效，日志列出冲突 ID 及各自的完整变量名。唯一的旧名继续可用。
 
 客户端只认识自己收到的属性，没同步过来的属性读作 `0`，所以客户端的预览不会编出一个服务端没给过的数。
 

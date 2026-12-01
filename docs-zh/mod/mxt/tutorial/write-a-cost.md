@@ -36,7 +36,7 @@ description: 统一消耗数组的类型、支付通道、重复目标诊断、�
 
 ```json
 "costs": [
-  {"type": "mxt:resource", "resource": "example:qi", "amount": 10}
+  {"type": "saturn:resource", "resource": "example:qi", "amount": 10}
 ]
 ```
 
@@ -60,23 +60,23 @@ description: 统一消耗数组的类型、支付通道、重复目标诊断、�
 | --- | --- | --- |
 | `saturn:resource` | `resource`、`amount` | 付款者自己的数值账户。 |
 | `mxt:aura` | `aura`、`amount` | 按灵气身份扣；扣哪一份由付款通道决定，见下。 |
-| `mxt:item` | `items`、`amount` | 匹配的物品，向上取整。 |
-| `mxt:js` | `id`、`params` | 交给服务端脚本回调。 |
+| `saturn:item` | `items`、`amount` | 匹配的物品，向上取整。 |
+| `saturn:js` | `id`、`params` | 交给服务端脚本回调。 |
 
 ```json
 "costs": [
-  {"type": "mxt:resource", "resource": "example:qi", "amount": 10},
+  {"type": "saturn:resource", "resource": "example:qi", "amount": 10},
   {"type": "mxt:aura", "aura": "example:qi", "amount": 2},
-  {"type": "mxt:item", "items": ["minecraft:emerald", "#c:gems"], "amount": 2},
+  {"type": "saturn:item", "items": ["minecraft:emerald", "#c:gems"], "amount": 2},
   {"type": "saturn:js", "id": "example:quest_token", "params": {"count": 3}}
 ]
 ```
 
 **`saturn:resource` 点的是一个数值，`mxt:aura` 点的是一门灵气身份**——这是两件不同的事。灵气是身份、数值是存量：灵气定义指出「这门灵气用哪个数值来度量」，所以付款者自己支付一笔 `mxt:aura` 时，扣的是那个数值。
 
-`mxt:item` 的 `items` 是一个 [`ItemMatcher`](../datapack/types/other/item-matcher.md)：裸物品 ID、`#物品标签`，或带 `type` 的匹配条目，三种混在一个数组里。它的 `amount` **向上取整**，所以写 `1.5` 是取走 2 个；取整后非正或非有限表示这一笔无法支付，而不是「取走 0 个」。
+`saturn:item` 的 `items` 是一个 [`ItemMatcher`](../datapack/types/other/item-matcher.md)：裸物品 ID、`#物品标签`，或带 `type` 的匹配条目，三种混在一个数组里。它的 `amount` **向上取整**，所以写 `1.5` 是取走 2 个；取整后非正或非有限表示这一笔无法支付，而不是「取走 0 个」。
 
-`mxt:aura` 比另外三种多一件事：**它能扣的不止一份存量**。付款者自己支付时，扣的是这门灵气所度量的那个数值；由场地从**共享灵气池**支付时（修炼 `costs` 里的灵气条目），先按同区块多人修炼的池子分配份额缩放，再由池子全有或全无地扣；从**方块实体的自有存量**支付时（灵气合成配方的 `aura`），扣这门灵气本身、按整单位向上取整。同一份 `mxt:aura` 条目写在哪，就由那处的通道决定它扣在哪——条目自己不带这个信息。
+`mxt:aura` 比另外三种多一件事：**它能扣的不止一份存量**。付款者自己支付时，扣的是这门灵气所度量的那个数值；由场地从**共享灵气池**支付时（修炼 `costs` 里的灵气条目），先按同区块多人修炼的池子分配份额缩放，再由池子全有或全无地扣；从**方块实体的自有存量**支付时（灵气合成配方的 `aura`），扣这门灵气本身，保留小数。同一份 `mxt:aura` 条目写在哪，就由那处的通道决定它扣在哪——条目自己不带这个信息。
 
 灵气合成配方的 `aura` **只收 `mxt:aura` 条目**，写别的类型是加载错误；它还接受映射写法：键是灵气 id、值是数值提供器。
 
@@ -92,7 +92,7 @@ description: 统一消耗数组的类型、支付通道、重复目标诊断、�
   "costs": [
     {"id": "example:qi", "amount": 10},
     {"type": "mxt:aura", "aura": "example:qi", "amount": 2},
-    {"type": "mxt:item", "items": ["minecraft:emerald", "#c:gems"], "amount": 2}
+    {"type": "saturn:item", "items": ["minecraft:emerald", "#c:gems"], "amount": 2}
   ],
   "cooldown": 40,
   "condition": {"type": "mxt:has_realm", "aura": "example:qi"}
@@ -135,13 +135,13 @@ costs = [qi ×10, aura example:qi ×2, emerald ×2]
 
 **拒绝发生在动作执行之前**，这一点比那句文案重要：技能不会先进冷却再扣钱、符箓不会先消耗再报错、阵法不会先激活再欠费。`CostFailure` 是个枚举值，不是异常——同一份定义永远加载得进来，只是无法支付时干干净净地停在该停下的一步。
 
-缺通道**只会被报成「无法支付」**，永远不会被报成「定义坏了」：`mxt:item` 需要玩家背包，付款者不是玩家（或阵法没有阵主）就是无法支付；`mxt:js` 需要玩家。付款者本身是**活着的实体**——玩家、生物、召唤物都算，不一定非是玩家。
+缺通道**只会被报成「无法支付」**，永远不会被报成「定义坏了」：`saturn:item` 需要玩家背包，付款者不是玩家（或阵法没有阵主）就是无法支付；`saturn:js` 需要玩家。付款者本身是**活着的实体**——玩家、生物、召唤物都算，不一定非是玩家。
 
 反过来说，**解不出来的条目会让整份定义加载失败**（未知 `type`、缺必填字段都会）：`costs` 数组**不套用**容错列表的口径，不存在「打一条警告然后把这一项丢掉」。
 
 ## 第 6 步 —— 脚本消耗 {#第-6-步-——-脚本消耗}
 
-`mxt:js` 类型是给脚本自己实现一种代价的口子，注册点在服务端脚本里：
+`saturn:js` 类型是给脚本自己实现一种代价的口子，注册点在服务端脚本里：
 
 ```js
 // kubejs/server_scripts/mxt_costs.js
@@ -165,7 +165,7 @@ MxtCosts.register('example:quest_token',
 {"type": "saturn:js", "id": "example:quest_token", "params": {"count": 3}}
 ```
 
-三条要记住的：**别用同一个 id 注册两次**（后注册的覆盖先注册的）；**回调没注册时这一笔永远无法支付**，日志里会写 `Unknown KubeJS cost` 并带上那个 id、说明这笔消耗无法支付——类型照样加载，只是没人替它答话；**这个类型不需要 KubeJS 也在**：`mxt:js` 无条件注册，用它的包永远加载得进来，只是在脚本缺席时无法支付。
+请为每个回调使用唯一 ID。安装 KubeJS 后才注册 `saturn:js` 类型，找不到回调时该条目无法通过模拟。
 
 ## 在游戏里验证 {#在游戏里验证}
 
@@ -193,7 +193,7 @@ MxtCosts.register('example:quest_token',
 | 报 `Every entry of an aura cost list must be an mxt:aura cost` | 灵气合成配方的 `aura` 里写了别的类型。这个字段只收 `mxt:aura`。 |
 | 报 `Unknown KubeJS cost`（带那个 id，并说明这笔消耗无法支付） | 脚本消耗的回调没有注册（脚本没加载、id 写错、或注册在客户端脚本里）。类型本身照常加载。 |
 | 整份定义加载失败 | `costs` 数组里有一项解不出来（未知 `type`、缺必填字段）。这个数组不套容错列表的口径，不会只丢那一项。 |
-| 消耗从头到尾收不到 | 付款者不提供这条通道：`mxt:item` / `mxt:js` 需要玩家。这报成「无法支付」，不报成定义坏了。 |
+| 消耗从头到尾收不到 | 付款者不提供这条通道：`saturn:item` / `saturn:js` 需要玩家。这报成「无法支付」，不报成定义坏了。 |
 | 消耗被扣了两次 | 多次 `MxtCosts.consume` 是独立付款；需要统一模拟整份数组时使用 `MxtResources`，实扣失败仍只 WARN 并继续。 |
 | 实扣输出 WARN，业务仍继续 | 模拟已通过；实扣阶段失败按设计继续，不回滚、不取消。只报告已知真实扣量，检查重复费用、库存变化和脚本回调。 |
 | 改了数据包文件却什么也没变 | 数据包注册表在世界加载时读，`/reload` 不重读。服务端脚本相反：`/reload` 会重新执行它们。 |

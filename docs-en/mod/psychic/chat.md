@@ -1,16 +1,18 @@
 ---
 title: Chat Configuration
-description: Configure client-side names, data pack lexicons, offline routing, and model fallback.
+description: Configure client-side names, data pack routing, and model fallback.
 sidebar_position: 2
 ---
 
 ## How names and quantities are recognized
 
-Before sending a `!` instruction, the client annotates the original text using item and block names from its current language and resource packs, plus the material word lists sent by the server. The server validates registry references by ID, then selects the companion and task. You can also enter an explicit ID such as `minecraft:raw_iron` to distinguish entries with the same name.
+The client uses its selected language, translations, and material word lists from resource packs to annotate `!` instructions. It sends the original text and the matched IDs and quantities. The server checks that referenced entries and tags exist, then validates quantities, task arguments, and permissions.
 
-Add material aliases and local units at `data/<namespace>/psychic/material_language/<name>.json`. The built-in English words include a stack of 64 and half a stack of 32. This example lets `fetch 2 bundles raw metal` resolve to 16 raw iron. After changing the material language data pack registry, reopen the world or restart the server.
+Name matching covers translated items, blocks, entity types, effects, attributes, villager professions, enchantments, paintings, armor trims, instruments, jukebox songs, potions, banner patterns, biomes, dimensions, dimension types, and structures. It also uses NeoForge translations for nonempty tags in the supported registries. Use an explicit ID to distinguish entries with the same name. For tasks that accept item tags, an instruction such as `!Blade fetch 4 #c:foods/raw_meat` can take a mix of matching items.
 
-```json title="data/example/psychic/material_language/en_us.json"
+Put additional material aliases and units in `assets/<namespace>/psychic/material_language/<name>.json` in a client resource pack. The built-in English words include a stack of 64 and half a stack of 32. With this example installed, `!Blade fetch 2 bundles raw metal` requests 16 raw iron.
+
+```json title="assets/example/psychic/material_language/en_us.json"
 {
   "language": "en_us",
   "items": {
@@ -36,24 +38,35 @@ Add material aliases and local units at `data/<namespace>/psychic/material_langu
 | `units`, `quantities` | Unit multipliers or fixed quantities from 1 to 64. |
 | `digits`, `ten` | Custom single-character digits and a tens marker. |
 
-All fields are optional. Maps such as `units` default to empty, and the built-in English and Chinese lists still participate in matching. Reload client resources after changing a display name in a resource pack.
+All fields are optional. Apply resource-pack changes by reloading client resources with `F3+T`. Mods can add client processors through the Assistant Core registry. [Annotation Processor guide](../../library/assistant-core/annotation-processor.md)
 
 ## Tune local intent matching
 
-The local router tries task `commands` and structured arguments before matching examples for tasks without arguments. Add a routing lexicon under `data/<namespace>/assistant_core/routing_lexicon/` with `scope` set to `psychic:spirit_call`. Use `zh` or `en` as the routing language. Run `/reload` to apply synonym and concept weight changes. For example, adding “when does work finish” to `remaining_time` can map it to the companion's status task. [Synonyms, weights, and a complete example](../../library/assistant-core/text-routing.md#routing-lexicon)
+The local router first looks for a structured directive. It identifies an operation and fields such as item, count, source, destination, and condition. The companion's available tasks declare how to match those fields and assemble arguments in `routing`. For example, `!this smelt all minecraft:raw_iron` selects the bulk-smelting task. If no directive applies, the router can also match explicit `commands` and score `examples` for tasks without arguments.
+
+- Define synonyms and concept weights in `data/<namespace>/assistant_core/routing_lexicon/`. Use `scope: "psychic:spirit_call"` and language key `en` or `zh`. A module's `trigger_words` maps task IDs to lexicon concept IDs. [Routing lexicon examples](../../library/assistant-core/text-routing.md#routing-lexicon)
+- Add phrases that populate directive fields in `data/<namespace>/assistant_core/routing_grammar/`. Use the same scope and language keys. Grammar phrases can reuse slots such as `<item>` and `<container>` across tasks.
+
+Run `/reload` to apply changes to the lexicon and grammar. Reopen the world or restart the server after changing task and module registry entries.
 
 ## Configure model fallback
 
-When local routing cannot resolve an instruction, Psychic can ask a model to choose among the companion's available tasks. Set `PSYCHIC_MODEL_API_KEY` in the environment of the game process hosting the world. For a DeepSeek endpoint, you can also use `DEEPSEEK_API_KEY`. On multiplayer this process runs on the server. In single-player it runs in your local game.
+If local routing leaves an instruction unresolved, Psychic can ask a model to choose from that companion's available active and instant tasks. Set `PSYCHIC_MODEL_API_KEY` in the environment of the process hosting the world. For a DeepSeek endpoint, `DEEPSEEK_API_KEY` also works. Set it on the dedicated server for multiplayer or in the local game process for single-player.
 
-Open Psychic's server settings from the Mods menu, or edit the `ai` section of `config/psychic/psychic-server.json` in the game directory. Only server operators can edit a remote server's settings. Changes take effect the next time the server starts. On first use, Psychic imports existing settings from `config/psychic-ai.toml`.
+Open Psychic's server settings from the Mods menu or edit the `ai` section of `config/psychic/psychic-server.json`. Restart the process hosting the world to apply changes.
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
-| `enabled` | `true` | Enables model fallback. Set it to `false` to disable fallback. |
+| `enabled` | `true` | Enables model routing and free chat. |
 | `endpoint` | `https://api.deepseek.com/chat/completions` | OpenAI-compatible Chat Completions endpoint. |
 | `model` | `deepseek-chat` | Model name sent to the endpoint. |
-| `api_key_required` | `true` | Requires a configured key. Set to `false` for a compatible local endpoint that accepts requests without a key. |
+| `api_key_required` | `true` | Requires a key. Set to `false` for a compatible local endpoint that accepts requests without one. |
 | `output_token_parameter` | `max_tokens` | Request field for the output token limit. |
 
-When fallback is enabled and the endpoint's key requirements are met, the model can receive the original instruction and recognized references. The server validates the chosen task, target permissions, and arguments. Local instructions remain available without a model.
+The model can receive the instruction and annotated references. It can use `lookup_registry`, `lookup_tag`, and `lookup_recipe` to query loaded game data. Each instruction allows up to two read-only queries across matching companions, with at most six results per query and a total routing timeout of 12 seconds. The server validates the chosen task, arguments, and target permissions.
+
+If the model returns candidates, reply in ordinary chat with `1`, `2`, or `3` within 30 seconds. The server rechecks the chosen task before executing it. Sending a new `!` instruction clears the old choices.
+
+## Chat with a companion
+
+Send `!Blade chat How are you?` to one companion. Free chat uses the configured model to generate a short reply and costs 20 mana with the default growth profile. Local task commands remain available without a model.

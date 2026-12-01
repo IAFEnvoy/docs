@@ -13,6 +13,7 @@ const styles = {
   'mod/starting-point-buy': () => import('./styles/origins.css'),
   'mod/system': () => import('./styles/system.css'),
   'mod/mxt': () => import('./styles/mxt.css'),
+  'mod/psychic': () => import('./styles/mxt.css'),
 };
 
 export default function DirectoryDocItem(props) {

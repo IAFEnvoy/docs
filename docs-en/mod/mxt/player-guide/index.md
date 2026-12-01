@@ -16,7 +16,7 @@ The mod itself provides framework items, slots, commands and interaction; the ac
 | Place the HUD, read the bars and open the character panel | [HUD and Panels](./hud.md) |
 | Use the Spirit Crafting Table, display stands and Curios slots | [Workstations, Display Stands and Slots](./workstations.md) |
 | Brew pills, draw talismans and refill pigment | [Alchemy and the Brush](./brush-and-pigment.md) |
-| Look up the Rift block and the Rift Anchor | [Rifts](./rift.md) |
+| Look up Rift Anchor placement and editing controls | [Rifts](./rift.md) |
 | Summon and customize burning meteors | [Meteors](./meteor.md) |
 | Debug or manage gameplay with commands | [Commands](./commands.md) |
 | Look up the server configuration entries | [Server Configuration](./config.md) |

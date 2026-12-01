@@ -4,25 +4,41 @@ description: Awaken tools, weapons, and machines and give them orders through Mi
 sidebar_position: 0
 ---
 
-Psychic lets you awaken swords, tools, and machines as companions. A tool can ride on your back, hover nearby, or fly out to work. An awakened furnace can gather supplies, smelt materials, and return its output to a container. You can name multiple companions and address them through Minecraft chat.
+Awaken your tools, weapons, and machines as companions. Give them names and call them in Minecraft chat to mine blocks, bring you supplies, or keep your workshop running.
+
+- **Fly and fight alongside you.** Press **Q** while holding your awakened tool to send it into a hover. Let it fly freely or recall it to your back. A spirit sword can assist in combat, protect you, and bring back drops from mobs it kills.
+- **Work with tools and blocks.** Send a pickaxe to mine a block, ask a chest for supplies, or ring a bell from chat. A furnace can fetch ingredients and fuel and keep checking nearby barrels for raw iron, returning the ingots to the source barrel.
+- **Grow through work.** Companions spend mana on flight and work and recover it over time. Some tasks award experience. Leveling up increases mana capacity and regeneration.
+
+## Installation
 
 | Component | Version |
 | --- | --- |
 | Minecraft | 26.1.2 |
 | NeoForge | 26.1.2.129 or a newer 26.1.2 build |
-| Psychic | 1.0.0 |
-| Assistant Core | 1.0-beta.1, bundled with Psychic |
-| Saturn | 1.4-beta.1 |
+| Psychic | 1.0-beta.1 |
+| Saturn | 1.4-beta.1 or newer |
 | Jupiter | 2.4.2 or newer |
 | Java | 25 |
-| KubeJS | Optional. 26.1.2-8.0.8 for scripting. |
+| KubeJS | Optional for scripting. The project builds against 26.1.2-8.0.8. |
+| Jade | Optional for companion names and mana bars. |
 
-Install the Psychic, Saturn, and Jupiter JARs in `mods/` on the client and server. NeoForge loads Assistant Core from inside the Psychic JAR.
+Install Psychic, Saturn, and Jupiter in `mods/` on both the client and server. Psychic includes Assistant Core. Install Jade if you want to see a flying companion's or awakened block's name and mana in the tooltip.
 
-To build from source, run `git submodule update --init --recursive` and then `./gradlew build`. The bundled Psychic JAR is in `build/libs/`.
+## Get started
 
-- Awaken, name, and command your first companion. [Player guide](./play.md)
-- Configure material names, local routing, and model fallback. [Chat configuration](./chat.md)
+As an operator, hold a supported item and run `/psychic awaken`, or look at a supported block and run `/psychic awaken block`. Only the companion's owner can give it orders. Modpacks can define their own survival awakening rules with Saturn.
+
+Built-in orders work offline. Servers can optionally configure an AI model for free chat and for orders the local router cannot resolve.
+
+- Awaken your first companion and try the built-in commands. [Player guide](./play.md)
+- Understand what starts a task and how it runs. [Task Concepts](./concepts.md)
+- Look up default tasks, commands, and mana costs. [Built-in behaviors](./behaviors.md)
+- Configure names, local routing, and model fallback. [Chat configuration](./chat.md)
 - Add companions and tasks with data packs, resource packs, Java, or KubeJS. [Extension guide](./extensions.md)
+
+## Build from source
+
+Clone with `--recurse-submodules` or run `git submodule update --init --recursive` in an existing checkout. Run `./gradlew build` with Java 25. The packaged Psychic JAR is in `build/libs/`. Use `./gradlew runTestClient` or `./gradlew runTestServer` to load the separate `psychic_test` mod and its example data packs in a development instance.
 
 [Assistant Core](../../library/assistant-core/index.md) · [Saturn](../../library/saturn/index.md) · [Jupiter](../../library/jupiter/index.md)

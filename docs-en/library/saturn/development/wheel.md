@@ -3,7 +3,7 @@ title: Extensible wheel
 sidebar_position: 4
 ---
 
-Saturn provides native Minecraft wheel and configuration screens, a twelve-slot main layout, automatic pages, key bindings, and a HUD grid. The wheel has no AUI dependency. Client entries describe presentation; registered server kinds execute requests.
+Saturn uses ApricityUI for the radial wheel and its single-pool configuration screen when the mod is installed on the client. Otherwise, it uses Minecraft's built-in UI. Both screens use the same twelve-slot main layout, automatic pages, key bindings, and HUD grid. Client entries describe presentation, while registered server kinds execute requests.
 
 ## Register kinds and sources
 

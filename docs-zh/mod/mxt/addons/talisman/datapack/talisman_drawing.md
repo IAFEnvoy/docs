@@ -31,7 +31,7 @@ description: 画符工作站配方的符形、判分参数、分档产物与额�
 | `unlock_condition` | [实体条件](../../../datapack/types/condition/entity_condition_types.md) | `mxt:always` | 这位玩家此刻能不能在这台工作站里选到这份符方，打开界面时现算。 |
 | `talisman` | 符箓 id | **必填** | 这份符方画出来的那张符，见 [talisman](../../../datapack/json/talisman.md)。**命中任意一档产出的都是它**；一份符方一种符，要"下品 / 常品 / 完美"三份定义就写三份符方。ID 写错会让整个文件加载失败。 |
 | `paper` | 材料（原版 `Ingredient`） | 标签 `#mxt:talisman_paper` | 这份符方画在什么纸上：开局时从界面那一格取走 1 份。写法与任何配方材料相同——`"mxt:blank_talisman"`、`["a", "b"]`、`"#标签"`，或自定义材料 `{"neoforge:ingredient_type": "mxt:quality", "items": …, "min_quality": …}`（见[按档位筛物品](../../../datapack/json/quality.md#gating)）。不写就是 `mxt:talisman_paper` 标签，也就是从前的行为。**槽位本身只认那个标签**（客户端也要答得出"这算不算纸"），所以这个字段是"在标签范围内再收窄"：写到标签外面的纸永远开不了局。 |
-| `costs` | 数组，条目见 [`Cost`](../../../datapack/types/shared_data_types.md#cost) | `[]` | **只写额外消耗**：这个配方类型自己永远从界面那一格取走 1 × `paper`，写不写 `costs` 都存在。那一格是菜单自己的临时格（照原版工作台，关界面把格里剩下的还给玩家），`mxt:item` 条目从那一格扣，其余类型由玩家付。符纸是标签 `mxt:talisman_paper`（本体只放 `mxt:blank_talisman` 进去，内容可以往标签里加自己的纸）。 |
+| `costs` | 数组，条目见 [`Cost`](../../../datapack/types/shared_data_types.md#cost) | `[]` | **只写额外消耗**：这个配方类型自己永远从界面那一格取走 1 × `paper`，写不写 `costs` 都存在。那一格是菜单自己的临时格（照原版工作台，关界面把格里剩下的还给玩家），`saturn:item` 条目从那一格扣，其余类型由玩家付。符纸是标签 `mxt:talisman_paper`（本体只放 `mxt:blank_talisman` 进去，内容可以往标签里加自己的纸）。 |
 | `pattern` | 对象 | **必填** | 画什么，见下。 |
 | `background_color` | `RGBColor` | `#FFFE85` | 纸面的底色（浅黄）。 |
 | `foreground_color` | `RGBColor` | `#FF0000` | **玩家画出来的那条线**的颜色（纯红）。**参考层（`pattern.guide` 描红该层）不吃它**——参考层一直是那身淡褐，否则与笔画分不开。 |
@@ -84,7 +84,7 @@ description: 画符工作站配方的符形、判分参数、分档产物与额�
 
 ## 材料与颜料 {#材料与颜料}
 
-界面那一格只接受符纸（标签 `mxt:talisman_paper`，本体往里面放的是 `mxt:blank_talisman`；内容可以加自己的纸），而这一格收下之后**由配方的 `paper` 决定这份符方收不收、取走哪一份**：不写 `paper` 就是标签里任意一张，写成带档位要求的材料就只收够档的那种（不够档时这份符方在列表里永远是"选不了"的状态）。这一张由配方类型自己扣，删不掉。所以 `costs` 里额外写的 `mxt:item` 实际上只有"再多一张纸"能成立。其余条目（`saturn:resource` / `mxt:aura` / `mxt:js`）照普通消耗的规则由玩家付。**画到一半关掉界面 = 这次画符判失败**（符纸不退、配方的 `failure_action` 照跑）；一笔都没画就关则整格退回背包。
+界面那一格只接受符纸（标签 `mxt:talisman_paper`，本体往里面放的是 `mxt:blank_talisman`；内容可以加自己的纸），而这一格收下之后**由配方的 `paper` 决定这份符方收不收、取走哪一份**：不写 `paper` 就是标签里任意一张，写成带档位要求的材料就只收够档的那种（不够档时这份符方在列表里永远是"选不了"的状态）。这一张由配方类型自己扣，删不掉。所以 `costs` 里额外写的 `saturn:item` 实际上只有"再多一张纸"能成立。其余条目（`saturn:resource` / `mxt:aura` / `saturn:js`）照普通消耗的规则由玩家付。**画到一半关掉界面 = 这次画符判失败**（符纸不退、配方的 `failure_action` 照跑）；一笔都没画就关则整格退回背包。
 
 **颜料不计入 `costs`**：每笔按长度扣除符笔组件 `mxt:brush_pigment` 中的存量。蘸料方式、颜料标签和本体配置见[符笔与颜料](../../../player-guide/brush-and-pigment.md)；工作站没有专用颜料槽。
 

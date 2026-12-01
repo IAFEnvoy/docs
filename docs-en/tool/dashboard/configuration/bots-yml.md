@@ -38,6 +38,7 @@ QQ events always use **WebSocket**. Do not add `webhook_url` or a callback liste
 | `dashboard_url` | string | `""` | Optional external HTTP(S) dashboard address for final-report share links that need no login; no credentials, query or fragment |
 | `providers` | object | QQ disabled | Platform configuration; currently supports `qq` |
 | `targets` | array | `[]` | Static recipients; may remain empty while groups bind through the website |
+| `subscriptions` | array | `[]` | Per-target repository restrictions using full names or regex patterns; targets without rules receive all repositories |
 
 ## providers.qq
 
@@ -74,6 +75,42 @@ targets:
 For groups, [website code binding](../features/bot-notifications.md) avoids obtaining an OpenID manually. Static and website recipients coexist; website unbinding does not remove configuration targets. Newly added recipients only receive future notifications.
 
 The group owner must still allow proactive messages in the bot's **group message settings** in mobile QQ. Configuring or binding a destination does not grant this permission.
+
+## Subscribe groups to repositories
+
+`subscriptions` filters both new issues and preprocessing report summaries for website bindings and static `targets`. Bind the group first or add it to `targets`; a subscription rule does not create a recipient.
+
+```yaml
+subscriptions:
+  - provider: qq
+    type: group
+    id: "GROUP_A_OPENID"
+    repos:
+      - "IAFEnvoy/IceAndFire-CE"
+      - 'regex:IAFEnvoy/Re-Avaritia.*'
+  - provider: qq
+    type: group
+    id: "GROUP_B_OPENID"
+    repos:
+      - 'regex:IAFEnvoy/.*'
+  - provider: qq
+    type: group
+    id: "PAUSED_GROUP_OPENID"
+    repos: []
+```
+
+| Field or syntax | Behavior |
+| --- | --- |
+| `provider`, `type`, `id` | Identify one recipient exactly; group IDs are OpenIDs shown under Agent → Settings after login |
+| `repos: ["owner/repo"]` | Receive that repository only, case-insensitively |
+| `repos: ['regex:Owner/Repo.*']` | Go regular expression, matching the entire `owner/repo` case-insensitively |
+| `repos: ["*"]` | Receive all repositories |
+| `repos: []` or omitted `repos` | Pause all repository notifications for that target, preserving bindings and command replies |
+| Target without a rule | Receive all repositories for compatibility with existing configuration |
+
+Use one rule per target. Multiple entries are alternatives and can mix exact names and regular expressions. `'regex:IAFEnvoy/(IceAndFire.*|Re-Avaritia.*)'` matches two repository families. Lookaround and backreferences are unsupported; YAML single quotes preserve backslashes, for example `'regex:Owner/Repo\d+'`. Invalid expressions or repository names produce a startup error and leave notifications disabled.
+
+Restart after changes. Old notifications are not backfilled, and queued messages outside the new scope are discarded on startup. Older reports without recoverable repository identity are also discarded for restricted targets to avoid misdelivery. Report summaries are generated after filtering; without recipients, no summary model call or share creation occurs.
 
 ## Applying settings and storage
 

@@ -50,7 +50,7 @@ The fields this ability reads (`cooldown` and the four action fields below it ar
 | --- | --- |
 | `type` | Selects the lifecycle from the built-in `ability_type` registry; every type is on [Ability Types](../datapack/types/other/ability.md). |
 | `icon` | Optional. A bare string is a 16x16 GUI texture; an object is an item stack template (`{"id": ...}`, optionally `count` and `components`). Without it the entry is drawn with its name. |
-| `costs` | A list of `Cost` objects, paid before the behaviour runs, all or nothing as one array. The four entries and the `{"id": ..., "amount": ...}` shorthand are on [Cost Types](../datapack/types/other/cost-type.md). |
+| `costs` | A list of `Cost` objects, paid before the behaviour runs. Simulate the full array before deducting in order. The four entries and the `{"id": ..., "amount": ...}` shorthand are on [Cost Types](../datapack/types/other/cost-type.md). |
 | `cast_time` | Cast duration in ticks. |
 | `cooldown` | Cooldown in ticks, reported back to the client so the wheel can lay the cooldown sheet over that sector's icon and say "On cooldown 4.3s" - the seconds left, always one decimal. |
 | `condition` | An entity condition that must pass before the ability can be used. Its only job here is to keep Mortals from throwing bolts. For a passive `mxt:modifier` or `mxt:aura` ability the same field keeps working after the cast: it is re-checked every tick and the passive effect is withdrawn while it fails. |

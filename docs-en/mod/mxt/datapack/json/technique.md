@@ -54,9 +54,9 @@ A technique that defines no mastery may omit `default_level`.
 
 Without `mastery_resource` a technique never advances.
 
-The levels themselves belong to the chain, so one chain can be shared by several techniques while each technique decides what its levels grant and what they ask for. The entry level (`default_level`) is where a holder starts, so it **needs** no entry; write one anyway and its `ability` still counts at that level while its `condition` is only decoded and never gates anything, because nothing ever advances *into* the entry level. Every level after the entry level **must** be configured, and a configured level the technique can never reach from its `default_level` is rejected while the chain is rebuilt — a chain cannot be climbed through a step that nothing describes.
+Several techniques can share one progression chain. Each technique defines what its levels require and grant. Configuration for the starting level (`default_level`) is optional. If supplied, its `ability` applies at that level. Its `condition` is unused because holders start there.
 
-`granted_abilities` and `configuration` are independent: the first list is active as soon as the technique is learned, the second accumulates as the holder's level advances. `configuration` needs `default_level` to name the chain it belongs to, so writing it without `default_level` errors while the datapack is parsed; a missing intermediate level or an unreachable key is rejected while the chain is rebuilt.
+`granted_abilities` apply as soon as the technique is learned. The grants in `configuration` accumulate with the holder's level. A technique that supplies `configuration` must name its `default_level`. Rebuilding the chain reports missing or unreachable level configurations and keeps the technique available. A level without configuration adds no advancement condition, ability grants, or entry action.
 
 Advancement is driven by data rather than by the technique file alone: `mastery_resource` decides **what** measures mastery, the level's own `mastery` decides **how much** is needed, the level's `condition` decides **what else** has to hold, and whatever content lives outside the technique decides how the value grows (a trigger rule, a cultivation profile, or a script).
 

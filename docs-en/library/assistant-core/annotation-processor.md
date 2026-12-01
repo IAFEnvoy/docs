@@ -87,13 +87,13 @@ The registry runs matching processors in ID order. It deduplicates registry cand
 
 ## Try the demo {#demo}
 
-For the first example, name an awakened tool `Blade` and place at least eight raw iron in a nearby container. Use the Java processor above or install the demo data pack in the world's `datapacks/` folder and reopen the world. The pack uses Psychic's built-in material processor and is compatible with Minecraft 26.1.2.
+For the first example, name an awakened tool `Blade` and place at least eight raw iron in a nearby container. Use the Java processor above or place the demo resource pack in the client's `resourcepacks/` folder and enable it through the Resource Packs menu. The pack uses Psychic's built-in material processor on Minecraft 26.1.2.
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-<a href={useBaseUrl('/resources/assistant-core/annotation-demo-26.1.2-datapack.zip')} download data-no-link-preview>Download the demo data pack</a>
+<a href={useBaseUrl('/resources/assistant-core/annotation-demo-26.1.2-resourcepack.zip')} download data-no-link-preview>Download the demo resource pack</a>
 
-```json title="data/example/psychic/material_language/demo.json"
+```json title="assets/example/psychic/material_language/demo.json"
 {
   "items": {
     "minecraft:raw_iron": ["ember ore", "余烬矿", "ore sample", "原矿样本"],

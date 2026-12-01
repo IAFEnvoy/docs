@@ -89,7 +89,7 @@ On the source tier it never applies, and nothing is reported: `common`'s `upgrad
 - A tier with no `upgrade_costs` makes the step into it free; an empty array is free too.
 - To make a tier the top, leave its `next` out. A tier that writes `next` without `upgrade_costs` still has that step, at an empty price.
 - A tier with no `next` that writes `upgrade_costs` or an `upgrade_condition` other than `mxt:always` reports `declares upgrade_costs or upgrade_condition but no next tier`.
-- Upgrading is atomic: when the condition fails or the cost cannot be paid, the stack does not move and no tier is written.
+- The upgrade writes the new tier after its condition and cost simulation pass. A failed deduction logs a warning and the upgrade proceeds.
 
 `upgrade_condition` decides whether the step may be walked, and is checked before anything is paid; `condition` decides whether an item of that tier can be used at all.
 

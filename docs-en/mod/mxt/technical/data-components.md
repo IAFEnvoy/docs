@@ -41,8 +41,8 @@ The **Payload** column is the Java shape the codec decodes into, not JSON key na
 
 | Component id | Payload | What it does |
 | --- | --- | --- |
-| `mxt:item_aura` | `{ "per_item": number }` | Remaining aura per ordinary fuel item. A legacy scalar is a stack total and is converted on load. |
-| `mxt:spirit_storage` | `amounts`, optional `per_item` | Finite, non-negative amounts keyed by aura ID. Spirit stones use `per_item: true` for a per-item balance. Talismans and artifacts use their own storage rules. A missing component means a full stone or an empty talisman. An empty map records a drained store. |
+| `mxt:item_aura` | `{ "per_item": number }` | Stores the remaining aura per ordinary fuel item. |
+| `mxt:spirit_storage` | `amounts`, optional `per_item` | Finite, non-negative amounts keyed by aura ID. Spirit stones read the balance only when `per_item` is `true`. Talismans and artifacts use their own storage rules. Fresh stones count as full, and uncharged talismans count as empty. An empty map records a drained store. |
 | `mxt:artifact_state` | `ArtifactStateComponent` (optional `owner_uuid`, `owner_name`, `nourishment`) | An artifact's owner and how well it has been fed. The **identity** is the UUID (every ownership question asks it); the name is display only, written once by whoever claimed the stack. Which artifact it is comes from the item's definition and how much aura it holds lives in `mxt:spirit_storage` - neither is repeated here. |
 | `mxt:item_abilities` | `ItemAbilitiesComponent` (`abilities`) | Ability IDs granted **in addition to** the definition's while the stack is equipped or otherwise active, unioned. The `mxt:add_ability` action is its dedicated producer (an entry already present is not written twice, and existing entries are always kept). |
 | `mxt:storage` | `DataStorageHolder` | The host for ability runtime state (cooldown, charges, toggle, timer, target lock). One `(ability id, state kind)` address is exactly one slot, so a second value of a kind already there **replaces** it instead of joining it. Values are mutable and written wholesale by the content side or the item host. |

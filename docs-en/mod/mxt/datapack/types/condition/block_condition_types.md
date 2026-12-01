@@ -61,7 +61,7 @@ This group looks at the block or the environment at that position.
 
 ### mxt:aura_range {#mxt-aura-range}
 
-Tests the aura concentration at the position against a per-aura requirement.
+Tests per-aura concentrations at the block position on the server. The condition returns false on the client.
 
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |

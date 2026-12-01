@@ -22,60 +22,30 @@ Three things up front:
 | Read a definition out of a datapack registry | [`MxtDatapackRegistries`](#mxtdatapackregistries) | `registry` |
 | Turn a definition into a display name | [`DefinitionText`](#definitiontext) | `util` |
 | Assemble one tooltip line of numbers | [`TooltipText`](#tooltiptext) | `util` |
-| Evaluate a datapack number | [`NumberProvider`](#numberprovider) | `util.formula` |
-| Ask "does this item count as this definition" | [`ItemMatcher`](#itemmatcher) | `util.matcher` |
+| Evaluate a datapack number | [`NumberProvider`](#numberprovider) | Saturn `util.formula` |
+| Ask "does this item count as this definition" | [`ItemMatcher`](#itemmatcher) | Saturn `util.matcher` |
 | Ask which tier a stack reads, and let your own definitions answer | [`QualityService` / `QualityProvider`](#qualityservice) | `runtime.item` / `api` |
 | Ask how much aura a position has | [`AuraService`](#auraservice) | `runtime.world` |
-| Read or write one value on an entity | [`ResourceService`](#resourceservice) | `runtime.resource` |
+| Read or write one value on an entity | [`ResourceService`](#resourceservice) | Saturn `runtime.resource` |
 | Add cultivation progress, break through, set a realm | [`CultivationService`](#cultivationservice) | `runtime.cultivation` |
 | Read or write a body's lifespan, have it reborn | [`LifespanApi`](#lifespanservice) | Reincarnation `api` |
-| Execute an ability, accept one key press | [`AbilityService`](#abilityservice) | `runtime.ability` |
+| Execute an ability, accept one key press | [`AbilityService`](#abilityservice) | Saturn `runtime.ability` |
 | Deal a hit yourself | [`DamageCalculationService`](#damagecalculationservice) | `runtime.damage` |
 | Add a kind of functional module to a formation | [`FormationActionType`](#formationactiontype) | `data.formation` |
 | Ask "will a formation stop this" | [`FormationProtection`](#formationprotection) | `runtime.formation` |
 | Ask "does it count as one of mine" | [`FriendService`](#friendservice) | `runtime.friend` |
 | Compute an item's currency value | [`CurrencyValueService`](#currencyvalueservice) | `runtime.economy` |
-| Add a runtime item-use gesture | [`ItemUseCycle` / `ItemUseCycles`](#itemusecycles) | `api` / `runtime.hold` |
+| Add a runtime item-use gesture | [`ItemUseCycle` / `ItemUseCycles`](#itemusecycles) | Saturn `api` / `runtime.hold` |
 
 ## Reading data definitions {#definitions}
 
 ### `MxtDatapackRegistries` {#mxtdatapackregistries}
 
-Package `com.iafenvoy.mxt.registry`. The declarations of the core's 34 native datapack registries and their shared read entry point; the 2 alchemy and 4 forging process registries use the same registration entry point; `/reload` rebuilding and client synchronisation are both left to the vanilla registry system, and this class **holds no snapshot**.
+`com.iafenvoy.mxt.registry.MxtDatapackRegistries` reads definitions registered by MiXianTu and its add-ons. Shared definitions such as abilities, numeric resources and triggers belong to `SaturnDatapackRegistries`, with keys in `SaturnResourceKeys`.
 
-The item/block binding tables (`item_aura`, `currency`, `default_quality`, `item_binding`, `weapon_binding`, `tool_binding`, `blueprint_binding`, `block_aura`, `heat_source`) use the same reading entry point; `tool_binding` and `blueprint_binding` belong to Forging Workstations, and `heat_source` belongs to the core: they are ordinary datapack registries, the item keyed ones claim their entries through `items` (`currency` through `item`) and the block keyed ones through `blocks`, and they are read exactly like everything below. To ask "which definition applies to this stack", use `ItemMatcher.find(...)`. Fields and file locations are in [Registry Overview](../datapack/json/index.md).
+Every lookup takes the current world's `HolderLookup.Provider`. Use `level.registryAccess()` on the server. The client can read registries synced to it. See [Registries and Codecs](./registries.md) for signatures and a registration example.
 
-Every read explicitly receives a registry provider; server and client code use the same signatures:
-
-| Method | Purpose |
-| --- | --- |
-| `get(HolderLookup.Provider access, key, Identifier id)` | Reads a definition by id, returning `Optional.empty()` if absent |
-| `holder(Provider access, key, Identifier id)` | Reads a Holder by id |
-| `holders(Provider access, key)` | Iterates all Holders in the registry |
-| `register(NewRegistry event, key, codec)` | Lets addons register and synchronize a registry during the datapack registry event, including it in `/mxt registries` |
-
-**This layer filters nothing.** Whether an entry is in the registry is the whole answer, and switching a definition off is load time work (`neoforge:conditions`, see [Disabling a Definition](../datapack/conventions.md#disabling a definition)): an entry a condition blocks is not in the registry. So a holder you read is a holder you may act on, and there is no such state as "I read a definition that was switched off".
-
-Tags:
-
-| Method | Purpose | Notes |
-|     |     |     |
-| `isTagged(key, Identifier id, Identifier tagId)` / `isTagged(key, Holder<T> holder, Identifier tagId)` | Whether it is in a tag | A missing entry returns `false` |
-
-Lenient lookup and size:
-
-| Method | Purpose | Notes |
-|     |     |     |
-| `holderOrEmpty(key, Identifier id)` | The same as `holder(key, id)`, but **gives empty instead of throwing when no server is running** | For readers that also run on the client (for example `CurseService.definitionState`) |
-| `registry(key)` | Gets the vanilla `Registry<T>` itself | Throws `IllegalStateException` when no server is running |
-| `size(key)` | The number of entries in that registry | The same server assertion as `registry(...)` |
-| `registries()` | Every registry key this class has registered | |
-
-Key points:
-
-  The class **caches no registry instance**. To cache, key by **registry instance** (`/reload` does not replace the instance, only a world load does), see `DamageElements`.
-  A `Holder` an attachment still stores while the current pack no longer provides it (the entry is blocked by `neoforge:conditions`, or its file was deleted) **does not disappear on its own between two world loads**: attachments are decoded while the world loads, a reference whose definition cannot be found at that moment is dropped by the tolerant list codec (entering the world again clears it), and `/reload` does not decode attachments again, so the old reference is still there for the rest of the session. To ask "is it still there", look the id up in the registry yourself (`Elements.of`, `activeSpiritRoots` and `SecretRealmService.enter` all do), rather than taking a holder you hold for proof that it still exists.
-  `newDatapackRegistries(NewRegistry)` is called by the startup event and is **not for business code**; the registries and codecs are registered in `MxtResourceKeys`.
+Definitions load when the world opens. `/reload` reloads recipes, loot tables, advancements, functions and server scripts. Reopen the world or restart the dedicated server to reload data pack registry definitions. See [Data Pack Overview](../datapack/overview.md).
 
 ### `DefinitionText` {#definitiontext}
 
@@ -109,7 +79,7 @@ Key points: list punctuation differs per language, so **do not hard code the ide
 
 ### `NumberProvider` {#numberprovider}
 
-Package `com.iafenvoy.mxt.util.formula`. The abstraction of a "number": a constant in JSON, an exp4j expression string, or one of the structured providers in `saturn:number_provider_type`.
+Package `com.iafenvoy.saturn.util.formula`. The abstraction of a "number": a constant in JSON, an exp4j expression string, or one of the structured providers in `saturn:number_provider_type`.
 
 | Member | Purpose | Notes |
 |     |     |     |
@@ -118,7 +88,6 @@ Package `com.iafenvoy.mxt.util.formula`. The abstraction of a "number": a consta
 | `default boolean assertFinite(double value)` | Checks whether a runtime result is finite | On a non finite value it logs one diagnostic containing `using 0` and returns `false`; **it does not change the number itself**, the caller owns the fallback |
 | `NumberProvider.CODEC` | The uniform datapack entry point | Tries `double` → expression string → `{type:...}` in that order; the encoding side always writes `{type:...}` back |
 | `NumberProvider.TYPED_CODEC` | Dispatches on `"type"` | |
-| `NumberProvider.FINITE_DOUBLE_CODEC` | Rejects a non finite double | Used for load time validation |
 
 Built in types (`saturn:number_provider_type`): `constant` (the default), `expression`, `context_variable`, `sum`, `uniform`, `binomial`, `weighted_list`, `conditional`, plus the `js` one handed to scripts.
 
@@ -126,7 +95,7 @@ Key points: a field only needs one shape (a number / an expression string / `{ty
 
 ### `ItemMatcher` {#itemmatcher}
 
-Package `com.iafenvoy.mxt.util.matcher`. The matcher behind "which definition applies to this item": **any entry** in `entries()` matching is a match (an or, not an and).
+Package `com.iafenvoy.saturn.util.matcher`. The matcher behind "which definition applies to this item": **any entry** in `entries()` matching is a match (an or, not an and).
 
 | Member | Purpose | Notes |
 |     |     |     |
@@ -223,12 +192,12 @@ Use `set` to store a single stack override rather than writing the component you
 
 Package `com.iafenvoy.mxt.runtime.world`. The **only resolver** of "how much aura is at this position": biome → dimension → custom region → formation override are solved in those four layers, then the environment pool and the chunk's mutable stock are combined into the final answer.
 
-Queries (callable on both sides):
+Position queries run on the server.
 
 | Method | Purpose | Notes |
 |     |     |     |
-| `getPositionAura(Level level, BlockPos pos)` | **The final aura at a position**: the environment pool + that chunk's stock + the distance falloff contribution of nearby blocks + the formation's `max_bonus` ceiling bonus | This is the reading `/mxt aura query` uses; internally it fetches / initialises that chunk's aura attachment |
-| `getSensedAura(Level level, BlockPos pos)` | **The environment concentration**: environment only, **deliberately without the chunk stock** | The resource bar's `mxt:environment_concentration` is this reading; when no region definition is found it gives an empty pool with the other fields still present |
+| `getPositionAura(ServerLevel level, BlockPos pos)` | **The final aura at a position**: the environment pool + that chunk's stock + the distance falloff contribution of nearby blocks + the formation's `max_bonus` ceiling bonus | This is the reading `/mxt aura query` uses; internally it fetches / initialises that chunk's aura attachment |
+| `getSensedAura(ServerLevel level, BlockPos pos)` | **The environment concentration**: environment only, **deliberately without the chunk stock** | The resource bar's `mxt:environment_concentration` is this reading; when no region definition is found it gives an empty pool with the other fields still present |
 
 Writing chunk stock:
 
@@ -236,40 +205,23 @@ Writing chunk stock:
 |     |     |     |
 | `consume(Level level, BlockPos pos, Map<Holder<Aura>, Double> costs)` | Deducts one payment of aura from that chunk's stock and returns whether it succeeded | **All or nothing**: any non finite entry, a negative entry or insufficient stock returns `false` and deducts nothing at all |
 | `change(Level level, BlockPos pos, Map<Holder<Aura>, Double> amounts)` | Directly increases or decreases that chunk's stock (may be negative) | Returns `void`, **a failure carries no signal at all** (any non finite value silently drops the whole payment); **a missing aura is never implicitly created** |
-| `initialize(AuraChunkAttachment chunk, Resolved resolved, BlockPos pos)` | Writes one layer of environment pool into the chunk stock and marks it as a template | The server side write path |
+| `initialize(Level level, AuraChunkAttachment chunk, Resolved resolved, BlockPos pos)` | Writes one layer of environment pool into the chunk stock and marks it as a template | The server side write path |
 
-Result types: `AuraResult` (a table of `Holder<Aura>` → `AuraPool(amount, maximum, regenPerTick, supplied)`, plus the rule, the source and a `SourceKind`) and `Resolved(holder, definition, kind, maxBonus)` (one layer's resolution result; `id()` gives `mxt:empty` when there is no holder).
+`AuraResult` contains a map from `Holder<Aura>` to `AuraPool`, along with rules, the source and `SourceKind`.
 
 Key points:
 
   **"The final aura at a position" and "the environment concentration" are two entry points**: the former includes the chunk stock, the latter does not. Both pools are **separated by `Holder<Aura>`**, and `aura` and `resource` are one to one, so **there is no "give me the pool of a certain `resource`" entry point**.
-  **The account you can spend is the chunk stock**, and only `consume` / `change` can change it; `getPositionAura` gives a composite view (with the block contributions mixed in).
+  `getPositionAura` and `getSensedAura` return read-only snapshots, including their pools. Call `copy()` on a pool for temporary calculations. Use `consume` and `change` to modify the chunk stock.
   **A query is a snapshot of the current tick**: results are memoised by `(position, game tick)` and the whole table is dropped at the end of every tick (`AuraQueryCache`), so a `consume` / `change` is **not** visible to a query made in the same tick (a newly activated formation is the same story, visible only from the next tick) — if you need the new value right away, keep your own bookkeeping from the call's result. See [Aura Calculation](../technical/aura.md).
   `supplied` separately records "how much of this amount comes from the block emitters underfoot", because a consumer allowed to spend the terrain underfoot (a formation that draws on the environment, say) has to deduct its own share first, or it would double count.
   **Later layers take precedence**: biome < dimension < custom region < formation override. A dimension binding **replaces** the biome rather than being overridden by it — reading the order of that English comment directly is easy to get backwards.
   A formation override only posts `AuraZoneEvent.Override` when there is a region holder and it is the server; if it is cancelled the lower priority layer is kept; an override without a holder passes through silently.
-  Both client queries can be called, but **dimension tag matching may differ from the server** (a dimension stem is a registry not synchronised to the client), so do not treat a client result as authoritative.
+- On the client, `AuraClientState.latest()` returns the most recent server sample for the local player as an `Optional<Snapshot>`, with `source()`, `actual()` and `environment()`. The optional is empty before the first packet, after a world change and after disconnect. The sample maps and pools are read-only. `AuraClientState.current()` provides interpolated values for the HUD.
 
 ### `ResourceService` {#resourceservice}
 
-Package `com.iafenvoy.mxt.runtime.resource`. Applies the bounds of a `resource` definition (`min` / `max`) consistently across the three paths of **initialisation, change and passive regeneration**.
-
-| Method | Purpose | Notes |
-|     |     |     |
-| `initialize(ResourceHolderAttachment holder, Holder<Resource> resource, FormulaContext context)` | Lands the value from `default_value` and clamps it to the bounds | **An existing value is left alone** (`changed = false`); bounds that cannot be resolved or a non finite default → `invalid` |
-| `change(ResourceHolderAttachment holder, Holder<Resource> resource, double amount, FormulaContext context)` | Increases or decreases this value | Out of bounds is **clamped**, not refused; internally it calls `initialize` first (first access lands the value automatically); a result equal to the current value returns `unchanged` |
-| `regenerate(ResourceHolderAttachment holder, Holder<Resource> resource, NumberProvider regen, long elapsedTicks, FormulaContext context)` | Passive regeneration: `regen × elapsedTicks`, then goes through `change` | **`elapsedTicks < 0` throws `IllegalArgumentException`** — the only place in this class that throws |
-| `formulaContext(CultivationAttachment spirit, Holder<Resource> resource, FormulaContext base)` | Attaches this value's context to a formula | **Read friendly**: the cultivation attachment is passed in by the caller (read it with `getExistingData`) |
-| `formulaContext(LivingEntity entity, Holder<Resource> resource, FormulaContext base)` | Takes the cultivation state from the entity and attaches it | **Creates an attachment** (internally `getData(MxtAttachments.CULTIVATION)`), so do not use this overload in a read only place |
-| `resolveBounds(Resource definition, FormulaContext context)` | Resolves `min` / `max` | Any non finite value or `min > max` → `Optional.empty()`; use it when you want a read only check of your own instead of writing another clamping routine |
-
-Result types: `Result(valid, changed, value)` — **on failure `value` is `NaN`, so read `valid()` before the number**; and `Bounds(min, max)`.
-
-Key points:
-
-  The three write methods **only change the attachment passed in**; they neither fetch nor create one themselves; the only thing that implicitly creates an attachment is `formulaContext(...)` taking a `LivingEntity`.
-  The by id overloads (`initialize(holder, id, context)`, `change(holder, id, amount, context)` and the `formulaContext(..., id, base)` pair) **resolve the definition from the registry by id themselves** on every call, so an entry the current pack does not provide (its file was deleted, or a `neoforge:conditions` block keeps it out) is skipped; when the id does not resolve they **fail silently** (a write gives `invalid`, and the two `formulaContext` calls return `base` unchanged).
-  Neither this class nor `AuraService` **has a server check of its own**; whether they are only called on the server is left to the call site's self discipline.
+`com.iafenvoy.saturn.runtime.resource.ResourceService` applies a resource definition's bounds during `initialize`, `change` and `regenerate`. Server-side callers pass the appropriate `ResourceHolderAttachment` and formula context. Use `resolveBounds(definition, context)` for a read-only bounds query. See the [Saturn Development API](../../../library/saturn/development/api.md) and [Cost Guide](../../../library/saturn/guides/costs.md) for definitions, reads and grouped payments.
 
 ## Cultivation and realms {#cultivation}
 
@@ -332,30 +284,7 @@ See the [Reincarnation Java API](../../reincarnation/java.md#api) for lifespan a
 
 ### `AbilityService` {#abilityservice}
 
-Package `com.iafenvoy.mxt.runtime.ability`. A pure static utility class. **There is only one road to executing an ability**, and every entry point is here.
-
-| Method | Purpose | Notes |
-|     |     |     |
-| `use(Holder<Ability> ability, Entity actor, AbilityAttachment attachment, ResourceHolderAttachment resources, long gameTime, FormulaContext context)` | Casts an already granted ability | With `cast_time > 0` it only records the deadline, and the result has `casting = true` |
-| `useCarried(..., @Nullable Vec3 origin)` | An ability carried by an item | Does not require a grant (the item is the permission); a non instant ability gives `CARRIED_NOT_INSTANT` |
-| `finishCast(Holder<Ability>, Entity, AbilityAttachment, ResourceHolderAttachment, long gameTime, FormulaContext)` | Lands the ability once the channel is due | If it is not yet due it returns the in progress result unchanged |
-| `gate(ToggleContext context)` | The shared gate: grant / cooldown / conditions / cost | **Executes no effect**; called by `AbilityActivationService.activate` when `Togglable#gated` is true |
-| `tickChannel(Holder<Ability>, Entity, AbilityAttachment, ResourceHolderAttachment, long gameTime, FormulaContext)` | Settles a channel every tick | Only the server side entity tick bridge calls it; any failure stops the channel |
-| `stopChannel(AbilityAttachment)` | Stops a channel | |
-| `cancelCast(Holder<Ability>, AbilityAttachment, long gameTime)` | Interrupts a charge | **No refund** |
-| `executeTargetAction(Ability definition, Entity actor, Entity target, FormulaContext context)` | Runs an ability's target action | Reused by the event bridge, with an empty `origin` |
-
-Return types: `UseResult(committed, casting, failure, failedResource, amounts)` (**three states**: committed / casting / failed), `GateResult(approved, failure, failedResource)`, `PrepareResult` (`approved()` is `use != null`), `PreparedUse`, `CommitResult`, `ChannelResult(state, failure, nextTick, amounts)`, `enum State {INACTIVE, WAITING, PULSED, STOPPED}`, `enum Failure {DISABLED, NOT_GRANTED, COOLDOWN, INSUFFICIENT_RESOURCE, INSUFFICIENT_COST, INVALID_FORMULA, CONDITION_FAILED, NO_CHARGES, CANCELLED, PERMISSION_DENIED, SERVER_ONLY, CARRIED_NOT_INSTANT, NO_TARGET, NOT_APPLICABLE}` (fourteen; element affinity is refused as `PERMISSION_DENIED`).
-
-Key points:
-
-  Whenever something is "pressing a switch", the server always goes through `runtime/ability/AbilityActivationService` first — the wheel, commands, KubeJS and talismans all use it, **so do not write another "pressing a switch" dispatch anywhere else**. Only when an implementation is `Togglable` and `gated(ctx)` is true does it come back and call `gate` here.
-  **Cooldown and cost are entirely this road's job**: the `cooldown` field writes the `mxt:cooldown` state itself, and content does not need to declare a cooldown a second time.
-  **What an ability does when it takes effect is the type's answer**: the four action fields (`entity_action` / `target_selector` / `target_condition` / `bi_entity_action`) are **declared and run by each type that runs actions**, so the step this road takes to "what should happen" is `AbilityEffect.run(definition.type(), actor, context, origin)` — one static entry that only asks whether the type implements the `AbilityEffect` **capability interface** rather than dispatching on the concrete class, with the shared execution of the four fields on `ActionCarrier`. When each of the four fields runs is on [Ability Types · The Four Action Fields](../datapack/types/other/ability.md#action-fields-by-type).
-  **A targeted cast (`mxt:targeted`) takes this same road**: it implements the `AbilityApplier` capability interface (`reach` for the entities this cast lands on plus `payload` for the ability run on each of them), the runtime asks `reach` once **before anything is paid**   picking nobody is `NO_TARGET` and a payload with no one target half is `NOT_APPLICABLE` (both are values of `Failure` above)   and its own price, cooldown and element affinity are still taken once by this road. See [Targeted Casts](../../../library/saturn/types/ability.md#saturntargeted).
-  World actions never roll back, so an ability is priced with `prepare` first and only then committed.
-  This class **does not check the client itself** and never produces `Failure.SERVER_ONLY` — the client side `SERVER_ONLY` is returned by the caller (the KubeJS bridge `MxtKubeJsApi`, for instance). Calling `use` directly on the client really acts.
-  The `amounts` / `costs` in any result are for display and records only; **do not use them as a basis for rollback**.
+`com.iafenvoy.saturn.runtime.ability` provides `AbilityService` and `AbilityActivationService`. The wheel and server scripts use the activation service. Saturn handles casting, channelled actions and payment. See the [Saturn Development API](../../../library/saturn/development/api.md) and [Ability Types](../../../library/saturn/types/ability.md) for type, grant and runtime contracts. MiXianTu data packs can also configure [element affinity](../datapack/json/ability_affinity.md).
 
 ## Damage {#damage}
 
@@ -517,31 +446,16 @@ Key points:
 
 ## Runtime item use {#itemusecycles}
 
-`com.iafenvoy.mxt.api.ItemUseCycle` describes one hold or consumption gesture. Listen to `ResolveItemUseCycleEvent` on the NeoForge game event bus, inspect `getHolder()` / `getStack()`, and call `claim(cycle)`. The first accepted claim takes precedence. Built-in holds use HIGH priority; the pill fallback uses NORMAL.
+`com.iafenvoy.saturn.api.ItemUseCycle` describes a long-press or consumption gesture. On the NeoForge game event bus, listen to `com.iafenvoy.saturn.event.ResolveItemUseCycleEvent` and call `claim(cycle)` for a matching holder and stack. The first accepted claim wins. MiXianTu's built-in Hold uses HIGH priority. The pill fallback uses NORMAL.
 
-| Method | Contract |
-| --- | --- |
-| `id()` | Purpose Identifier, identical on the client and server |
-| `durationTicks()` / `animation()` | A fixed positive duration in ticks and the use animation |
-| `canStart(holder, stack)` | Start eligibility; allowed by default |
-| `tick(holder, stack, remainingTicks)` | Called on both sides; restrict gameplay writes to the server |
-| `finish(level, holder, stack)` | Completes once on the server and returns the final hand stack; preserves it by default |
-| `isConsumption()` | Defaults to false; only completed consumption gestures settle pill effects |
-
-Implementations should be immutable descriptions and must not retain an entity or live stack. A consuming gesture implements removal in `finish` and returns true from `isConsumption()`. Creative-mode use can count as consumption without reducing the stack. Reading does not grant pill effects attached to the item.
-
-`runtime.hold.ItemUseCycles` manages sessions without writing item components. Right-clicks resolve automatically. To start from code, call `prepare(holder, stack)` first, then the item's `use` or the entity's `startUsingItem` if preparation succeeds. The stack must be held by that entity. Shift-clicks and items with native use behavior are not taken over.
-
-The base `Item` methods for starting, duration, animation, and completion support sessions. A custom item overriding these methods must delegate to the corresponding base implementation to participate. The service cleans up on completion, cancellation, idle state, entity removal, and disconnect. Vanilla remainder and cooldown handling is retained. Remote-client poses are reconstructed from the synchronized use flag without additional network messages.
-
-Base methods run their own behavior first. A session starts only when `use` returns `PASS`, no use has started, and the held stack is unchanged. Duration is supplied only when the native result is `0`; animation is supplied only for `NONE`. If native completion replaces the stack or changes its count or components, that result is preserved and the session closes without calling the gesture's `finish`. Gesture completion still runs before vanilla remainder and cooldown handling.
+`com.iafenvoy.saturn.runtime.hold.ItemUseCycles` manages sessions. See the [Saturn Development API](../../../library/saturn/development/api.md) for callbacks, vanilla precedence and stack constraints.
 
 ## The server and client boundary {#boundary}
 
 This section gathers into one place the boundary scattered around the rest — every entry point above only tells its own exceptions.
 
-  **Only the server settles**: costs, cultivation progress, breakthroughs, abilities, damage, formations and currency value are all server side facts. A client call gets at best a return value of "nothing happened".
-  **But "client safe" is not a default property of a service class**: the mod's own KubeJS bridge (`MxtKubeJsApi`) writes an `isClientSide()` check at every entry point and returns `SERVER_ONLY` / `false` / `0` without logging; `AbilityService` and `CultivationService` (apart from `attempt`) **have no such check of their own**. When writing a new entry point for another mod to call, block it once at the **boundary** the way the KubeJS bridge does.
-  **Do not query server registries on the render thread**: in `MxtDatapackRegistries`, every overload without a `Provider` / `RegistryAccess` reads the current server, so either switch to an accessor carrying overload or cache the result.
-  **Failures use result records, not exceptions**: every `*Result` record (`UseResult`, `GateResult`, `BreakthroughResult` …) carries a `Failure` enum and an optional `failedResource`, and a normal refusal throws nothing.
-  **The client only sends intent**: a new interaction passes only an id and a choice, and the server re resolves the definition and decides for itself, see [Network Protocol and Server Authority](./network.md).
+- **Only the server settles**: costs, cultivation progress, breakthroughs, abilities, damage, formations and currency value are all server side facts. A client call gets at best a return value of "nothing happened".
+- Call settlement services on the server. Check the logical side at interaction entry points and follow the contract for each method.
+- Client code uses the current client world’s synced registry access. Aura displays read the local player’s sample.
+- **Failures use result records, not exceptions**: every `*Result` record (`UseResult`, `GateResult`, `BreakthroughResult` …) carries a `Failure` enum and an optional `failedResource`, and a normal refusal throws nothing.
+- **The client only sends intent**: a new interaction passes only an id and a choice, and the server re resolves the definition and decides for itself, see [Network Protocol and Server Authority](./network.md).

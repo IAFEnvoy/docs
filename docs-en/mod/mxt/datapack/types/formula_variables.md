@@ -76,7 +76,9 @@ A context built from an entity provides two families, one for the acting entity 
 | `minecraft:attack_damage` | `caster_minecraft_attack_damage` |
 | `example:fire` (an element) | `caster_element_example_fire` |
 
-Every resource and attribute of the loaded registries can be named this way, whether or not the entity currently uses it. Because two different IDs can flatten to the same name (`example:fire_qi` and `example_fire:qi` both become `example_fire_qi`), a collision is reported instead of being resolved silently.
+For an unambiguous name, use `caster_ID_<kind>_<full-ID-as-UTF-8-hex>` or the same suffix with `target_`. The kind is `resource`, `attribute`, or `element`. For example, the resource `example:fire/qi` is `caster_ID_resource_6578616d706c653a666972652f7169`.
+
+When entries in the same registry produce the same legacy name, that alias is unavailable. The log lists the conflicting IDs and their exact names. Unique legacy names remain available.
 
 On the client only the attributes that the client receives are readable; an attribute the client does not track reads `0`, so a client-side preview never invents a value the server has not synchronized.
 

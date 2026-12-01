@@ -17,10 +17,10 @@ Creating, editing, deleting and exporting require **operator level 2**. Regular 
 
 | Entry | Behaviour |
 | --- | --- |
-| Use `mxt:rift_anchor` or `mxt:rift` on a block | With no existing portal selected, place a portal immediately on the clicked face using the item's settings. The item is reusable for repeated placement. |
-| Use an editor item in air | With no existing portal selected, open its item settings editor. Both hands are supported. |
-| Sneak-use an editor item | Record the current dimension, position and view as a destination. |
-| Use an editor item while aiming at a portal | Open the nearest portal along the view within 16 blocks, from either side. Blocks in front occlude it; blocks behind do not prevent selection. You can also use `/mxt rift edit <id>`. |
+| Use a Rift Anchor (`mxt:rift_anchor`) on a block | With no existing portal selected, place a portal on the clicked face using the item's settings. The anchor is reusable. |
+| Use a Rift Anchor in air | With no existing portal selected, open the item settings editor. Both hands are supported. |
+| Sneak-use a Rift Anchor | Record the current dimension, position and view as the destination. |
+| Use a Rift Anchor while aiming at a portal | Edit the nearest unobstructed portal within 16 blocks, from either side. You can also use `/mxt rift edit <id>`. |
 | `/mxt rift edit` | Start a disabled draft. Only submitting publishes it. |
 | Secret Realm Token | Summon an entrance ahead of you, or a return portal while travelling in a realm. |
 

@@ -9,7 +9,7 @@ description: "Publish a custom trigger signal from a server script, then let a d
 
 A trigger signal is a notification the mod itself is waiting for: an entity took a hit, killed something, reached a new progression level. The built-in signals are published by the mod, and **a content pack can publish its own** — a server script calls `MxtTriggers.publish` once, and one of two consumers picks it up: a data pack [trigger rule](../../../library/saturn/data/trigger.md), or a subscription of the script's own.
 
-Both sides go through **one dispatch**, so a signal a script published can drive a data pack rule, and a rule's behaviour can publish a signal a script is waiting for. This is the only way a data pack can react to a **custom** signal id: every built-in matcher (`mxt:tick`, `mxt:kill` and the rest) hard-codes one signal id and cannot express a name of your own, which leaves the `mxt:js` matcher plus a script callback.
+Both sides go through **one dispatch**, so a signal a script published can drive a data pack rule, and a rule's behaviour can publish a signal a script is waiting for. This is the only way a data pack can react to a **custom** signal id: every built-in matcher (`mxt:tick`, `mxt:kill` and the rest) hard-codes one signal id and cannot express a name of your own, which leaves the `saturn:js` matcher plus a script callback.
 
 **Prerequisite:** [Create Items and Bind Actions with KubeJS](./create-items-with-kubejs.md) is done. This page creates no definitions at all: the `example:qi`, `example:azure_mastery` and `example:azure_breath` it uses are all already in the example pack.
 
@@ -69,12 +69,12 @@ A trigger rule hangs on no ability at all: when a signal arrives, the rules matc
 }
 ```
 
-- The signal id a script publishes has no entry in the built-in signals table, so `trigger` can only be `mxt:js`: its `signal` declares which signal id is being listened for, and `id` names the callback registered by `MxtTriggers.matcher(id, callback)`. **With no callback the trigger never matches** — write the rule and forget the callback and it quietly does nothing.
+- The signal id a script publishes has no entry in the built-in signals table, so `trigger` can only be `saturn:js`: its `signal` declares which signal id is being listened for, and `id` names the callback registered by `MxtTriggers.matcher(id, callback)`. **With no callback the trigger never matches** — write the rule and forget the callback and it quietly does nothing.
 - The parent context of `condition` and `action` is the event context, so the **numbers** the publisher put into `values` are readable here: `action`'s `"amount"` is exactly the number handed to `publish`. Writing `"amount * 2"` makes it "the publisher sets the base, the rule sets the multiplier".
 - `cooldown` is remembered **per rule id, on the subject** (saved, not cleared by death) rather than being a global rate limit; two entities holding the same rule roll and cool down separately.
 - A rule needs a subject: a signal with no subject reaches subscriptions only.
 
-If you register the rule alone, the `mxt:js` callback still has to exist (even if it just returns `true`), because it is what answers "does this count as a match":
+If you register the rule alone, the `saturn:js` callback still has to exist (even if it just returns `true`), because it is what answers "does this count as a match":
 
 ```js
 // kubejs/server_scripts/mxt_signals.js
@@ -121,9 +121,9 @@ ServerEvents.tick(event => event.server.players.forEach(watch))
 | A rule throws | It logs and leaves the other rules and the subscriptions of the same signal alone. |
 | A subscription callback throws | It logs and leaves the entity's other subscriptions alone. |
 | The signal has no subject | It reaches subscriptions only; a rule's `condition` / `action` both need an entity. |
-| Custom versus built-in signals | Both sides see one dispatch: subscribing to the built-in `mxt:kill` and subscribing to a name of your own travel the same road, and publishing under a built-in id is picked up by the rules waiting for it. Only the spelling differs — a built-in id has a matcher that hard-codes it, a custom one takes `mxt:js` plus a callback. |
+| Custom versus built-in signals | Both sides see one dispatch: subscribing to the built-in `mxt:kill` and subscribing to a name of your own travel the same road, and publishing under a built-in id is picked up by the rules waiting for it. Only the spelling differs — a built-in id has a matcher that hard-codes it, a custom one takes `saturn:js` plus a callback. |
 
-A server script reload also replaces the callbacks `MxtTriggers.matcher` registered, so keep the `mxt:js` callback in the same script and let it re-register with the reload.
+A server script reload also replaces the callbacks `MxtTriggers.matcher` registered, so keep the `saturn:js` callback in the same script and let it re-register with the reload.
 
 ## Verify {#verify}
 
@@ -146,7 +146,7 @@ A server script reload also replaces the callbacks `MxtTriggers.matcher` registe
 
 | Symptom | Cause |
 | --- | --- |
-| The signal is published but the rule never reacts | The `mxt:js` `id` has no matching `MxtTriggers.matcher` callback; with the callback missing or throwing, that trigger never matches. **Nothing is reported.** |
+| The signal is published but the rule never reacts | The `saturn:js` `id` has no matching `MxtTriggers.matcher` callback; with the callback missing or throwing, that trigger never matches. **Nothing is reported.** |
 | The signal is published but the subscription never fires | The entity named at publish time is not the entity the subscription is on. Subscriptions are stored per entity, so publishing for somebody else never reaches yours. |
 | Every subscription is gone after a script reload | Subscriptions are runtime only and never saved, and a reload replaces the callback objects; rebuild them from a runtime hook. |
 | A new subscription on the same entity displaced the old one | A key is unique per entity. Registering the same key again replaces the old subscription even when it listened to a different signal. |

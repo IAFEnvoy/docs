@@ -150,7 +150,7 @@ Root node `/saturn`, with both server and client nodes hanging under it (Brigadi
 | `resource set/add <targets> <id> <amount>` | Server | Write values (admin), clamped by `min`/`max` |
 | `hud` / `hud open` / `hud <element> reset` | Client | HUD framework diagnostics and editor |
 
-**Root aliases and configuration.** Besides hanging under `/saturn`, every server node can also be registered at the root (`/information`, `/profiler`, `/ability`, `/triggers`, `/resource`, `/registries`, `/attachment`), controlled by `commands.<node>` in `config/saturn-common.toml` and **`true` by default**; when another mod already occupies the same literal at the root, the node is skipped and one log line is written instead of overwriting the other mod. The files are registered by NeoForge's `ModConfigSpec` (`SaturnConfig.COMMON_SPEC` / `CLIENT_SPEC`); Saturn does not ship a config screen.
+**Root aliases and configuration.** Besides hanging under `/saturn`, every server node can also be registered at the root (`/information`, `/profiler`, `/ability`, `/triggers`, `/resource`, `/registries`, `/attachment`), controlled by `commands.<node>` in `config/saturn-common.toml` and **`true` by default**; when another mod already occupies the same literal at the root, the node is skipped and one log line is written instead of overwriting the other mod. The files are registered by NeoForge's `ModConfigSpec` (`SaturnConfig.COMMON_SPEC` / `CLIENT_SPEC`). The optional Jupiter screen edits the local files.
 
 The nodes for abilities and triggers are both present: their runtime has already moved into Saturn (§3.11).
 

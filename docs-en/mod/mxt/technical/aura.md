@@ -123,7 +123,7 @@ A section outside the cube is already at least 64 blocks away, where `1 / max(1,
 The weight is `1 / max(1, d²)` in both cases (the `max` keeps a zero distance from producing infinity). Every term is then multiplied by an availability factor:
 
 ```java
-double available = Math.clamp((shared.amount() - environmental) / aggregate.amount(), 0.0D, 1.0D);
+double available = Math.clamp((shared.amount() - environmental / sections) / aggregate.amount(), 0.0D, 1.0D);
 return available / Math.max(1, visitors);
 ```
 
@@ -241,7 +241,8 @@ Who uses it:
 
 - **Fog**: `client_render` on the zone sets the fog colour and the far distance, with a strength of "environment concentration / the sum of the zone's aura values".
 - **Resource bars and the HUD**: `client_hud` on the zone draws the concentration bar.
-- **Formula contexts**: `mxt:actual_concentration` / `mxt:environment_concentration` read the snapshot on a client and a live query on the server — the same name, two different sources.
+- **Formula contexts** use `mxt:actual_concentration` and `mxt:environment_concentration`. The server queries by entity position. On the client, they read the interpolated sample for the local player and return `0` for other entities.
+- **Scripts** can read the latest raw sample through [`MxtAura.getLocal()`](../kubejs/api/aura.md). Changing worlds or disconnecting clears the sample.
 - **Particles** are sent by the server directly, not through the snapshot.
 
 Note that "actual" includes the stock and the block contributions while the environment value (`getSensedAura`) recomputes the template alone; both are called concentration, so do not conflate them.

@@ -1,26 +1,26 @@
 ---
 title: 扩展指南
-description: 配置伙伴、Task、渲染，以及 Java 和 KubeJS 动作。
+description: 配置伙伴模块、任务、唤醒规则，以及 Java 和 KubeJS 动作。
 sidebar_position: 3
 ---
 
 ## 定义伙伴和 Task
 
-伙伴定义放在 `data/<命名空间>/psychic/spirit/<名称>.json`，Task 定义放在 `data/<命名空间>/psychic/behavior/<名称>.json`。命名空间和文件名组成资源 ID。例如 `data/example/psychic/behavior/greet.json` 对应 `example:greet`。
+注册表条目的 ID 由命名空间和文件名组成。例如 `data/example/psychic/behavior/greet.json` 对应 `example:greet`。
 
-伙伴定义用 `item_tag` 或 `block_entity_tag` 指定一种目标，`condition` 决定唤醒条件，`tasks` 列出可用 Task。多个定义匹配时优先选伙伴 `priority` 最大的定义，同优先级按 ID 排序。`address_aliases` 添加呼叫名。`material_search_range` 设置容器搜索半径，单位为格，范围 0–16，默认 0。内置工具和熔炉使用 8。
+| `data/<命名空间>/psychic/` 下的路径 | 用途 |
+| --- | --- |
+| `spirit/<名称>.json` | 定义可通灵的物品或方块实体，以及呼叫名、渲染、搜索范围和成长配置。 |
+| `behavior/<名称>.json` | 定义任务的调度、路由和执行动作。 |
+| `spirit_module/<名称>.json` | 组合任务、Saturn 能力、路由概念和任务蓝耗。 |
+| `module_binding/<名称>.json` | 按实体或方块实体类型启用模块。实体绑定可额外按物品标签筛选。 |
+| `growth_profile/<名称>.json` | 配置蓝量上限、恢复、聊天消耗和升级所需的经验。 |
 
-下例为斧添加问候 Task，新定义的优先级比内置斧更高。可把需要保留的内置 Task ID 加入 `tasks`。
+伙伴定义必须填写 `item_tag` 或 `block_entity_tag` 其中一项，标签 ID 不带 `#`。多个定义匹配时取 `priority` 最大的定义，同优先级按 ID 排序。`address_aliases` 添加呼叫名。`material_search_range` 以格为单位，范围 0–16，默认 0，内置工具和熔炉使用 8。用 `growth_profile` 引用成长配置，用 `render` 引用客户端渲染配置。
 
-```json title="data/example/psychic/spirit/greeting_axe.json"
-{
-  "item_tag": "psychic:axe",
-  "priority": 10,
-  "condition": { "type": "psychic:always" },
-  "render": "psychic:axe",
-  "tasks": ["example:greet"]
-}
-```
+### 给斧添加一个任务
+
+把下面三个文件加入数据包。这套绑定在内置斧模块的基础上增加一个问候任务，继续使用现有的 `psychic:axe` 通灵定义。所有匹配的绑定都会提供模块。
 
 ```json title="data/example/psychic/behavior/greet.json"
 {
@@ -34,43 +34,113 @@ sidebar_position: 3
 }
 ```
 
-重新进入世界或重启服务端以加载伙伴和 Task 注册表。用新定义唤醒一把斧，选中后发送 `!打个招呼`。
+```json title="data/example/psychic/spirit_module/greeting.json"
+{
+  "tasks": ["example:greet"],
+  "task_mana": {
+    "example:greet": { "instant_mana": 1 }
+  }
+}
+```
 
-| Task 字段 | 用途 |
+```json title="data/example/psychic/module_binding/greeting_axe.json"
+{
+  "entity_type": "psychic:spirit",
+  "item_tag": "psychic:axe",
+  "modules": ["example:greeting"]
+}
+```
+
+重新进入世界或重启服务端加载注册表。唤醒一把斧，选中后发送 `!打个招呼`。绑定机器时用 `block_entity_type`。实体、方块实体选择器和 `modules` 中的条目也接受 `#命名空间:标签`。
+
+| 任务字段 | 用途 |
 | --- | --- |
-| `type` | `active` 主动委托、`passive` 被动行为、`triggered` 事件触发、`instant` 瞬时操作。 |
-| `target_types` | `carried` 用于物品伙伴，`fixed` 用于方块实体。动作本身也必须支持该目标和 Task 类型。 |
-| `priority` | Task 争用控制权时，数值越小越优先。 |
-| `requires` | 所需的能力 ID，例如 `psychic:flight`。 |
-| `commands`、`examples` | 显式口令和按 `zh`、`en` 等语种键组织的例句。本地例句匹配用于无参数 Task。 |
-| `arguments` | 允许文本参数，默认 `false`。 |
-| `trigger` | 触发式 Task 使用的事件 ID。 |
-| `tool_description` | 向模型说明可调用 Task 的效果、参数和格式。 |
-| `interruptible`、`resume`、`timeout_ticks`、`cooldown_ticks` | 持续任务的调度选项。 |
+| `type` | 必填。`active` 表示主动委托，`passive` 表示被动行为，`triggered` 表示事件触发，`instant` 表示立即执行。主动和瞬时任务可以通过聊天调用。 |
+| `target_types` | `carried` 用于物品伙伴，`fixed` 用于方块实体。动作也必须支持目标和任务类型。 |
+| `priority` | 默认 10。任务争用控制权时，数值越小越优先。 |
+| `requires` | 填所需的能力 ID，例如 `psychic:flight`。 |
+| `commands`、`examples` | 显式口令和按语种组织的例句。例句匹配适用于无参数任务。 |
+| `arguments` | 允许文本参数，默认 `false`。动作负责校验参数语法。 |
+| `trigger` | 触发事件的 ID。内置战斗用 `psychic:hit` 和 `psychic:hurt`。 |
+| `routing` | 声明本地路由操作、字段要求和默认值，以及如何组装参数。[聊天配置](./chat.md#修改本地语义路由) |
+| `tool_description` | 向模型说明任务用途和参数格式。 |
+| `interruptible`、`resume` | 持续任务能否让出控制权和恢复，默认均为 `true`。 |
+| `timeout_ticks`、`cooldown_ticks` | 超时和冷却，单位为刻，默认均为 0。 |
+| `growth.experience_per_result` | 每个成果的经验，默认 0。成果数由动作报告。 |
+
+## 唤醒动作与条件 {#awakening-actions-and-conditions}
+
+把 Saturn 唤醒动作接到适用的触发规则或能力上。万物通灵在物品和方块上下文中都注册了以下类型。
+
+| 类型 | 注册类别 | 参数与效果 |
+| --- | --- | --- |
+| `psychic:awaken` | ItemAction、BlockAction | 唤醒一件符合定义的物品或一个方块实体。`assign_owner` 默认为 `true`，主人取物品的生物持有者或方块动作的施法者。设为 `false` 可创建无主伙伴。 |
+| `psychic:restore_spirit_mana` | ItemAction、BlockAction | `amount` 是 Saturn 数值公式，单位为蓝量点，最多恢复到当前上限。 |
+| `psychic:awakened` | ItemCondition、BlockCondition | 检查目标是否已通灵。 |
+| `psychic:owned_by` | ItemCondition、BlockCondition | `owner` 默认为 `actor`。`any` 检查目标是否有主人，`none` 检查目标是否是无主伙伴。 |
+| `psychic:spirit_mana` | ItemCondition、BlockCondition | 检查已通灵目标是否有至少 `minimum` 点蓝量。 |
+
+例如，在 Saturn 实体动作中唤醒施法者主手里的物品。
+
+```json
+{
+  "type": "saturn:equipped_item_action",
+  "slot": "mainhand",
+  "action": { "type": "psychic:awaken" }
+}
+```
+
+## 复用内置能力
+
+模块的 `abilities` 可引用 `data/<命名空间>/saturn/ability/<名称>.json` 的条目。模块可以只提供能力。使用内置能力的任务通过 `action.ability` 引用能力 ID。把提供能力的模块绑定到同一个伙伴。
+
+| 能力类型 | 配置方式 |
+| --- | --- |
+| `psychic:tool_use`、`psychic:shearing` | 用 `item_abilities` 指定处理方块所用的 NeoForge 物品能力名称。剪毛可用 `entity_tag` 筛选目标。 |
+| `psychic:container`、`psychic:redstone_sensor` | 用 `side` 限制资源处理器的访问面或红石的输入面。容器任务模式为 `count`、`give` 和 `receive`。 |
+| `psychic:block_pulse` | `blocks` 选择方块 ID 或标签。适用于用计划刻激活的机器。 |
+| `psychic:jukebox` | 适用于唱片机方块实体。任务模式包括 `play`、`stop`、`eject` 和 `status`。 |
+| `psychic:block_interaction` | 执行原生空手交互，也可以配置 Saturn 方块动作 `on_press`、`on_hold`、`on_release`。`max_hold_ticks` 默认 0，只允许点按。用 `repeat_interval_ticks` 设置长按重复间隔。 |
+| `psychic:strike`、`psychic:storage` | 配置战斗和拾取后的储物。攻击间隔默认 20 刻，追击范围默认 32 格。`slots` 支持 1–27。 |
+
+要让模组容器复用默认任务，可给它的方块实体类型绑定 `psychic:container` 和 `psychic:redstone_sensor` 模块。要响应伙伴击杀后成功拾取掉落物的事件，可用 Saturn 监听 `psychic:loot_captured`。
+
+## 蓝量与成长 {#mana-and-growth}
+
+在模块的 `task_mana` 中，用 `tasks` 已列出的任务 ID 配置费用。每项费用默认都是 0。
+
+| 字段 | 单位和结算时机 |
+| --- | --- |
+| `minimum_mana` | 开始或恢复任务所需的蓝量点数。 |
+| `mana_per_second` | 任务运行时每秒消耗的蓝量点数。 |
+| `instant_mana` | 瞬时任务消耗的蓝量点数。 |
+| `transfer_mana` | 完成一次物品传输时消耗的蓝量点数，例如熔炉投料或送回一批产物。 |
+
+把伙伴定义的 `growth_profile` 指向成长配置 ID。默认配置的 `max_level` 为 10，`base_mana` 为 100，一级以后每级通过 `mana_per_level` 增加 10 点。`recovery_per_second` 初始为 0.5，随后每级按 `recovery_per_level` 增加 0.05。`chat_cost` 为 20。首次升级需要 `base_experience` 的 80 点经验，此后每次升级所需经验按 `experience_step` 增加 40。
 
 ## 配置物品渲染
 
-在 `assets/<命名空间>/psychic/spirit_render/<名称>.json` 编写渲染定义，再通过伙伴定义的 `render` 引用。可配置 `back`、`hover` 和 `free`。可选 `work` 姿态缺省时沿用 `free`。每个姿态可设置 `offset`、`rotation`、`pivot` 和 `scale`，旋转单位为度。用 `item_model` 选择资源包中的物品模型，用 `align_attack` 让攻击姿态随飞行方向转动。重载客户端资源后应用修改。
+在 `assets/<命名空间>/psychic/spirit_render/<名称>.json` 编写渲染定义，通过伙伴定义的 `render` 引用。设置 `back`、`hover` 和 `free` 姿态。可选的 `work` 缺省时沿用 `free`，另一侧背负姿态 `back_opposite` 缺省时沿用 `back`。各姿态可配置 `offset`、`rotation`、`pivot` 和 `scale`，旋转单位为度。飞行时模型先与实体碰撞箱的中心对齐，再应用姿态变换。用 `item_model` 选择资源包物品模型，用 `align_attack` 让攻击姿态沿飞行方向转动。重载客户端资源后应用修改。
 
 ## Java 扩展
 
-给 `SpiritAction` 或 `AttunementCondition` 实现 `MapCodec`，通过自己模组的 `DeferredRegister` 注册到 `PsychicResourceKeys.ACTION_TYPE` 或 `PsychicResourceKeys.CONDITION_TYPE`。数据包在 `action.type` 或 `condition.type` 中填写注册 ID。用 `SpiritContext.target()` 访问 `SpiritTarget.Carried` 或 `SpiritTarget.Fixed`。
+为 `SpiritAction` 实现 `MapCodec`，通过 `DeferredRegister` 注册到 `PsychicResourceKeys.ACTION_TYPE`，并在 `action.type` 引用注册 ID。`SpiritAction.execute` 返回 Saturn 的 `Result<Component>`。可用 `SpiritReplies.ok` 和 `SpiritReplies.error` 生成可翻译回复。`SpiritContext.target()` 用来访问 `SpiritTarget.Carried` 或 `SpiritTarget.Fixed`。动作有目标或任务类型限制时，覆盖 `targets()` 和 `kinds()`。
 
-使用 `SpiritTasks.submit(context, execution)` 提交持续工作。`TaskExecution.tick()` 返回 `true` 时结束，`started(resuming)`、`paused()`、`stopped(reason)` 处理任务状态切换。通过 `SpiritTasks.registerRequirement` 注册能力检查，通过 `SpiritTasks.trigger` 分发事件。领地模组可取消 `SpiritAccessEvent`，包括带来源容器的 `psychic:extract_material` 操作。
+用 `SpiritTasks.submit(context, execution)` 提交跨刻任务。`TaskExecution.tick()` 返回 `true` 时结束。用 `started(resuming)`、`paused()`、`stopped(reason)` 处理生命周期。用 `SpiritTasks.registerRequirement` 注册能力检查，用 `SpiritTasks.trigger` 分发事件。
+
+通过 `SpiritTarget.identity()` 访问身份和归属，用 `names()` 和 `names(SpiritNames)` 读写名字，通过 `state()` 访问持久化行为和成长数据。要持久化模块数据，在 Saturn 的 `DATA_STORAGE_TYPE` 注册 `DataStorage` Codec，用 `SpiritTarget.storage(id, kind)` 读取，用 `storage(id, value)` 保存。物品数据使用 `psychic:spirit_data` 组件，方块的运行数据和模块存储使用 `psychic:block` 附件，身份使用 `psychic:identity` 附件。与原方块实例绑定的存储可用 `BlockSpiritTransfer.retainInBlock(id)` 登记。
+
+领地模组可以取消 `SpiritAccessEvent`。对于 `psychic:extract_material`，`source()` 提供来源容器的位置。
 
 ## KubeJS 扩展
 
-把回调放在 `kubejs/server_scripts/`，在 JSON 中引用相应的回调 ID。
+把回调放在 `kubejs/server_scripts/`，在任务动作里引用对应的 ID。
 
 ```js title="kubejs/server_scripts/psychic.js"
-PsychicEvents.condition('example:ready', event => {
-  if (event.player.experienceLevel >= 5) event.success()
-})
-
 PsychicEvents.action('example:greet', event => {
   event.setReply('在，随时可以开始。')
   event.success()
 })
 ```
 
-条件可写 `{"type":"psychic:script","callback":"example:ready"}`，动作可写 `{"type":"psychic:script","callback":"example:greet"}`。持续工作用 `psychic:script_task` 和 `PsychicEvents.task`，从 `event.tick` 获取运行 Tick 数，调用 `event.success()` 结束。回调可根据目标读取 `event.item` 或 `event.blockEntity`，也可以访问 `event.arguments`、`event.entity` 和 `event.origin`。
+把问候任务的 `action` 改为 `{"type":"psychic:script","callback":"example:greet"}` 即可使用此回调。持续任务使用 `psychic:script_task` 和 `PsychicEvents.task`。`event.tick` 从 1 开始，只累计实际运行的刻数，调用 `event.success()` 结束。回调可以按目标读取 `event.player`、`event.arguments`、`event.item`、`event.blockEntity`、`event.entity` 和 `event.origin`。需要用脚本判断唤醒条件时，在 Saturn 规则中使用 Saturn 的 KubeJS 条件。

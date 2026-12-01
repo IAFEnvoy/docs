@@ -49,7 +49,7 @@ description: 模组注册的全部内置双实体条件类型，以及每种类�
 
 数组简写只在条件本身的位置生效：`mxt:and` 与 `mxt:or` 的 `conditions` 里每一项仍要写一个条件对象，不能再套数组。
 
-`mxt:always`、`mxt:never`、`mxt:js`、`mxt:and`、`mxt:or`、`mxt:not`、`mxt:chance` 这七个不检查实体本身，只回答恒真、恒假、调用脚本或组合别的条件；其余类型都要看传进来的施动者与目标。
+`mxt:always`、`mxt:never`、`saturn:js`、`mxt:and`、`mxt:or`、`mxt:not`、`mxt:chance` 这七个不检查实体本身，只回答恒真、恒假、调用脚本或组合别的条件；其余类型都要看传进来的施动者与目标。
 
 :::info 有向与无向用法
 大多数双实体条件会区分施动者与目标，交换这两个实体会改变结果。`mxt:undirected` 会把嵌套条件按两个方向各跑一次、任一方向成立就算通过，`mxt:mutual` 是它的对偶——两个方向**都**成立才通过（"两人互相为友"就写它），而 `mxt:both` / `mxt:either` 是刻意把同一条实体条件应用到两端。嵌套的实体检查用[实体条件类型](./entity_condition_types.md)。

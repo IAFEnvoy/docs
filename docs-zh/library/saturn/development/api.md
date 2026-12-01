@@ -150,7 +150,7 @@ Saturn 只有两个实体附件：`SaturnAttachments.RESOURCE_HOLDER`（数值�
 | `resource set/add <targets> <id> <amount>` | 服务端 | 写数值（管理员），按 `min`/`max` 夹取 |
 | `hud` / `hud open` / `hud <element> reset` | 客户端 | HUD 框架诊断与编辑器 |
 
-**根别名与配置。** 每个服务端节点除了挂在 `/saturn` 下，还可以同时注册到根（`/information`、`/profiler`、`/ability`、`/triggers`、`/resource`、`/registries`、`/attachment`），由 `config/saturn-common.toml` 的 `commands.<节点>` 控制，**默认 `true`**；根上已经有别的模组占了同一个字面量时跳过并记一行日志，不覆盖对方。文件由 NeoForge 的 `ModConfigSpec` 注册（`SaturnConfig.COMMON_SPEC` / `CLIENT_SPEC`），Saturn 不自带配置界面。
+**根别名与配置。** 每个服务端节点除了挂在 `/saturn` 下，还可以同时注册到根（`/information`、`/profiler`、`/ability`、`/triggers`、`/resource`、`/registries`、`/attachment`），由 `config/saturn-common.toml` 的 `commands.<节点>` 控制，**默认 `true`**；根上已经有别的模组占了同一个字面量时跳过并记一行日志，不覆盖对方。文件由 NeoForge 的 `ModConfigSpec` 注册（`SaturnConfig.COMMON_SPEC` / `CLIENT_SPEC`）。可选的 Jupiter 配置界面可编辑本地文件。
 
 技能与触发器的节点都在：运行时已经搬进 Saturn（§3.11）。
 

@@ -66,7 +66,7 @@ The items below are backed by a unified server-side implementation shipped with 
 | Formation Plate | `mxt:formation_plate` | Stores which formations may be activated and the selected one; with nothing bound, every formation is allowed. Using it on a block identifies and activates the formation. |
 | Secret Realm Token | `mxt:secret_realm_token` | Right-click summons an entrance or a return portal inside a realm; contact performs travel under entry/exit conditions and capacity rules. |
 | Reward Box | `mxt:reward_box` | Stores the id of a loot table; right-click rolls that table once and puts what it rolls straight into the inventory. |
-| Rift Editor | `mxt:rift` | Shares the planar portal editor with the Rift Anchor; requires operator level 2. See [Rifts](./rift.md). |
+| Rift Anchor | `mxt:rift` | Stores a portal blueprint and recorded destination. Placement and editing require operator level 2. See [Rifts](./rift.md). |
 | Spirit Vessel | `mxt:resource_capacity` <br /> `mxt:resource_container` | Stores any `resource`, with a capacity of its own per resource (a resource the cap map does not name cannot be stored at all). **Hold right-click** to pour it into the holder's account (one unit of each resource a tick); filling it takes a display stand's spirit-power ray, or **firing spirit power with it in the main hand** — that firing is charged into the vessel instead of launching a ray. |
 | Technique Book | `mxt:technique` | Stores a `technique` definition; a long hold learns the technique. |
 | Jade Slip | `mxt:stored_text` <br /> `mxt:jade_slip_reading` | Holds one piece of text; a long hold prints it into the chat log. |
@@ -79,5 +79,5 @@ The items below are backed by a unified server-side implementation shipped with 
 
 ## See Also {#see-also}
 
-- The rift editor and the Rift Anchor are documented on the [Rifts](./rift.md) page.
+- See [Rifts](./rift.md) for Rift Anchor placement and editing controls.
 - The commands that manage a single rift are in [Commands](./commands/mxt.md).

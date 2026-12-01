@@ -87,13 +87,13 @@ TextAnnotations annotations = TextAnnotationProcessors.annotate(
 
 ## 运行演示 {#demo}
 
-先把一件已通灵的工具命名为「青锋」，在附近容器放入至少 8 个粗铁。可以使用上面的 Java 处理器，也可以把演示数据包放进世界的 `datapacks/` 后重新进入世界。数据包使用万物通灵内置的材料处理器，适用于 Minecraft 26.1.2。
+先把一件已通灵的工具命名为「青锋」，在附近容器放入至少 8 个粗铁。可以使用上面的 Java 处理器，也可以把演示资源包放进客户端的 `resourcepacks/`，再通过资源包菜单启用。演示资源包使用万物通灵内置的材料处理器，适用于 Minecraft 26.1.2。
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-<a href={useBaseUrl('/resources/assistant-core/annotation-demo-26.1.2-datapack.zip')} download data-no-link-preview>下载演示数据包</a>
+<a href={useBaseUrl('/resources/assistant-core/annotation-demo-26.1.2-resourcepack.zip')} download data-no-link-preview>下载演示资源包</a>
 
-```json title="data/example/psychic/material_language/demo.json"
+```json title="assets/example/psychic/material_language/demo.json"
 {
   "items": {
     "minecraft:raw_iron": ["ember ore", "余烬矿", "ore sample", "原矿样本"],

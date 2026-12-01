@@ -46,6 +46,8 @@ Bot 模块可推送新增 Issue 和[自动预处理报告](./issue-preprocessing
 
 ## 通知范围与恢复
 
+可以在 `bots.yml` 用 [`subscriptions`](../configuration/bots-yml.md#按群配置仓库订阅) 配置每个群接收的仓库，支持完整 `owner/repo` 和 `regex:` 正则；同时作用于新增 Issue 和报告摘要。群 OpenID 可从网站绑定列表查看，修改配置后需重启。
+
 | 通知 | 触发规则 |
 | --- | --- |
 | 新增 Issue | GitHub TTL 或手动清缓存后的成功刷新，只发送新增且仍为 Open、项目未归档的 Issue；每次重启后各仓库首次拉取仅校准基线 |

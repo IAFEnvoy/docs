@@ -223,7 +223,7 @@ aura 上还有几个本篇没展开的字段——修为与存储数值的换算
 | `costs` | 每 tick 的消耗：`mxt:aura` 条目从修炼者所在位置的**共享灵气池**扣（`[{"type": "mxt:aura", "aura": "example:qi", "amount": 1}]`），其余条目从修炼者自己账上扣。多人同区块修炼时，灵气那些条目先按池子分配份额缩放，再由池子**全有或全无**地扣。 |
 | `cooldown` | 停止后再次开始修炼前的冷却 tick。默认 `0`。 |
 
-`start_condition` 与 `tick_condition` 决定修炼能否开始与继续；两者默认恒为真，并且都能读取环境。没有“灵气种类”字段：只应在正确地点运行的行为会直接要求那个地点，例如用 `mxt:aura_range`（某一门灵气的浓度区间，每一项都必填 `max`）或 `mxt:dimension`。剩下的字段是 `costs`（每 tick 从修炼者身上扣的消耗，`Cost` 数组、全有或全无）、`aura_gains`（每 tick 额外增加的灵气）、`tick_action`（**每个 tick** 都运行的实体行为）和 `cultivate_action`（**结算成功那一拍**才运行的实体行为）。
+`start_condition` 与 `tick_condition` 决定修炼能否开始与继续；两者默认恒为真，并且都能读取环境。没有“灵气种类”字段：只应在正确地点运行的行为会直接要求那个地点，例如用 `mxt:aura_range`（某一门灵气的浓度区间，每一项都必填 `max`）或 `mxt:dimension`。剩下的字段是 `costs`（每 tick 从修炼者身上扣的消耗，使用统一的 `Cost` 数组）、`aura_gains`（每 tick 额外增加的灵气）、`tick_action`（**每个 tick** 都运行的实体行为）和 `cultivate_action`（**结算成功那一拍**才运行的实体行为）。
 
 ## 第 5 步 —— 一个最小的灵气区域 {#第-5-步-——-一个最小的灵气区域}
 

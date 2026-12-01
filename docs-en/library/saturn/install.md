@@ -5,6 +5,12 @@ sidebar_position: 1
 
 Install the NeoForge and Saturn JARs that match Minecraft 26.1.2. Gameplay mods that depend on Saturn usually need to be installed on both the client and the server. Saturn bundles the exp4j formula library in its JAR, so you do not need to install it separately; KubeJS is optional.
 
+ApricityUI 1.2.9 or newer is optional on the client. Installing it switches Saturn's wheel, wheel configuration, and information screens to ApricityUI. The information screen uses the Ore UI theme.
+
+With Jupiter installed, open **Mods → Saturn → Config** to edit wheel preferences, resource bar settings, and local command aliases. The screen saves to `config/saturn-client.toml` and `config/saturn-common.toml`. Local command alias changes take effect when you reopen the world. To change aliases on a dedicated server, edit that server's `config/saturn-common.toml` and restart it. [Jupiter documentation](../jupiter/index.md)
+
+Jupiter 2.4.2 requires matching network channels on both ends of a NeoForge multiplayer connection. If you use that version on your client, install it on the dedicated server too.
+
 ## Definition files and type objects
 
 Saturn has two kinds of registries:

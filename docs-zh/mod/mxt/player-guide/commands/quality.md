@@ -44,7 +44,7 @@ title: /quality
 
 ## upgrade {#upgrade}
 
-先过**下一档**自己写的 `upgrade_condition`，代价就是它的 `upgrade_costs`（`plan` → `commit` **整组原子**，无法支付就一点不动、也不写档）。已经在顶端、或解析出的档不在链上时都会逐个目标报出原因。
+先过**下一档**自己写的 `upgrade_condition`，代价就是它的 `upgrade_costs`。费用模拟通过才继续升级，实扣失败会记录 WARN。已经在顶端、或解析出的档不在链上时都会逐个目标报出原因。
 
 ## chain {#chain}
 

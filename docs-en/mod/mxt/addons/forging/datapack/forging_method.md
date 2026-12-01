@@ -20,7 +20,7 @@ It pushes the current value by `value_delta`, takes a price from whoever strikes
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |
 | `value_delta` | Integer | **required** | The forging meter shift. It must not be `0`. |
-| `costs` | `Cost[]` | `[]` | What one strike costs, taken from whoever strikes; the array as a whole is **all or nothing**. See [Shared Data Types · `Cost`](../../../datapack/types/shared_data_types.md#cost). |
+| `costs` | `Cost[]` | `[]` | What one strike costs, taken from whoever strikes. Simulate the full array before deducting in order. See [Shared Data Types · `Cost`](../../../datapack/types/shared_data_types.md#cost). |
 | `condition` | `EntityCondition` | `mxt:always` | The condition for using this method. |
 | `icon` | **Icon Reference** | none | The icon drawn in the interface; an item icon also supplies the name this method is listed under. |
 | `cooldown` | Integer | `0` | The strike cooldown in ticks, range `0..72000`. |

@@ -50,7 +50,7 @@ description: 定义一个主动技能与一个触发技能，为它们设置消�
 | --- | --- |
 | `type` | 从内置的 `ability_type` 注册表中选择生命周期，详见[技能类型](../datapack/types/other/ability.md)。 |
 | `icon` | 可选。裸字符串是 16x16 的 GUI 贴图；对象是物品堆模板（`{"id": ...}`，可带 `count` 与 `components`）。不写时该条目用名字绘制。 |
-| `costs` | `Cost` 对象列表，在行为执行前支付，整份数组**全有或全无**。四种条目与 `{"id": ..., "amount": ...}` 简写见[消耗类型](../datapack/types/other/cost-type.md)。 |
+| `costs` | `Cost` 对象列表，在行为执行前支付。先模拟全部条目，通过后按序实扣。四种条目与 `{"id": ..., "amount": ...}` 简写见[消耗类型](../datapack/types/other/cost-type.md)。 |
 | `cast_time` | 施法时长，单位 tick。 |
 | `cooldown` | 冷却时间，单位 tick，会回报给客户端，让轮盘在那一扇的图标上压一层冷却白幕并在中间写「冷却中 4.3s」（剩余秒数，永远一位小数）。 |
 | `condition` | 技能可用前必须满足的实体条件。它在这里的唯一职责是不让凡人丢出灵力弹。对 `mxt:modifier` 或 `mxt:aura` 这类被动技能，同一字段在施放之后仍然生效：每 tick 重算一次，不满足时被动效果被撤下。 |

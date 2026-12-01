@@ -236,14 +236,16 @@ var supplemented = PlayerViews.parse(context, Optional.of(recordedView));
 
 ## 默认界面与接入边界
 
-仅客户端调用：
+在客户端调用界面工厂。
 
 ```java
 minecraft.setScreen(PlayerInformationScreens.create(parent, view));
 minecraft.setScreen(PlayerInformationScreens.create(parent, view, group));
 ```
 
-默认页面显示传入快照的通用文字行、列表、物品槽位文本和表格，支持滚动和 tooltip。`InformationText` 提供同一套文字投影，AUI/卡片也可以直接渲染类型化 `InformationValue`。
+`PlayerInformationScreens.create` 返回 `Screen`。客户端安装 ApricityUI 时使用 Ore UI 主题的信息界面，未安装时使用 Minecraft 原版界面。此前按返回 `PlayerInformationScreen` 的工厂签名编译的接入方需要重新编译。直接调用 `PlayerInformationScreen` 的构造器仍可打开原版实现。
+
+两种实现都支持滚动和 tooltip，通过 `InformationText` 显示快照中的文字行、列表、物品槽位文本和表格。自定义界面和卡片也可直接渲染类型化的 `InformationValue`。
 
 界面的 `selectedGroups` 使用 Set，空集合表示展示全部分组和未分组行；`PlayerInformationScreens.create(..., context, groups)` 同样遵循此约定。直接调用收集器 `PlayerInformation.collect(..., groups)` 时，空集合仍表示不收集任何行。
 
@@ -263,7 +265,7 @@ minecraft.setScreen(PlayerInformationScreens.create(parent, view, group));
 
 target 为玩家名、UUID 或单实体选择器；省略 group 全取，提供 group 按 ID 筛选，组参数补全当前世界 Group 注册表中的 ID。非玩家仅能得到其支持的数据，其余按原有缺失策略展示。两种模式现场解析实体，共用 `PlayerInformation` 收集路径，返回逻辑行数。未知组给出明确错误，空组显示“暂无信息”。提示和内置行均使用翻译键，客户端按自身语言显示。
 
-`query` 使用 `InformationText` 输出标题、文字行和表格，只回复执行者，控制台可用。`gui` 要求玩家执行，通过 `network.payload.InformationGuiS2CPayload`（`saturn:information_gui`）只向执行者发送已求值的文档和分组选择，再打开 `PlayerInformationScreen`。载荷使用 `InformationDocument.CODEC` 的注册表感知流编码，保留 Component 样式、tooltip 和分组；按组查询时界面也只显示该组。该入口不发送原始实体快照、不存储归档，也不自动刷新；超过传输大小限制时提示按组查看。客户端和服务端都需要支持此载荷。网络注册统一在 `network.NetworkManager` 的 `RegisterPayloadHandlersEvent` 订阅中完成；专用服只注册载荷类型和 Codec，客户端通过 `MainThreadPayloadHandler` 转到 `ClientNetworkHandler` 打开界面。Payload 仅定义数据和编解码，不自行注册或处理界面。
+`query` 使用 `InformationText` 输出标题、文字行和表格，只回复执行者，控制台可用。`gui` 要求玩家执行，通过 `network.payload.InformationGuiS2CPayload`（`saturn:information_gui`）只向执行者发送已求值的文档和分组选择，再由客户端的 `PlayerInformationScreens` 工厂选择界面。载荷使用 `InformationDocument.CODEC` 的注册表感知流编码，保留 Component 样式、tooltip 和分组；按组查询时界面也只显示该组。该入口不发送原始实体快照、不存储归档，也不自动刷新；超过传输大小限制时提示按组查看。客户端和服务端都需要支持此载荷。网络注册统一在 `network.NetworkManager` 的 `RegisterPayloadHandlersEvent` 订阅中完成；专用服只注册载荷类型和 Codec，客户端通过 `MainThreadPayloadHandler` 转到 `ClientNetworkHandler` 打开界面。Payload 仅定义数据和编解码，不自行注册或处理界面。
 
 ## 旧 API 与数据迁移
 

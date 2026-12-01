@@ -21,7 +21,7 @@ One `quality` is one tier. What it is called is for the interface to show; `valu
 | `tooltip_order` | String array | `["value_multiplier", "forging_modifier", "alchemy_modifier"]` | Display order of the three modifier descriptions in item tooltips. Only these three field names are accepted, once each. |
 | `condition` | `EntityCondition` | `mxt:always` | The condition for using this tier. |
 | `next` | `quality` id | none | The tier above this one, that is the tier one step up targets; omitted on the highest tier. |
-| `upgrade_costs` | `Cost` array | `[]` | What it costs **to reach this tier** (written on the target tier), through the same transaction abilities use: `plan` → `commit`, **the whole group atomically**, so a refused payment moves nothing and writes no tier. |
+| `upgrade_costs` | `Cost` array | `[]` | What it costs **to reach this tier** (written on the target tier), through the shared cost pipeline. After successful simulation, it attempts deductions in order and applies the tier. A failed deduction logs a warning. |
 | `upgrade_condition` | `EntityCondition` | `mxt:always` | Whether the step **into this tier** may be taken, asked before anything is paid. |
 | `quality` | Identifier | none | The ladder's name, **written on the entry tier** (the entry tier is the one nothing writes as its `next`). The name is read from the entry tier alone, so writing it on another tier does not name the ladder. |
 

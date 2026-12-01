@@ -37,6 +37,6 @@ A context is picked by an **ID string**, not by a `type` object: it goes in the 
 
 The three contexts that read a stored value report nothing while that value has not been initialized, and the bar is not drawn. The two concentration contexts need a matching [aura definition](../../json/aura.md) for the value: with no definition, or when both the maximum and the current value of that pool are not positive, they report nothing either.
 
-Both concentration contexts always report a minimum of `0` and have no change time, so `mxt:recently_changed` never holds for them. Display names are built from the value name: `mxt:self_hud` uses it as is, `mxt:target_overlay` and `mxt:boss_overlay` prefix it with target or boss, and the two concentration contexts add an environmental or actual prefix plus a concentration suffix, so a value named "Aura" shows as "Environmental Aura Concentration" and "Actual Aura Concentration".
+Both concentration contexts report a minimum of `0` and have no change time, so `mxt:recently_changed` does not apply. `mxt:environment_concentration` uses the resource name in its label. `mxt:actual_concentration` is labelled “Perceived aura concentration”. When a bar omits `maximum`, its scale uses the pool maximum from the synced sample. An unbounded pool requires a finite display maximum on the bar.
 
 `mxt:target_overlay` and `mxt:boss_overlay` are drawn in two passes split by `anchor`, so a target bar written with `anchor: right` is drawn on the right.

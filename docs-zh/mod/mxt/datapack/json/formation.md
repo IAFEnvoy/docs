@@ -18,8 +18,8 @@ hide_table_of_contents: true
 | `structure_check` | `structure` / `always` | `structure` | 立阵时是否校验结构。`always` 表示**这座阵法哪里都能立**，此时 `structure_template` 与 `structure` 都不会被读取，写了会被静默忽略（与未知键同一口径）。 |
 | `structure` | 数组，每项 `{ "offset": [...], "state": ... }` | `[]` | 内联结构，阵心即偏移原点。与 `structure_template` 二选一。 |
 | `radius` | `NumberProvider` | **必填** | 阵法影响半径。 |
-| `activation_costs` | 数组，条目见 [`Cost`](../types/shared_data_types.md#cost) | `[]` | 激活时消耗，从**激活者**自己的账户扣，整份数组**全有或全无**。 |
-| `maintenance_costs` | 数组，条目见 [`Cost`](../types/shared_data_types.md#cost) | `[]` | 每个维护周期消耗；**阵法内方块供的灵气与它自己的存量先依次抵扣，缺口再由阵主支付**，失败时失效——缺口为 0 时阵主不在线也照常维持。`mxt:item` 与 `mxt:js` 在这里永远无法支付。 |
+| `activation_costs` | 数组，条目见 [`Cost`](../types/shared_data_types.md#cost) | `[]` | 激活时消耗，从**激活者**自己的账户扣。先模拟全部条目，通过后按序实扣。 |
+| `maintenance_costs` | 数组，条目见 [`Cost`](../types/shared_data_types.md#cost) | `[]` | 每个维护周期消耗；**阵法内方块供的灵气与它自己的存量先依次抵扣，缺口再由阵主支付**，失败时失效——缺口为 0 时阵主不在线也照常维持。`saturn:item` 与 `saturn:js` 在这里永远无法支付。 |
 | `storage` | 存量声明 | 无（不启用） | 阵法自己的存量：`capacity`（灵气 ID 到数值的映射，**必填**）声明每种灵气最多存多少。存下自家地脉供应的盈余，付账顺序变成 地脉 → 存量 → 阵主。通用字段，任何阵法都能写。 |
 | `actions` | 数组 | `[]` | **这座阵法做什么**：功能模块列表，见[阵法功能](#formation-modules)。 |
 | `spare_friends` | boolean | `false` | **敌我识别开关**：逐实体节拍是给覆盖范围内所有人，还是先过一道敌我判断（好友与认不出身份的都不受影响）。它只决定"全部 / 识别"，**不代表这座阵法是攻击型**——那是 `actions` 的事，见「敌我判断」。 |

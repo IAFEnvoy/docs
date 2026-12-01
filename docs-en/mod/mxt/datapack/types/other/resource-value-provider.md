@@ -12,7 +12,7 @@ hide_table_of_contents: true
 This page lists only MiXianTu's own types; types shared with Saturn (including their `mxt:` alias spellings) are documented in [Saturn's type reference](../../../../../library/saturn/types/resource-value.md).
 :::
 
-A value provider resolves one number for a value: the current value, the defined maximum, the regeneration speed, how far it is from the maximum, and the two aura concentrations. It is not written in a resource bar — scripts evaluate it: hand the object to `MxtValues.evaluateResource(entity, resource, definition)`, and register the callback of `mxt:js` with `MxtValues.resourceValue(id, callback)`, see the [KubeJS API reference](../../../kubejs/api/values.md).
+A value provider resolves one number for a value: the current value, the defined maximum, the regeneration speed, how far it is from the maximum, and the two aura concentrations. It is not written in a resource bar — scripts evaluate it: hand the object to `MxtValues.evaluateResource(entity, resource, definition)`, and register the callback of `saturn:js` with `MxtValues.resourceValue(id, callback)`, see the [KubeJS API reference](../../../kubejs/api/values.md).
 
 This family is registered by the mod, so its `type` ids are fixed: a data pack picks one and cannot add a new one. Only Java code or the KubeJS bridge can introduce a custom one.
 

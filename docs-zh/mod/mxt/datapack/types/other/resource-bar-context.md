@@ -37,6 +37,6 @@ hide_table_of_contents: true
 
 三个读已存数值的上下文在这条数值还没被初始化时不给值，那条资源条不画。两条浓度上下文要求这条数值有对应的[灵气定义](../../json/aura.md)：没有定义，或那个池子的最大值与当前值都不为正时，它们同样不给值。
 
-两条浓度上下文报的最小值恒为 `0`，也没有变更时刻，所以 `mxt:recently_changed` 对它们永远不成立。显示名按数值名生成：`mxt:self_hud` 直接用数值名，`mxt:target_overlay` 与 `mxt:boss_overlay` 加「目标 / Boss」前缀，两条浓度上下文加「环境 / 实际」前缀与「浓度」后缀，所以数值名是「灵气」时分别显示成「环境灵气浓度」与「实际灵气浓度」。
+两条浓度上下文的最小值都是 `0`，没有变更时刻，因此 `mxt:recently_changed` 不适用。`mxt:environment_concentration` 的标题使用资源名称，`mxt:actual_concentration` 的标题为「感受到的灵气浓度」。省略资源条的 `maximum` 时，满条对应同步采样中的池上限。若该池没有有限上限，须在资源条上配置有限的显示刻度。
 
 `mxt:target_overlay` 与 `mxt:boss_overlay` 按 `anchor` 分左右两遍绘制，写 `anchor: right` 的目标条就画在右边。

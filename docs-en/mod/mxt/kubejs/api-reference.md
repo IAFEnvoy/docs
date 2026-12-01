@@ -15,15 +15,15 @@ The identifiers used here and on the sub-pages — `id`, `resource`, `ability`, 
 
 | Object | What it is for | Page |
 | --- | --- | --- |
-| `MxtActions` | Register `mxt:js` action callbacks, or run a built-in action directly. | [MxtActions](./api/actions.md) |
-| `MxtConditions` | Register `mxt:js` condition callbacks, or test a built-in condition directly. | [MxtConditions](./api/conditions.md) |
+| `MxtActions` | Register `saturn:js` action callbacks, or run a built-in action directly. | [MxtActions](./api/actions.md) |
+| `MxtConditions` | Register `saturn:js` condition callbacks, or test a built-in condition directly. | [MxtConditions](./api/conditions.md) |
 | `MxtValues` | Register or evaluate number providers and resource value providers; the `FormulaContext` reference lives here. | [MxtValues](./api/values.md) |
 | `MxtCosts` | Check or pay **one** `Cost`. | [MxtCosts](./api/costs.md) |
-| `MxtResources` | Pay a **whole** `Cost` array as a single atomic transaction. | [MxtResources](./api/resources.md) |
+| `MxtResources` | Simulate the entire `Cost` array, then deduct in order if simulation succeeds. | [MxtResources](./api/resources.md) |
 | `MxtAbilities` | Cast an ability, and grant, revoke or query the abilities and sources an entity holds. | [MxtAbilities](./api/abilities.md) |
 | `MxtCultivation` | Add cultivation progress and attempt a breakthrough along a resource chain. | [MxtCultivation](./api/cultivation.md) |
 | `MxtCurses` | Apply (with an optional duration), release, remove and query curses. | [MxtCurses](./api/curses.md) |
-| `MxtAura` | Query world aura, and add or remove server-side aura areas. | [MxtAura](./api/aura.md) |
+| `MxtAura` | Query server positions, read the local player’s client sample, or manage persistent areas. | [MxtAura](./api/aura.md) |
 | `MxtElements` | Read the elements and element accumulation on an entity, and apply accumulation. | [MxtElements](./api/elements.md) |
 | `MxtSpiritRoots` | Query, grant, remove and switch spirit roots on and off. | [MxtSpiritRoots](./api/spirit_roots.md) |
 | `MxtPhysiques` | Query, grant, remove and switch physiques on and off. | [MxtPhysiques](./api/physiques.md) |
@@ -34,10 +34,9 @@ The identifiers used here and on the sub-pages — `id`, `resource`, `ability`, 
 | `ReincarnationLifespan` | Provided by Reincarnation: read/write lifespan, close the ledger, and queue rebirth. | [ReincarnationLifespan](../../reincarnation/kubejs.md#methods) |
 | `ReincarnationEvents` | Provided by Reincarnation: lifespan expiry and rebirth callbacks. | [ReincarnationEvents](../../reincarnation/kubejs.md#events) |
 | `MxtTriggers` | Publish custom trigger signals and subscribe scripts to them. | [MxtTriggers](./api/triggers.md) |
-| `MxtLoot` | Register script loot conditions and loot functions. | [MxtLoot](./api/loot.md) |
 | `MxtEvents` | Every MiXianTu server lifecycle event. | [MxtEvents](./api/events.md) |
 
-The first four objects (`MxtActions`, `MxtConditions`, `MxtValues`, `MxtCosts`), together with `MxtLoot` and `MxtTriggers.matcher`, are where **data pack callbacks** are registered: they implement the pre-registered `mxt:js` types a data pack can name. The rest are **runtime domain APIs**: a script reads state or changes it on its own initiative.
+Scripts register data pack callbacks through `MxtActions`, `MxtConditions`, `MxtValues`, `MxtCosts`, `MxtTriggers.matcher`, and `MxtAbilities.selector`. Data packs reference those callbacks through the corresponding types.
 
 `Entity`, `LivingEntity`, `Player`, `Level`, `BlockPos`, `ItemStack` and `DamageSource` are all vanilla Java objects exposed by KubeJS. A `JsonObject`/`JsonElement` parameter accepts a plain JavaScript object or array.
 
@@ -48,16 +47,18 @@ The first four objects (`MxtActions`, `MxtConditions`, `MxtValues`, `MxtCosts`),
 Every parameter that is a number provider, such as `amount` or `value`, accepts the following forms:
 
 ```js
-10                                      // constant
-'level * 2 + 1'                         // formula
-{ type: 'mxt:uniform', min: 1, max: 3 } // built-in typed object
+const examples = [
+  10, // constant
+  'level * 2 + 1', // formula
+  { type: 'saturn:uniform', min: 1, max: 3 } // built-in typed object
+]
 ```
 
 The formula context is created automatically by the called API from the entity or the level. The result computed by a script callback or a provider must be a finite number; `NaN`, `Infinity`, an exception or a callback that is not registered is logged and treated as `0`.
 
-### `mxt:js` Callback Definitions {#mxt-js-callback-definitions}
+### `saturn:js` Callback Definitions {#mxt-js-callback-definitions}
 
-Actions, conditions, number providers, resource value providers, trigger matchers, costs, ability target selectors, loot conditions and loot functions all have a pre-registered `mxt:js` type. First register the callback in a server script:
+Actions, conditions, number providers, resource value providers, trigger matchers, costs, and ability target selectors support script callbacks. Register a callback in a server script as shown below.
 
 ```js
 MxtActions.entity('example:heal', (entity, params) => {
@@ -75,9 +76,15 @@ Then use it in any matching data pack field:
 }
 ```
 
-An `id` is unique **within the same callback category**. KubeJS clears every callback before reloading server scripts and then re-runs the scripts, which register them again; do not put a registration in a client script that only runs once. When no callback is found, an action does not run, a condition returns `false`, a value returns `0`, and a warning is logged.
+:::warning Callback ID collisions
 
-Each kind of callback is registered on its own page: [MxtActions](./api/actions.md), [MxtConditions](./api/conditions.md), [MxtValues](./api/values.md), [MxtCosts](./api/costs.md), [MxtTriggers](./api/triggers.md), [MxtLoot](./api/loot.md) and [MxtAbilities](./api/abilities.md).
+Use unique namespaced IDs within each callback category. If two scripts register an action callback with the same category and ID, the later registration replaces the earlier one. Use separate namespaces to avoid collisions. The `id` in a `saturn:js` data pack definition refers to a registered callback.
+
+:::
+
+Before reloading server scripts, KubeJS clears the callbacks and reruns the scripts to register them again. When no callback is found, an action does not run, a condition returns `false`, a value returns `0`, and a warning is logged.
+
+The binding reference pages list each callback's parameters. [MxtActions](./api/actions.md) · [MxtConditions](./api/conditions.md) · [MxtValues](./api/values.md) · [MxtCosts](./api/costs.md) · [MxtTriggers](./api/triggers.md) · [MxtAbilities](./api/abilities.md)
 
 ## Return Values and Errors {#return-values-and-errors}
 

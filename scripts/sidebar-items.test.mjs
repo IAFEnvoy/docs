@@ -121,7 +121,12 @@ test('MiXianTu keeps nested definition families and both locales share the same 
   assert.deepEqual(references(en), references(zh));
   const links = references(en);
   assert.equal(new Set(links).size, links.length);
-  assert.equal(new Set(links).size, docs.length - 2); // Standalone editors are reached from their tool pages.
+  const pagesLinkedOutsideSidebar = new Set([
+    'mod/mxt/addons/talisman/tools/talisman-strokes-full',
+    'mod/mxt/player-guide/appearance',
+    'mod/mxt/tools/formation-figure-full',
+  ]);
+  assert.deepEqual(new Set(links), new Set(docs.map(doc => doc.id).filter(id => !pagesLinkedOutsideSidebar.has(id))));
   assert(links.includes('mod/mxt/java/interfaces/index'));
   assert(!links.some(id => id.endsWith('-full')));
   const nested = allItems(en).find(item => item.link?.id === 'mod/mxt/datapack/json/ability');

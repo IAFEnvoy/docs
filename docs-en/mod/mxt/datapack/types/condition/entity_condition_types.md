@@ -55,9 +55,9 @@ Anywhere an entity condition is accepted, an array of conditions is accepted too
 | `mxt:or` | `conditions` | Passes when at least one nested entity condition passes. |
 | `mxt:not` | `condition` | Negates the nested entity condition. |
 | `mxt:chance` | `chance` | Passes randomly with the given probability, between `0` and `1`. |
-| `mxt:js` | `id`, `params?` | Calls an entity condition handler registered through the KubeJS bridge. |
+| `saturn:js` | `id`, `params?` | Calls an entity condition handler registered through the KubeJS bridge. |
 
-The `id` of `mxt:js` is the callback registered with `MxtConditions.entity(...)`; a missing callback counts as `false`.
+The `id` of `saturn:js` is the callback registered with `MxtConditions.entity(...)`; a missing callback counts as `false`.
 
 :::info Comparison Fields
 Several types compare a value against a number. When a type lists `comparison` and `compare_to` as two separate keys they sit directly on the condition object, as in the example above. A few types name a single `comparison` key instead, whose value is one nested comparison object holding `comparison` and `compare_to`; those types say so in their own description. The operators are `==`, `!=`, `<`, `<=`, `>` and `>=`, and `compare_to` itself is always a plain number.
@@ -241,7 +241,7 @@ An empty map is refused at load rather than passing everywhere. This is the read
 
 ### `mxt:aura_range` {#mxt-aura-range}
 
-Compares the aura concentration at the server-resolved entity position against per-aura requirements.
+Compares per-aura concentrations at the entity's position on the server. The condition returns false on the client.
 
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -257,7 +257,7 @@ Each written aura is compared against the concentration at the entity's position
 
 ### `mxt:aura_element` {#mxt-aura-element}
 
-Tests the aura at the entity's position by **element** rather than by named aura.
+Tests the combined aura concentration per element at the entity's position on the server. The condition returns false on the client.
 
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |

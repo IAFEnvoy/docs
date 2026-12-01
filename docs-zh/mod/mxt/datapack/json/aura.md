@@ -29,7 +29,7 @@ hide_table_of_contents: true
 | `resource_to_cultivation` | 对象 | `multiplier=1,max_per_tick=1` | 仅修炼模式下把数值转回修为。 |
 | `regen` | `NumberProvider` | `0` | 每 tick 的自然恢复值；未被修炼行为接管时生效，公式可读取该数值的境界变量。 |
 | `aura_type` | 元素 id | 无 | 该数值的灵气标记。用于灵气类型判定（灵根、生物元素偏好、环境灵气渲染），并显示在数值名称旁（例如 `/mxt aura query`）。 |
-| `burst_amount` | `NumberProvider` | `0` | 大于 `0` 时，该数值可由「发射灵力」快捷键消耗，并作为每发灵力射线的数值。每个数据包应只配置一个此值大于 `0` 的默认灵力资源。 |
+| `burst_amount` | `NumberProvider` | `0` | 每发灵力射线的灵气量，同时也是发射所需的数值。发射时计算结果须为有限正数。可通过轮盘为多种灵气分别配置发射槽位。 |
 | `use_condition` | `EntityCondition` | `mxt:always` | 控制实体是否能主动消耗该数值，并决定其资源条是否显示；不影响修炼、环境吸收、自然恢复或突破。 |
 | `show_cultivation_info` | Boolean | `true` | 是否在角色信息面板显示该数值对应的境界和修为进度。 |
 

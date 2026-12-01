@@ -15,6 +15,7 @@ hide_table_of_contents: true
 | 字段 | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
 | `entities` | 生物类型 id 或 `#标签` 的数组 | `[]` | 应用到的生物类型或标签。 |
+| `priority` | 整数 | `0` | 值越大越先尝试。 |
 | `spawn_action` | `EntityAction` | `mxt:no_op` | 档案写进这只生物时**执行一次**的行为。 |
 | `intelligence` | `NumberProvider` | `0` | 智力值。 |
 | `condition` | `EntityCondition` | `mxt:always` | 实体档案应用条件。 |
@@ -27,7 +28,7 @@ hide_table_of_contents: true
 
 `entities` 写单个、写标签或写混合数组都行。
 
-生物进入服务端世界时，按档案 ID 逐条检查匹配其类型的档案，先按路径升序排列，路径相同时再按命名空间排列。采用首个通过条件、灵气要求及智力校验的档案。当前档案未通过时继续检查下一份。已保存档案的生物跳过此流程。
+生物进入服务端世界时，按 `priority` 降序尝试匹配其类型的档案。同优先级按 ID 路径升序排列，路径相同时再按命名空间排列。采用首个通过条件、灵气要求及智力校验的档案。当前档案未通过时继续检查下一份。已保存档案的生物跳过此流程。
 
 `condition` 可写单个条件或条件数组。它管的是这份档案应不应用，不替代原版刷怪规则。
 
@@ -43,7 +44,7 @@ hide_table_of_contents: true
 
 **契约结束会清掉该链的记录**（主动解除与灵宠死亡两条路都算）：记录没了它退回入口等级，由等级授予的能力同时被撤销。契约还在时等级跟着生物走，收进灵兽袋再放出来还在；`/contract info` 读得出它现在在哪一级。
 
-**额外掉落不由档案管**：内丹以外的东西请写原版战利品表（实体战利品表本身，或挂在它上面的战利品修饰器）。要按修士状态分池，就用本体注册的战利品条件 `mxt:realm`、`mxt:has_ability`、`mxt:has_curse`、`mxt:has_spirit_root`、`mxt:has_element`、`mxt:has_physique`、`mxt:technique`、`mxt:js`，见[战利品与进度条件](../loot-and-criteria.md)。
+**额外掉落不由档案管**：内丹以外的东西请写原版战利品表（实体战利品表本身，或挂在它上面的战利品修饰器）。要按修士状态分池，就用本体注册的战利品条件 `mxt:realm`、`mxt:has_ability`、`mxt:has_curse`、`mxt:has_spirit_root`、`mxt:has_element`、`mxt:has_physique`、`mxt:technique`，见[战利品与进度条件](../loot-and-criteria.md)。
 
 ```json
 // data/example/mxt/creature_profile/spirit_wolf.json

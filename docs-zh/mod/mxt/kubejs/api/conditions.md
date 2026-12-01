@@ -16,7 +16,7 @@ title: MxtConditions：脚本 Condition
 | `item(id, callback)` | `(holder, stack, params, context)` | `boolean` |
 | `damage(id, callback)` | `(source: DamageSource, amount: number, params, context)` | `boolean` |
 
-它们分别对应 Entity、BiEntity、Block、Item、Damage Condition 的 `mxt:js` 固有类型。返回 `true` 表示满足；未注册或回调异常均视为 `false`。末尾的 `context` 是本次判定的公式上下文，与脚本 Action 完全一致。
+它们分别对应 Entity、BiEntity、Block、Item、Damage Condition 的 `saturn:js` 固有类型。返回 `true` 表示满足；未注册或回调异常均视为 `false`。末尾的 `context` 是本次判定的公式上下文，与脚本 Action 完全一致。
 
 ## 直接测试任意内置 Condition {#直接测试任意内置-condition}
 

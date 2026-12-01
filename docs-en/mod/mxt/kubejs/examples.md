@@ -60,7 +60,7 @@ MxtActions.entity('example:heal', (entity, params) => {
 })
 ```
 
-Any matching data pack field can then use it through the pre-registered `mxt:js` type:
+Any matching data pack field can then use it through the pre-registered `saturn:js` type:
 
 ```json
 {
@@ -132,7 +132,7 @@ const actualAura = MxtValues.evaluateResource(player, 'mxt:spirit_power', {
 })
 ```
 
-## Paying Several Costs Atomically {#paying-several-costs-atomically}
+## Paying an Array of Costs {#paying-several-costs-atomically}
 
 ```js
 const result = MxtResources.consume(player, [
@@ -140,27 +140,29 @@ const result = MxtResources.consume(player, [
   { type: 'mxt:aura', aura: 'mxt:fire_aura', amount: 'level + 2' }
 ])
 
-if (result.committed()) {
-  console.info(`Deducted: ${result.amounts()}`)
+if (result.getFailure().isEmpty()) {
+  console.info(`Deducted: ${result.getData().orElse({})}`)
 } else {
-  console.warn(`Could not pay: ${result.failedResource()}`)
+  console.warn(`Could not pay: ${result.getFailure().get().name()}`)
 }
 ```
 
-When any one of the entries cannot be paid, none of them is deducted. `MxtResources.consume` and the single `Cost` API take the **same unified array**, so all five shapes are accepted in both, and an entry that cannot be decoded fails the call instead of being dropped:
+If any entry fails simulation, no deduction is attempted. After successful simulation, a failed deduction logs a warning and the later entries still run. `MxtResources.consume` and the single `Cost` API take the **same unified array**, so all five shapes are accepted in both, and an entry that cannot be decoded fails the call instead of being dropped:
 
 ```js
-// Spend a value. The id shorthand of mxt:resource; it works in both APIs.
-{ id: 'mxt:spirit_power', amount: 10 }
+const examples = [
+  // Spend a value. The id shorthand of saturn:resource; it works in both APIs.
+  { id: 'mxt:spirit_power', amount: 10 },
 
-// Spend a value, typed form.
-{ type: 'mxt:resource', resource: 'mxt:spirit_power', amount: 10 }
+  // Spend a value, typed form.
+  { type: 'saturn:resource', resource: 'mxt:spirit_power', amount: 10 },
 
-// Spend an aura. It charges the value that aura is measured in.
-{ type: 'mxt:aura', aura: 'mxt:fire_aura', amount: 2 }
+  // Spend an aura. It charges the value that aura is measured in.
+  { type: 'mxt:aura', aura: 'mxt:fire_aura', amount: 2 },
 
-// Spend items. items accepts an item ID, an item tag, or an ItemMatcher object.
-{ type: 'mxt:item', items: ['minecraft:emerald', '#c:mystic_gems'], amount: 2 }
+  // Spend items. items accepts an item ID, an item tag, or an ItemMatcher object.
+  { type: 'saturn:item', items: ['minecraft:emerald', '#c:mystic_gems'], amount: 2 },
+]
 ```
 
 ## Casting an Ability {#casting-an-ability}

@@ -54,9 +54,9 @@ hide_table_of_contents: true
 
 `mastery_resource` 不写则永不晋升。
 
-等级本身属于进度链，所以同一条链可以被多个功法共用，而"每级给什么、要什么条件"由各功法自己决定。入口等级（`default_level`）是持有者的起点，**不需要**写条目；若仍然写了，它的 `ability` 照常在该级生效，而 `condition` 只被解析、不会成为任何门槛（不存在"晋升到入口等级"这件事）。入口之后的每一级**必须**配置；配置了从 `default_level` 永远走不到的等级会在链重建时被拒绝——链条不能经过一个没有任何描述级别的台阶。
+等级本身属于进度链。同一条链可供多门功法使用，各功法分别声明晋升条件与授予内容。入口等级（`default_level`）可省略配置。若填写入口等级的配置，`ability` 在该级生效，`condition` 不参与判断，因为持有者从该级开始。
 
-`granted_abilities` 与 `configuration` 相互独立：前者只要学会功法就生效；后者随持有者等级推进而累积。`configuration` 需要 `default_level` 来指明它属于哪条链，缺少 `default_level` 会在解析期报错；缺失的中间等级或不可达的 key 会在链重建时被拒绝。
+`granted_abilities` 学会后即生效，`configuration` 的授予按已达到的等级累积。填写 `configuration` 时必须声明 `default_level`。链重建会报告入口之后的配置缺项或不可达等级，功法仍然加载。遗漏的等级没有额外晋升条件、能力授予或进入行为。
 
 晋升由数据驱动，而不是只看功法文件：`mastery_resource` 决定**用什么**衡量熟练度，等级自身的 `mastery` 决定**需要多少**，该级的 `condition` 决定**还需要什么**，而数值如何涨由功法之外的任意内容决定（触发规则、修炼档案，或脚本）。
 

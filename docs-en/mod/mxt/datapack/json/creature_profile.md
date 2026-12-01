@@ -15,6 +15,7 @@ A creature profile is attached to a creature type and applied once, when the cre
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |
 | `entities` | array of creature type IDs or `#tags` | `[]` | The creature types or tags this profile applies to. |
+| `priority` | integer | `0` | Higher values are tried first. |
 | `spawn_action` | `EntityAction` | `mxt:no_op` | The action **run once** when the profile is written onto this creature. |
 | `intelligence` | `NumberProvider` | `0` | The intelligence value. |
 | `condition` | `EntityCondition` | `mxt:always` | The condition under which the profile applies. |
@@ -27,7 +28,7 @@ A creature profile is attached to a creature type and applied once, when the cre
 
 `entities` takes a single entry, a tag, or a mixed array.
 
-When a creature enters the server-side world, profiles matching its type are checked in ascending order by ID path, with the namespace breaking ties. The first profile that passes its condition, aura requirements and intelligence validation is applied. A failed check lets the next profile be considered. Creatures with a saved profile skip this process.
+When a creature enters the server-side world, profiles matching its type are tried in descending `priority` order. Equal priorities are sorted by ID path, then by namespace. The first profile that passes its condition, aura requirements and intelligence validation is applied. A failed check lets the next profile be considered. Creatures with a saved profile skip this process.
 
 `condition` takes a single condition or an array of conditions. It governs whether this profile applies at all; it does not replace the vanilla spawning rules.
 
@@ -43,7 +44,7 @@ The entry level's own `configuration` is what the creature is **born with**: gra
 
 **Ending the contract clears this chain's record** (both releasing it and the beast dying count): with the record gone the beast falls back to its entry level and the abilities the levels granted are revoked with it. While the contract holds, the level travels with the creature, so it survives a trip into the Spirit Beast Bag and back out; `/contract info` reads out the level it is on.
 
-**Extra drops are not managed by the profile**: anything other than the inner core belongs in a vanilla loot table (the entity's own loot table, or a loot modifier attached to it). To split pools by a cultivator's state, use the loot conditions the mod registers - `mxt:realm`, `mxt:has_ability`, `mxt:has_curse`, `mxt:has_spirit_root`, `mxt:has_element`, `mxt:has_physique`, `mxt:technique`, `mxt:js` - see [Loot and Criteria](../loot-and-criteria.md).
+**Extra drops are not managed by the profile**: anything other than the inner core belongs in a vanilla loot table (the entity's own loot table, or a loot modifier attached to it). To split pools by a cultivator's state, use the loot conditions the mod registers - `mxt:realm`, `mxt:has_ability`, `mxt:has_curse`, `mxt:has_spirit_root`, `mxt:has_element`, `mxt:has_physique`, `mxt:technique` - see [Loot and Criteria](../loot-and-criteria.md).
 
 ```json
 // data/example/mxt/creature_profile/spirit_wolf.json

@@ -37,7 +37,7 @@ data/<namespace>/mxt/heat_source/<条目>.json
 | `blocks` | 方块条目 | **必填、不能为空** | 该定义认领哪些方块：单个方块 id、`#方块标签`，或它们的数组。 |
 | `max_temperature` | Double | **必填** | 这个方块能给炉子的最高温度，有限且大于 `0`。 |
 | `heating_per_tick` | Double | **必填** | 每一 tick 的升温量，有限且大于 `0`。 |
-| `priority` | Integer | `0` | 同一个方块被多条定义命中时的先后：数值大者胜；**同分回落到注册表顺序**。 |
+| `priority` | Integer | `0` | 同一个方块被多条定义命中时的先后：数值大者胜；同分按 ID 路径升序选择，路径相同再按命名空间升序选择。 |
 
 `data/example/mxt/heat_source/fire.json`：
 
@@ -49,7 +49,7 @@ data/<namespace>/mxt/heat_source/<条目>.json
 }
 ```
 
-同一个方块被多条定义同时命中时只取一条：先比 `priority`，数值大的赢；同分才回落到注册表顺序，不把几个数值相加。
+同一个方块被多条定义同时命中时只取一条：先比 `priority`，数值大的赢；同分时按条目 ID 决定，最终只使用选中条目的供热数值。
 
 ## 供热格在哪 {#供热格在哪}
 

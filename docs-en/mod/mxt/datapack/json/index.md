@@ -67,4 +67,4 @@ Action and condition arrays are shorthand for running everything in order:
 ]
 ```
 
-A datapack cannot **add a new `type`** to a built-in registry; it can only pick from the registered ones. `mxt:js` is the only one of them that hands behaviour to a script; its `mxt:js` fields and register methods are on the [Type Reference](../types/index.md).
+A datapack cannot **add a new `type`** to a built-in registry; it can only pick from the registered ones. `saturn:js` is the only one of them that hands behaviour to a script; its `saturn:js` fields and register methods are on the [Type Reference](../types/index.md).

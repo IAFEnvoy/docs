@@ -138,8 +138,8 @@ At the top level there is also **`spare_friends`** (default `false`): when true,
 
 | Field | Type | Default | Effect |
 | --- | --- | --- | --- |
-| `activation_costs` | `List<Cost>` | `[]` | Paid once on activation out of the **activator's** own account; a whole array is all or nothing, so one entry that cannot be paid consumes nothing. See [Shared Data Types · `Cost`](../datapack/types/shared_data_types.md#cost). |
-| `maintenance_costs` | `List<Cost>` | `[]` | Paid once per period; this is what decides how long the array lasts. The aura the array's own blocks supply is offset first and the owner pays the rest, and `mxt:item` / `mxt:js` entries can never be paid here. |
+| `activation_costs` | `List<Cost>` | `[]` | Paid once on activation out of the **activator's** own account. Simulate the full array before deducting in order. See [Shared Data Types · `Cost`](../datapack/types/shared_data_types.md#cost). |
+| `maintenance_costs` | `List<Cost>` | `[]` | Paid once per period; this is what decides how long the array lasts. The aura the array's own blocks supply is offset first and the owner pays the rest, and `saturn:item` / `saturn:js` entries can never be paid here. |
 | `storage` | object | none (off) | If present it must carry `capacity`: `Map<aura, NumberProvider>`. |
 
 :::warning A malformed cost entry fails the load
@@ -215,7 +215,7 @@ The per-entity half fires only for entities **inside the sphere** and only for l
 | The definition fails to load with a `structure_template` / `structure` error | Both were written, or neither; it must be **exactly one**. |
 | Right-clicking the controller reports a structure mismatch | Blocks are compared exactly, so a differing block state (stair facing, open trapdoor) is not a match. |
 | Activation reports an invalid radius | `radius` is not finite, or is ≤ 0. |
-| The costs seem never to be paid | The upkeep comes out of the ground, the store and the owner's account only, so `mxt:item` and `mxt:js` entries can never be paid there. A misspelled field name now **fails the load** instead of quietly making the array free. |
+| The costs seem never to be paid | The upkeep comes out of the ground, the store and the owner's account only, so `saturn:item` and `saturn:js` entries can never be paid there. A misspelled field name now **fails the load** instead of quietly making the array free. |
 | It vanishes right after activating | The structure was broken after activation: it is checked every 20 ticks and dismantled silently on failure. |
 | Protection lets one outsider through | Identification judged that entity `TRUE` (a friend); the top-level `spare_friends` together with **Server Config → Formations → Friend or Foe** decides this. |
 | Nobody inside gets the buff | `target` is `allies` and nobody can be identified as one (`DEFAULT` grants nothing). |

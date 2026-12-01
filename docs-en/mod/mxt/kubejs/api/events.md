@@ -23,9 +23,9 @@ MxtEvents.abilityUse(event => {
 | Event | Phases | Available methods | What can be changed |
 | --- | --- | --- | --- |
 | `abilityUse` | `Pre`, `Post` | `getEntity()`, `getAbility()`, `isPre()`, `getPaidCosts()` | `Pre` can be cancelled. `getPaidCosts()` returns an empty map in `Pre`. |
-| `curseApply` | `Pre`, `Post` | `getCurse()`, `isPre()`, `getStacks()`, `setStacks(n)`, `getSource()`, `setSource(text)` | Only `Pre` can cancel and modify the stack count/source; the stack count must be greater than 0. Calling a setter on `Post` throws an exception. |
-| `resourceConsume` | `Pre`, `Post` | `isPre()`, `getAmounts()`, `setAmount(resource, amount)` | Only `Pre` can cancel and modify a single resource amount; the amount must be finite and greater than 0. |
-| `auraZone` | `enter`, `leave`, `tick`, `override` | `getKind()`, `getSource()`, `getConcentration()`, `isCultivationSuppressed()`, `getOverrideZone()` | Only `override` can be cancelled. `getOverrideZone()` returns an empty string when it is not an override. |
+| `curseApply` | `Pre`, `Post` | `getCurse()`, `isPre()`, `getStacks()`, `getSource()` | Both phases provide the stacks and source. `Post` reports the resulting total. `Pre` allows cancellation, `setStacks(n)`, and `setSource(id)`. |
+| `resourceConsume` | `Pre`, `Post` | `isPre()`, `getAmounts()` | `Pre` allows cancellation and `setAmount(resource, amount)`. Totals must be finite and nonnegative. Use zero to remove a fee. |
+| `auraZone` | `enter`, `leave`, `tick`, `override` | `getKind()`, `getLevel()`, `getPos()`, `getEntity()`, `getSource()`, `getConcentration()`, `isCultivationSuppressed()`, `getOverrideZone()` | `enter` and `leave` provide an entity. `getEntity()` returns `null` in the other phases. Only `override` can be cancelled and provides the override zone. |
 | `friendRelation` | none (a judgement event) | `getJudgeId()`, `getJudge()`, `hasJudge()`, `getCandidate()`, `getResult()`, `isAnswered()`, `setFriend(friend)`, `abstain()` | A script answers for itself: `setFriend(true/false)` gives a verdict, and `abstain()` hands the question back to the player's friend list. `getResult()` returns `"true"`, `"false"` or `"default"`. The judge is given as a **UUID** (`getJudgeId()` is always present), while `getJudge()` returns `null` when that player is offline, so test it with `hasJudge()` first. It is **not cancellable** and should not return a boolean — a verdict is only written through the setters. When no script listens, the event is not dispatched at all. |
 
 The keys of a resource map are already converted to string IDs. For example:
@@ -62,12 +62,12 @@ The remaining events use the generic wrapper, with these methods:
 | Method | Return value / effect |
 | --- | --- |
 | `getType()` | The KubeJS event name, for example `cultivationBreak`. |
-| `getPhase()` | The actual Java phase class name, for example `Pre`, `StrikePre`, `StartPost`. |
+| `getPhase()` | A stable stage identifier such as `Pre`, `EntryPre`, or `StartPost`. |
 | `isCancellable()` | Whether the current phase can be cancelled. |
 | `getEvent()` | The native MiXianTu event instance, whose Java accessors are listed in the table below. |
 | `cancel()` | The standard KubeJS cancel method; it only cancels the underlying transaction when `isCancellable()` is `true`. |
 
-In the table below, `native` stands for `const native = event.getEvent()`. Return values such as Identifier, Holder and Attachment are Java objects; use `String(value)` when you need a text ID.
+In the table below, `native` stands for `const native = event.getEvent()`. Attachments, formation instances, and item stacks returned by these events are detached copies of the state at publication. Use `String(value)` for text IDs.
 
 | KubeJS event | Phase class names | Main `native` accessors / semantics |
 | --- | --- | --- |
@@ -96,7 +96,7 @@ MxtEvents.cultivationBreak(event => {
 
 - The formula context carried by an event payload: [MxtValues](./values.md#formulacontext).
 - The active counterparts of these events: abilities through [MxtAbilities](./abilities.md), curses through [MxtCurses](./curses.md) and signals through [MxtTriggers](./triggers.md).
-- Callbacks while loot is generated: [MxtLoot](./loot.md).
+- Use KubeJS's `EntityEvents.drops` and `BlockEvents.drops` to modify generated entity and block drops. Data packs can use MiXianTu's conditions and functions in vanilla loot tables. [Loot and Criteria](../../datapack/loot-and-criteria.md)
 - [KubeJS API Reference](../api-reference.md).
 
 Lifespan expiry and rebirth use [ReincarnationEvents](../../../reincarnation/kubejs.md#events), provided by Reincarnation.

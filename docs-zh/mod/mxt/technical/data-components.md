@@ -41,8 +41,8 @@ description: 物品数据组件的字段、读写职责与定义解析优先级�
 
 | 组件 id | 载荷 | 作用 |
 | --- | --- | --- |
-| `mxt:item_aura` | `{ "per_item": 数值 }` | 普通燃料单件剩余灵气。旧数值表示整堆余额，加载时换算。 |
-| `mxt:spirit_storage` | `amounts`，可选 `per_item` | 按灵气 ID 保存有限非负数值。灵石使用 `per_item: true` 表示单件余额，符箓和法器使用各自的存量口径。缺组件时灵石视为满、符箓视为空。空表表示已耗空。 |
+| `mxt:item_aura` | `{ "per_item": 数值 }` | 保存普通燃料每件剩余的灵气。 |
+| `mxt:spirit_storage` | `amounts`，可选 `per_item` | 按灵气 ID 保存有限非负数值。灵石存量必须标记 `per_item: true`，否则按空处理。符箓和法器按各自规则读取。全新灵石视为满，未灌注的符箓视为空。空表表示已耗空。 |
 | `mxt:artifact_state` | `ArtifactStateComponent`（可选 `owner_uuid`、`owner_name`、`nourishment`） | 保存法器归属与温养度。UUID 用于归属校验，名称由认主者写入，仅用于显示。法器身份由物品定义解析，灵气存量由 `mxt:spirit_storage` 保存。 |
 | `mxt:item_abilities` | `ItemAbilitiesComponent`（`abilities`） | 装备或激活期间**额外**授予的技能 id 列表，与定义声明的并集。行为 `mxt:add_ability` 是它的专用生产者（已写过的一条不写第二遍、原有条目一律保留）。 |
 | `mxt:storage` | `DataStorageHolder` | 技能运行期状态的宿主（冷却、充能、开关、计时、锁目标）。一对 `(技能 id, 状态种类)` 地址对应一格，同一种类的第二个值会**替换**而不是并列。值本身是可变的，由内容侧或物品宿主整份写入。 |

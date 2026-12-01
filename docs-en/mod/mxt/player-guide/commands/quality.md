@@ -44,7 +44,7 @@ What `clear` removes is the single override that `/quality set`, a **forge settl
 
 ## upgrade {#upgrade}
 
-The **next tier's** `upgrade_condition` is checked first, and its price is that tier's `upgrade_costs` (`plan` then `commit`, **atomic as a whole**, so a step that cannot be paid moves nothing and writes no tier). Being already at the top, or resolving to a tier that is not on the ladder, is reported per target.
+The **next tier's** `upgrade_condition` is checked first, and its price is that tier's `upgrade_costs`. The upgrade proceeds if cost simulation passes. A failed deduction logs a warning. Being already at the top, or resolving to a tier that is not on the ladder, is reported per target.
 
 ## chain {#chain}
 

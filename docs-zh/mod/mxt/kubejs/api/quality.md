@@ -20,7 +20,7 @@ description: 读一栈物品解析出的品质与它所属的链条，比两个�
 | `next(entity, stack)` | `Entity`、`ItemStack` | `String` 或 `null` | 链条上的下一档 ID；已经在顶端或没有链条时为 `null`。 |
 | `set(entity, stack, quality)` | `Entity`、`ItemStack`、品质 ID | `boolean` | 把品质**覆盖组件**写到该物品堆上，压过它携带的定义与注册表 `mxt:default_quality`；**格式不合法**的 ID 字符串会立即抛异常，格式合法但当前包里没有这一条、或客户端调用返回 `false`。 |
 | `clear(entity, stack)` | `Entity`、`ItemStack` | `boolean` | 移除覆盖组件（锻造结算与画符铭刻写的也是它），退回**该物品堆所携带的定义**声明的对应档位、再退回注册表 `mxt:default_quality`；本来就没有覆盖时返回 `false`。 |
-| `upgrade(entity, stack)` | `LivingEntity`、`ItemStack` | `{changed, failure, from, to}` | 在链条上**推一档**：先过**下一档**的 `upgrade_condition`，再用全局消耗事务付清它的 `upgrade_costs`（原子），无法支付就一点不动、也不写档。 |
+| `upgrade(entity, stack)` | `LivingEntity`、`ItemStack` | `{changed, failure, from, to}` | 在链条上**推一档**：先过**下一档**的 `upgrade_condition`，再模拟 `upgrade_costs`。模拟通过后按序实扣并写入新档，实扣失败只记 WARN。 |
 | `compare(entity, left, right)` | `Entity`、品质 ID、品质 ID | `Integer` 或 `null` | 两个品质在同一条链上差几档：**前者更高时为正数**、同一档为 `0`、**没有一条链同时装着两者时为 `null`**（跨链、以及只被"走不出来的链"装着的档都是这个答案）。它只读档位，不碰任何物品堆。 |
 | `satisfies(entity, stack, requirement)` | `Entity`、`ItemStack`、`requirement`（JSON 对象） | `boolean` | 该物品堆是否满足一份**完整的品质要求**：`requirement` 写的就是 `mxt:quality` 那一套形状（`quality` 列表 与/或 `min_quality`，至少写一个），与数据包侧的条件、匹配器条目、自定义材料检查的是同一个问题。下限按链上的位置比，**跨链时返回 `false`**；**客户端脚本里调用返回 `false`**。 |
 | `atLeast(entity, stack, tier)` | `Entity`、`ItemStack`、品质 ID | `boolean` | 该物品堆解析出的档在某一条链上**不低于**给定档；**跨链、以及该链走不出来时返回 `false`**（不是"更低"）。 |

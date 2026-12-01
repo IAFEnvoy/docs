@@ -42,9 +42,9 @@ Every field that **consumes** something takes the same array, and each entry is 
 | Shape | Fields | Description |
 | --- | --- | --- |
 | `{"id": "example:qi", "amount": 5}` | `id`, `amount` | The shorthand, equivalent to `saturn:resource`; the definition id goes in `id`. |
-| `{"type": "mxt:resource", ...}` | `resource`, `amount` | Spends a value; the value definition id goes in `resource`. |
+| `{"type": "saturn:resource", ...}` | `resource`, `amount` | Spends a value; the value definition id goes in `resource`. |
 | `{"type": "mxt:aura", ...}` | `aura`, `amount` | Spends an aura; the aura id goes in `aura`. What is charged depends on the channel: the payer pays **the value that aura is measured in**, while a shared aura pool or a block's own store pays that aura itself. |
-| `{"type": "mxt:item", ...}` | `items`, `amount` | Spends items; `items` is an item/tag matcher list (an item id, a `#tag`, or a typed matcher entry, see [`ItemMatcher`](#itemmatcher) below). |
+| `{"type": "saturn:item", ...}` | `items`, `amount` | Spends items; `items` is an item/tag matcher list (an item id, a `#tag`, or a typed matcher entry, see [`ItemMatcher`](#itemmatcher) below). |
 | `{"type": "saturn:js", ...}` | `id`, `params` | Hands the cost to a server script; `id` is the callback id registered with `MxtCosts.register`, and `params` may be omitted. |
 
 `amount` is always a number provider and has to evaluate to a **finite positive number** at use time, or that entry cannot be paid. `saturn:resource` and `mxt:aura` ask two different questions: the first names a **value**, the second names an **aura identity**.
@@ -52,9 +52,9 @@ Every field that **consumes** something takes the same array, and each entry is 
 ```json
 "costs": [
   {"id": "example:qi", "amount": 5},
-  {"type": "mxt:resource", "resource": "example:stamina", "amount": "5 + level"},
+  {"type": "saturn:resource", "resource": "example:stamina", "amount": "5 + level"},
   {"type": "mxt:aura", "aura": "example:fire_qi", "amount": 2},
-  {"type": "mxt:item", "items": ["minecraft:emerald", "#c:gems"], "amount": 2}
+  {"type": "saturn:item", "items": ["minecraft:emerald", "#c:gems"], "amount": 2}
 ]
 ```
 
@@ -76,8 +76,8 @@ Prefer a single entry for a target's whole fee. With a balance of 5 and fees of 
 | --- | --- |
 | `saturn:resource` | The payer's own value account. |
 | `mxt:aura` | The value that aura is measured in: out of the payer's own value account when the payer pays; when the ground pays from a **shared aura pool** (an aura entry of a cultivation's `costs`), the amount is first scaled by the pool's allocation for several players cultivating in the same chunk and then charged from the pool all or nothing; when a **block entity's own store** pays (a spirit crafting recipe's `aura`), that aura itself is taken with fractions preserved. |
-| `mxt:item` | Needs a player's inventory. A payer that is not a player (or a formation with no owner) **cannot pay** — that is not a broken definition. |
-| `mxt:js` | Needs a player, and runs **last**, after every other channel has finished paying. A script cost is not staged, so the script itself has to stay idempotent about it. |
+| `saturn:item` | Needs a player's inventory. A payer that is not a player (or a formation with no owner) **cannot pay** — that is not a broken definition. |
+| `saturn:js` | Requires a player. Simulation calls the check callback, and deduction calls the payment callback in array order. |
 
 A missing channel is only ever reported as "cannot pay", never as a broken definition. **An entry that cannot be decoded fails the load of the whole definition** (an unknown `type` and a missing required field both do): the `costs` array does not use the lenient list rule, so there is no "log a warning and drop this entry".
 

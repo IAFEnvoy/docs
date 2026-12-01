@@ -25,10 +25,6 @@ System provides a configurable "system" assistant for Minecraft. Players can que
 System is built on [Saturn](../../library/saturn/index.md): types such as abilities, costs, triggers, state storage and player information are provided by Saturn.
 :::
 
-:::info Extension of Saturn
-System is built on [Saturn](../../library/saturn/index.md): types such as abilities, costs, triggers, state storage and player information are provided by Saturn.
-:::
-
 ## Where to start
 
 - Players: [Installation and getting started](./install.md), [Usage and configuration](./guides/usage.md), [Voice input](./guides/asr.md), [Voice narration](./guides/tts.md).

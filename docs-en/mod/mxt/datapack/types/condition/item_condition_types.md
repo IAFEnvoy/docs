@@ -59,7 +59,7 @@ Meta conditions do not check the stack itself; they decide how other conditions 
 | --- | --- | --- |
 | `mxt:always` | — | Always passes. |
 | `mxt:never` | — | Always fails. |
-| `mxt:js` | `id`, `params?` | Calls an item condition handler registered through the KubeJS bridge. |
+| `saturn:js` | `id`, `params?` | Calls an item condition handler registered through the KubeJS bridge. |
 | `mxt:and` | `conditions` | Passes when every nested item condition passes. |
 | `mxt:or` | `conditions` | Passes when at least one nested item condition passes. |
 | `mxt:not` | `condition` | Negates the nested item condition. |
@@ -67,13 +67,13 @@ Meta conditions do not check the stack itself; they decide how other conditions 
 
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |
-| `id` | String | **required** | The handler id of `mxt:js`, the one written to `MxtConditions.item(id, callback)`. |
+| `id` | String | **required** | The handler id of `saturn:js`, the one written to `MxtConditions.item(id, callback)`. |
 | `params` | JSON object | `{}` | Arguments handed to the handler, which receives them unchanged. |
 | `conditions` | Item condition array | **required** | The nested conditions of `mxt:and` / `mxt:or`. |
 | `condition` | Item condition | **required** | The nested condition of `mxt:not`. |
 | `chance` | Double | **required** | Probability of passing, from `0` to `1`; out of range is a load error. |
 
-An unregistered handler for `mxt:js`, or a callback that throws, counts as failing. `mxt:chance` at `0` never passes and at `1` always passes. The array shorthand is the same thing as `mxt:and`, and it nests to any depth.
+An unregistered handler for `saturn:js`, or a callback that throws, counts as failing. `mxt:chance` at `0` never passes and at `1` always passes. The array shorthand is the same thing as `mxt:and`, and it nests to any depth.
 
 `mxt:always` and `mxt:never` have no fields, and `{"type": "mxt:always"}` is the whole condition. An optional condition field left out means `mxt:always`.
 

@@ -25,10 +25,6 @@ title: "系统"
 System 构建在 [Saturn](../../library/saturn/index.md) 之上：技能、费用、触发器、状态存储与玩家信息等类型由 Saturn 提供。
 :::
 
-:::info 扩展自 Saturn
-System 构建在 [Saturn](../../library/saturn/index.md) 之上：技能、费用、触发器、状态存储与玩家信息等类型由 Saturn 提供。
-:::
-
 ## 选择入口
 
 - 玩家：[安装与开始](./install.md)、[使用与配置](./guides/usage.md)、[语音输入](./guides/asr.md)、[语音播报](./guides/tts.md)。

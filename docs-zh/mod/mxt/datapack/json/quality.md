@@ -21,7 +21,7 @@ hide_table_of_contents: true
 | `tooltip_order` | 字符串数组 | `["value_multiplier", "forging_modifier", "alchemy_modifier"]` | 物品提示框中三条修正说明的显示顺序。只接受这三个字段名，每个最多出现一次。 |
 | `condition` | `EntityCondition` | `mxt:always` | 使用该品质的条件。 |
 | `next` | `quality` id | 无 | 指向它上面对应档位，也就是升级的目标档；最高一档省略。 |
-| `upgrade_costs` | `Cost` 数组 | `[]` | **升到该档位**要付的代价（写在目标档上），与技能消耗走同一套事务：`plan` → `commit` **整组原子**，无法支付就一步都不动、也不写档。 |
+| `upgrade_costs` | `Cost` 数组 | `[]` | **升到该档位**要付的代价（写在目标档上），使用统一的消耗流程。模拟通过后按序实扣并写入新档，实扣失败只记 WARN。 |
 | `upgrade_condition` | `EntityCondition` | `mxt:always` | **升到该档位**这一步能不能走，在扣费之前判。 |
 | `quality` | Identifier | 无 | 该链的名字，**写在入口档上**（入口档＝没有任何一档把它写成 `next` 的对应档位）。链名只从入口档读一次，写在别的档上不会被当成链名。 |
 

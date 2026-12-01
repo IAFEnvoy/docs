@@ -1,102 +1,68 @@
 ---
 title: Registries and Codecs
-description: How MiXianTu registers built-in MapCodec types, which codec each definition exposes, and how to read the datapack registries.
+description: How MiXianTu registers built-in types and reads data pack definitions.
 ---
 
 # Registries and Codecs
 
 <span id="registries-and-codecs" />
 
-MiXianTu has two kinds of registries. Built-in registries hold the `MapCodec` implementations that a datapack selects with the `type` field, and are populated in Java code. Datapack registries are native Minecraft registries whose entries live in JSON files: Minecraft reads them while the world loads, and they are synchronised to the client by the registry system. Because they are read at world load, `/reload` does not re-read them — see [Loading, Syncing and Debugging](../datapack/overview.md#loading-syncing-and-debugging).
+Java code populates built-in registries. Data packs select an implementation through `type`. Data pack registries load with the world, and registries with a network codec sync to clients. `/reload` reloads recipes, loot tables, advancements, functions and server scripts. Reopen the world or restart the dedicated server to reload data pack registries.
 
 ## Built-In Type Registries {#built-in-type-registries}
 
-Built-in registries use NeoForge's `DeferredRegister<MapCodec<?>>`, and a datapack is dispatched to the matching implementation through `type`:
+`MxtRegistries` declares the following built-in registries. Their keys are defined in `MxtResourceKeys`.
+
+| Field | Registry ID | Purpose |
+| --- | --- | --- |
+| `TALISMAN_TYPE` | `mxt:talisman_type` | Talisman type |
+| `CURSE_TYPE` | `mxt:curse_type` | Curse type |
+| `AURA_MAXIMUM_TYPE` | `mxt:aura_maximum_type` | Environmental aura maximum |
+| `MOUNT_RENDER_TYPE` | `mxt:mount_render_type` | Mount rendering |
+| `FORMATION_ACTION_TYPE` | `mxt:formation_action_type` | Formation action |
+| `FORMATION_STROKE_TYPE` | `mxt:formation_stroke_type` | Formation stroke |
+| `SECRET_REALM_GENERATION_TYPE` | `mxt:secret_realm_generation_type` | Secret realm generation |
+
+Shared registries for costs, abilities, actions and conditions are declared in `SaturnRegistries`, with keys in `SaturnResourceKeys`. An add-on registers a custom cost type as follows.
 
 ```java
-public static final DeferredRegister<MapCodec<? extends Cost>> REGISTRY =
-        DeferredRegister.create(MxtRegistries.COST_TYPE, MiXianTu.MOD_ID);
+import com.iafenvoy.saturn.data.cost.Cost;
+import com.iafenvoy.saturn.registry.SaturnRegistries;
+import com.mojang.serialization.MapCodec;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+static final DeferredRegister<MapCodec<? extends Cost>> COSTS =
+        DeferredRegister.create(SaturnRegistries.COST_TYPE, "example");
 ```
 
-The registry instances are declared in `MxtRegistries`, and their keys are declared once in `MxtResourceKeys`:
-
-| Registry | Key | Contents |
-|----------|-----|----------|
-| `MxtRegistries.ABILITY_TYPE` | `saturn:ability_type` | Ability type codecs. |
-| `MxtRegistries.ABILITY_TARGET_SELECTOR_TYPE` | `saturn:ability_target_selector_type` | Ability target selector codecs. |
-| `MxtRegistries.COST_TYPE` | `saturn:cost_type` | Cost type codecs. |
-| `MxtRegistries.CURSE_TYPE` | `mxt:curse_type` | Curse type codecs. |
-| `MxtRegistries.DATA_STORAGE_TYPE` | `saturn:data_storage_type` | Storage kind codecs; which kinds a host declares is decided by its own type (`AbilityType.createComponents`), and the built-in ones are registered in `MxtDataStorages`. |
-| `MxtRegistries.TRIGGER_TYPE` | `saturn:trigger_type` | Ability trigger codecs. |
-| `MxtRegistries.NUMBER_PROVIDER_TYPE` | `saturn:number_provider_type` | Number provider codecs. |
-| `MxtRegistries.AURA_MAXIMUM_TYPE` | `mxt:aura_maximum_type` | Aura maximum codecs. |
-| `MxtRegistries.FORMULA_FUNCTION` | `saturn:formula_function` | Formula functions available to expressions. |
-| `MxtRegistries.FORMULA_VARIABLE` | `saturn:formula_variable` | Built-in formula variables. Each entry reads a number out of the objects the formula context carries, and a data pack cannot add entries; the names are listed in [Formula Variables](../datapack/types/formula_variables.md). |
-| `MxtRegistries.RESOURCE_VALUE_PROVIDER_TYPE` | `saturn:resource_value_provider_type` | Resource value provider codecs. |
-| `MxtRegistries.ENTITY_ACTION_TYPE` | `saturn:entity_action_type` | Entity action codecs. |
-| `MxtRegistries.BI_ENTITY_ACTION_TYPE` | `saturn:bi_entity_action_type` | Bi-entity action codecs. |
-| `MxtRegistries.BLOCK_ACTION_TYPE` | `saturn:block_action_type` | Block action codecs. |
-| `MxtRegistries.ITEM_ACTION_TYPE` | `saturn:item_action_type` | Item action codecs. |
-| `MxtRegistries.ENTITY_CONDITION_TYPE` | `saturn:entity_condition_type` | Entity condition codecs. |
-| `MxtRegistries.BI_ENTITY_CONDITION_TYPE` | `saturn:bi_entity_condition_type` | Bi-entity condition codecs. |
-| `MxtRegistries.BLOCK_CONDITION_TYPE` | `saturn:block_condition_type` | Block condition codecs. |
-| `MxtRegistries.ITEM_CONDITION_TYPE` | `saturn:item_condition_type` | Item condition codecs. |
-| `MxtRegistries.DAMAGE_CONDITION_TYPE` | `saturn:damage_condition_type` | Damage condition codecs. |
-| `MxtRegistries.RESOURCE_BAR_RENDER_DATA_TYPE` | `saturn:resource_bar_render_data_type` | Resource bar render data codecs. |
-| `MxtRegistries.MOUNT_RENDER_TYPE` | `mxt:mount_render_type` | Mount renderer codecs. |
-| `MxtRegistries.RESOURCE_BAR_CONTEXT` | `saturn:resource_bar_context` | Resource bar contexts. |
-| `MxtRegistries.RESOURCE_BAR_VISIBILITY_TYPE` | `saturn:resource_bar_visibility_type` | Resource bar visibility codecs. |
-| `MxtRegistries.ITEM_MATCHER_ENTRY_TYPE` | `saturn:item_matcher_entry_type` | Item matcher entry codecs. |
-| `MxtRegistries.FORMATION_ACTION_TYPE` | `mxt:formation_action_type` | Formation module codecs, dispatched by a module's `type`; the built-in ones are registered in `MxtFormationActionTypes`. |
-| `MxtRegistries.TIMELINE_ENTRY_TYPE` | `saturn:timeline_entry_type` | Tribulation timeline entry codecs, dispatched by an entry's `type`; the built-in ones are registered in `MxtTimelineEntries`. |
-| `MxtRegistries.SECRET_REALM_GENERATION_TYPE` | `mxt:secret_realm_generation_type` | Secret realm generation codecs. |
-
-The built-in types are grouped and registered by classes such as `MxtEntityActions`, `MxtBiEntityActions`, `MxtBlockActions`, `MxtItemActions` and `MxtEntityConditions`. Registering a new built-in type means providing a `MapCodec` and adding it to the matching `DeferredRegister`; a data pack never adds entries to these registries.
-
-These registries are open to other mods: a third-party module may add its own codecs to any of them — the built-in trigger table documents this explicitly — and the new `type` ids then become available to datapacks.
+Register your implementation with `COSTS.register("ritual", () -> RitualCost.CODEC)` and attach `COSTS` to the add-on’s mod event bus. Data packs select it with `example:ritual`.
 
 ## Formula Variables {#formula-variables}
 
-`saturn:formula_variable` holds the built-in variables a formula can read. An entry implements `FormulaVariable` and reads its number out of the objects the `FormulaContext` carries, so nothing is precomputed:
-
-| Member | Description |
-|--------|-------------|
-| `names()` | The exact names the variable provides. They are indexed once, and a name may only be claimed by a single variable; a collision is reported. |
-| `prefixes()` | Name prefixes the variable provides, each including its separator, such as `caster_`. A requested name that starts with a prefix is handed to the variable with that prefix removed. |
-| `value(key, suffix, context)` | The value for a name the variable claimed. `key` is the name or prefix that matched and `suffix` is what follows it, so `caster_mxt_common` arrives as key `caster_` plus suffix `mxt_common`. Return `Double.NaN` to decline the name, which lets the next variable that claims it be asked; the resolver reports a declined or non-finite value once and continues with `0`. |
-
-Register an entry with `DeferredRegister.create(MxtRegistries.FORMULA_VARIABLE, MODID)`. Unavailable names and non-finite values go through `FormulaDiagnostics`, which logs the whole error in a development environment and one warning line per distinct message in production, so an addon does not need its own error policy; problems a codec can already see while parsing are reported as decode errors instead. `FormulaNames` flattens a registry ID into a formula identifier and keeps the resource and attribute name indexes.
-
-A requested name is split into the variables that claim it once per expression, not once per evaluation: `Expression` keeps the resulting binding next to its compiled exp4j expression, so a formula evaluated every tick resolves each name a single time and afterwards only re-reads the values. The names themselves are documented in [Formula Variables](../datapack/types/formula_variables.md).
+Register extensions through `SaturnRegistries.FORMULA_VARIABLE` and `SaturnRegistries.FORMULA_FUNCTION`. See the [Saturn Development API](../../../library/saturn/development/api.md) and the [MiXianTu formula variables](../datapack/types/formula_variables.md).
 
 ## Datapack Registries {#datapack-registries}
 
-Every registry the mod declares is listed — with its file directory, its purpose and every field — in [JSON Data Formats](../datapack/json/index.md). An addon normally adds entries to those registries rather than new registries.
+`MxtDatapackRegistries.register(event, key, codec)` takes a `DataPackRegistryEvent.NewRegistry`, a `ResourceKey<Registry<T>>` and a `Codec<T>`. It uses the codec for loading and client sync and adds the registry to `/mxt registries`. See [JSON Data Formats](../datapack/json/index.md) and [Saturn Data Packs](../../../library/saturn/data/index.md).
 
 ## Reading Registries {#reading-registries}
 
-`MxtDatapackRegistries` is the supported entry point for both the server and the synchronised client copy. Every read is a plain registry read: it filters nothing. Switching a definition off is load-time work — a `neoforge:conditions` block in the definition file keeps the entry out of the registry entirely — so an entry in the registry is an entry you can use (see [Disabling a Definition](../datapack/conventions.md#disabling-a-definition)).
+Both `MxtDatapackRegistries` and `SaturnDatapackRegistries` take an explicit `HolderLookup.Provider`. On the client, use the current world’s registry access and query a synced registry.
 
-| Member | Description |
-|--------|-------------|
-| `registries()` | Every registry key owned by the mod, in registration order. |
-| `get(key, id)` | Reads a definition value by ID. |
-| `holder(key, id)` | Resolves an entry while keeping its stable holder reference. |
-| `holders(key)` | Streams every entry of a registry. |
-| `holders(access, key)` / `holders(provider, key)` | Streams entries from a `RegistryAccess` or a `HolderLookup.Provider`, which is how the client reads the synchronised copy. |
-| `get(access, key, id)` | Reads a value from a client-synchronised lookup. |
-| `holderOrEmpty(key, id)` | The same as `holder(key, id)`, but gives empty instead of throwing when no server is running. |
-| `isTagged(key, id, tagId)` / `isTagged(key, holder, tagId)` | Checks a native datapack tag on one entry. |
-| `size(key)` / `registry(key)` | The underlying `Registry`; only available while a server is running. |
+| Method | Result |
+| --- | --- |
+| `get(access, key, id)` | `Optional<T>` with the value for the given `Identifier`. |
+| `holder(access, key, id)` | `Optional<Holder<T>>` with the definition reference. |
+| `holders(access, key)` | `Stream<Holder.Reference<T>>`. The provider must contain the registry. |
+| `registries()` | The list of registered keys maintained by that helper. |
 
-:::info
+```java
+var aura = MxtDatapackRegistries.holder(level.registryAccess(), MxtResourceKeys.AURA, id);
+var ability = SaturnDatapackRegistries.get(level.registryAccess(), SaturnResourceKeys.ABILITY, id);
+```
 
-`registry(key)` and `size(key)` throw an `IllegalStateException` when no server is running. On the client, use the `holders(access, key)` and `get(access, key, id)` overloads that take the synchronised lookup instead.
-
-:::
+Use `holder.is(TagKey.create(key, tagId))` to test a tag.
 
 ## Codecs {#codecs}
 
-A definition class exposes two codecs. `CODEC` reads and writes a `Holder<Definition>` reference and is what a field or another JSON file uses to point at a definition; `DIRECT_CODEC` reads and writes the whole object and is what a datapack registry uses for the entry itself. Read `DIRECT_CODEC` when you need the values of a definition, for example `Resource.DIRECT_CODEC` or `ItemQuality.DIRECT_CODEC`.
-
-How the registries split into a content layer and a binding layer, what one definition passes through from its file to a settlement, and whether a component or a declaration wins, is in [Data Loading](../technical/data-loading.md).
+`CODEC`, such as `Aura.CODEC`, reads and writes a `Holder<T>` reference to a definition. `DIRECT_CODEC`, such as `Aura.DIRECT_CODEC`, handles the definition itself and is used to register the data pack registry.

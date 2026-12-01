@@ -6,7 +6,7 @@ title: ItemAuraAccess
 
 <span id="itemauraaccess" />
 
-物品的灵气存取接口。容量和存取数量均为 `double`，按整堆物品计算，支持小数；计数、槽位与耐久仍是整数。存取模式与返回约定同 [AuraAccess](./aura-access.md)。
+物品的灵气存取接口。容量和存取数量均为 `double`，按整堆物品计算，支持小数。计数、槽位与耐久使用整数。
 
 | 成员 | 说明 |
 | --- | --- |

@@ -29,7 +29,7 @@ The filename corresponds to its ID, which is independent of the value it describ
 | `resource_to_cultivation` | Object | `multiplier=1,max_per_tick=1` | Converts the value back into cultivation progress, only in cultivation mode. |
 | `regen` | `NumberProvider` | `0` | Natural recovery per tick; it applies while the cultivation behaviour has not taken the value over, and the formula can read this value's realm variables. |
 | `aura_type` | Element ID | none | The aura marker of this value. It is used for aura type checks (spirit roots, creature element preferences, environment aura rendering) and shown next to the value's name, for example by `/mxt aura query`. |
-| `burst_amount` | `NumberProvider` | `0` | When greater than `0` the value can be spent by the Fire Spirit Power keybind and is the amount of each spirit power ray. A datapack should configure only one default spirit power value with this greater than `0`. |
+| `burst_amount` | `NumberProvider` | `0` | The amount of aura carried and spent per burst. It must evaluate to a finite positive number when fired. Different aura types can be assigned to separate wheel slots. |
 | `use_condition` | `EntityCondition` | `mxt:always` | Controls whether an entity can spend the value on purpose and decides whether its resource bars are shown; it does not affect cultivation, environmental absorption, natural regeneration or breakthrough. |
 | `show_cultivation_info` | Boolean | `true` | Whether the character information panel shows the realm and cultivation progress of this value. |
 

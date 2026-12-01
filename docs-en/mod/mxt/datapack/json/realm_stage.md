@@ -44,7 +44,7 @@ Everything it takes to **break through from the previous realm into the current 
 
 An entry of `passive_modifiers` writes `attribute` and the vanilla modifier's `id/amount/operation`, plus an optional `value` formula.
 
-`costs` is **all or nothing** as one array; see [Shared Data Types · `Cost`](../types/shared_data_types.md#cost).
+`costs` is simulated and deducted in array order. A failed simulation prevents deductions. A failed deduction logs a warning and payment continues. Event edits affect account costs. Existing entries keep their positions, and edits to a total are distributed in proportion to the original entries. [Shared Data Types](../types/shared_data_types.md#cost)
 
 After the realm state is committed, `success_action` can run [Reincarnation's lifespan actions](../../../reincarnation/datapack.md#actions). Use an array to run a lifespan action alongside other breakthrough rewards.
 
