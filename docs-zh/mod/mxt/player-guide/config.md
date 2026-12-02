@@ -13,6 +13,8 @@ description: "服务端配置的条目、默认值、边界与生效范围。"
 
 客户端配置「世界特效 → 场景深度增强」见[光束粒子](./light-beam.md#场景深度增强)。
 
+「客户端设置 → 兼容性 → YSM 兼容提示」默认开启。客户端安装 Yes Steve Model 后，每次进入单人世界或加入服务器时，聊天栏会显示一条兼容提示。模型的打坐支持与接入方式见 [Yes Steve Model 兼容](./ysm.md)。
+
 本页配置由 MiXianTu 本体管理。三个工作站附属在 Jupiter 中各有自己的配置入口：[炼丹工作站](../addons/alchemy/config.md)、[锻器工作站](../addons/forging/config.md)、[画符工作站](../addons/talisman/config.md)。本页的丹毒、灵植和共享符箓物品配置在未安装附属时也生效。
 
 ## 符箓 {#符箓}

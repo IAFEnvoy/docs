@@ -13,6 +13,8 @@ For client theme settings, see [GUI Appearance](./appearance.md).
 
 For Client Config → World Effects → Scene Depth Enhancement, see [Light Beam](./light-beam.md#scene-depth-enhancement).
 
+**Client Settings → Compatibility → YSM Compatibility Notice** is on by default. With Yes Steve Model installed, the client shows a compatibility notice in chat each time you enter a singleplayer world or join a server. For model support and setup, see [Yes Steve Model Compatibility](./ysm.md).
+
 MiXianTu owns the settings on this page. Each workstation addon has its own Jupiter configuration entry: [Alchemy Workstations](../addons/alchemy/config.md), [Forging Workstations](../addons/forging/config.md) and [Talisman Workstations](../addons/talisman/config.md). The core's toxicity, herb and shared talisman-item settings also apply without the addons installed.
 
 ## Talisman {#talisman}

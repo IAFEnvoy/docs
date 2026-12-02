@@ -18,16 +18,12 @@
     ]
   },
   {
+    "page": "player-guide/index",
     "text": {
       "zh": "游玩指南",
       "en": "Player Guide"
     },
     "items": [
-      {
-        "page": "player-guide/index",
-        "zh": "游玩内容",
-        "en": "Player Guide"
-      },
       {
         "page": "player-guide/keys-and-wheel",
         "zh": "按键与轮盘",
@@ -57,6 +53,11 @@
         "page": "player-guide/lifespan",
         "zh": "寿元",
         "en": "Lifespan"
+      },
+      {
+        "page": "player-guide/ysm",
+        "zh": "Yes Steve Model 兼容",
+        "en": "Yes Steve Model Compatibility"
       },
       {
         "page": "player-guide/soul",
@@ -239,16 +240,12 @@
     ]
   },
   {
+    "page": "tutorial/index",
     "text": {
       "zh": "开发教程",
       "en": "Tutorials"
     },
     "items": [
-      {
-        "page": "tutorial/index",
-        "zh": "教程",
-        "en": "Tutorials"
-      },
       {
         "page": "tutorial/dev-mode",
         "zh": "开发模式",
