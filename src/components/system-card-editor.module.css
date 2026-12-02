@@ -2,9 +2,10 @@
   width: 100%;
   margin-block: 1.5rem;
   overflow: hidden;
-  border: 1px solid #174657;
+  border: 1px solid rgba(97, 230, 255, 0.18);
   background: #040b12;
   color: #dff8ff;
+  box-shadow: inset 0 1px 0 rgba(97, 230, 255, 0.08);
 }
 
 .toolbar {
@@ -13,13 +14,14 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem;
-  border-bottom: 1px solid #174657;
+  border-bottom: 1px solid rgba(97, 230, 255, 0.42);
   background: #051823;
 }
 
 .toolbar span {
   flex: 1;
   font-weight: 600;
+  color: #9befff;
 }
 
 .toolbar button,

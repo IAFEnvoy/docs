@@ -23,6 +23,18 @@ body.t08-arwes-theme {
 .t08-arwes-theme dialog {
   background: var(--panel-background);
   border-radius: 0;
+  background-image: none;
+  box-shadow: inset 0 1px 0 rgba(97, 230, 255, 0.08);
+}
+
+.t08-arwes-theme .brand strong,
+.t08-arwes-theme .bar strong {
+  color: var(--green-hover);
+}
+
+.t08-arwes-theme .bar {
+  background: var(--surface-deep);
+  border-color: var(--line-soft);
 }
 
 .t08-arwes-theme .toolbar {
@@ -43,6 +55,11 @@ body.t08-arwes-theme {
 .t08-arwes-theme button {
   min-height: 30px;
   border-radius: 0;
+  background: var(--button-background);
+  border-color: var(--line);
+  color: var(--ink);
+  box-shadow: none;
+  transition: none;
 }
 
 .t08-arwes-theme button:hover:not(:disabled),
@@ -50,6 +67,23 @@ body.t08-arwes-theme {
   background: var(--button-hover-background);
   border-color: var(--green);
   color: var(--ink-on-dark);
+}
+
+.t08-arwes-theme button.primary {
+  background: var(--button-primary-background);
+  border-color: var(--green);
+  color: var(--ink-on-dark);
+}
+
+.t08-arwes-theme button.primary:hover:not(:disabled) {
+  background: var(--button-primary-hover-background);
+}
+
+.t08-arwes-theme .tree button.selected,
+.t08-arwes-theme .tabs button.active {
+  background: var(--menu-hover-background);
+  color: var(--ink);
+  box-shadow: inset 2px 0 0 var(--green);
 }
 
 .t08-arwes-theme .preview-stage {

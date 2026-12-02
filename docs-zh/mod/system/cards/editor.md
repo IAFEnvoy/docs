@@ -9,7 +9,7 @@ import SystemCardEditorWidget from '@site/src/components/SystemCardEditorWidget'
 
 <SystemCardEditorWidget />
 
-在线版与系统文档使用 ApricityUI **t08-arwes 不透明主题**。预览中的物品、玩家和 FTB 图标是占位展示，实际布局与原生 tooltip 仍以游戏内 AUI 为准。有效草稿保存在当前浏览器；建议导出工作文件，以免清理站点数据后丢失。
+在线版与系统文档使用 ApricityUI **t08-arwes 不透明主题**，卡片样式同步游戏内的青色边框、标题底色与选中状态。在线预览会内联 `assistant-theme.css` 与 `assistant.css`，避免独立预览文档中的相对导入失效。预览中的物品、玩家和 FTB 图标是占位展示，实际布局与原生 tooltip 仍以游戏内 AUI 为准。有效草稿保存在当前浏览器；建议导出工作文件，以免清理站点数据后丢失。
 
 ## 本地源码版本
 
@@ -92,7 +92,7 @@ npm run preview
 
 ## 预览范围与内置快照
 
-`src/resources/` 保存当前 28 份卡片模板、中英文语言表及共享 `assistant.css` 的快照。模板位于 `templates/*.json`，可以单独修改或新增；Vite 通过 `import.meta.glob` 收集，不需要维护 HTML 内嵌列表。快照不会自动读取游戏资源的后续修改；完整字段和游戏侧布局规则见 [客户端 JSON 卡片](overview.md)。
+`src/resources/` 保存卡片模板、中英文语言表及共享 `assistant-theme.css`、`assistant.css` 的快照；在线版目前包含 28 份模板。模板位于 `templates/*.json`，可以单独修改或新增；本地 Vite 版本通过 `import.meta.glob` 收集，在线版通过 `manifest.json` 清单加载。快照不会自动读取游戏资源的后续修改；完整字段和游戏侧布局规则见 [客户端 JSON 卡片](overview.md)。
 
 浏览器预览用于检查结构与参数替换，和 AUI 的布局实现有差异：物品、FTB 图标、玩家模型用占位块和普通 tooltip 展示；Saturn 玩家信息使用示例参数；Markdown 仅近似支持标题、列表、引用、代码、强调及链接。资源包纹理、原生 tooltip、主题细节、按钮权限与业务行为需在游戏内确认。预览对循环和节点绘制设有上限，导出的 JSON 保持完整。
 
@@ -120,6 +120,7 @@ html/
         └── resources/
             ├── templates/*.json   每份模板独立维护
             ├── lang/*.json        中英文语言快照
+            ├── assistant-theme.css 游戏主题变量映射快照
             ├── assistant.css      游戏共享样式快照
             └── snapshot.json      最近同步日期
 ```
@@ -132,4 +133,4 @@ html/
 npm run sync:resources
 ```
 
-命令读取 `src/main/resources/assets/system/cards/*.json`、`assets/system/lang/{zh_cn,en_us}.json` 和 `assets/apricityui/apricity/system/assistant.css`；先解析输入，再覆盖编辑器对应文件、删除游戏资源中已不存在的模板快照，并更新日期。该命令会覆盖对快照文件的手工修改，请先将要保留的布局保存到游戏资源或导出文件中。平时启动或构建不会自动覆盖快照；只想临时查看最新卡片时仍可使用“打开 JSON”。
+命令读取 `src/main/resources/assets/system/cards/*.json`、`assets/system/lang/{zh_cn,en_us}.json`，以及 `assets/apricityui/apricity/system/` 下的 `assistant-theme.css` 和 `assistant.css`；先解析输入，再覆盖编辑器对应文件、删除游戏资源中已不存在的模板快照，并更新日期。该命令会覆盖对快照文件的手工修改，请先将要保留的布局保存到游戏资源或导出文件中。平时启动或构建不会自动覆盖快照；只想临时查看最新卡片时仍可使用“打开 JSON”。

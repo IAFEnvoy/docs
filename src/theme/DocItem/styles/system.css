@@ -1,4 +1,4 @@
-/* Adapted from ApricityUI t08-arwes (opaque). Keep the documentation scope separate from game UI selectors. */
+/* Opaque Arwes palette with System's shared surface hierarchy; keep game selectors out of the document scope. */
 html.dir-mod-system {
   color-scheme: dark;
   --ifm-color-primary: #61e6ff;
@@ -50,7 +50,13 @@ html.dir-mod-system {
   --ifm-tabs-color-active: #61e6ff;
   --ifm-tabs-color-active-border: #61e6ff;
   --docusaurus-highlighted-code-line-bg: #103b49;
-  --system-doc-edge: #174657;
+  --system-doc-edge: rgba(97, 230, 255, 0.18);
+  --system-doc-line: rgba(97, 230, 255, 0.42);
+  --system-doc-header: #051823;
+  --system-doc-card-header: #06131d;
+  --system-doc-panel: #051f2b;
+  --system-doc-selected: #103c4c;
+  --system-doc-shadow: inset 0 1px 0 rgba(97, 230, 255, 0.08);
 }
 
 html.dir-mod-system body {
@@ -60,7 +66,7 @@ html.dir-mod-system body {
 
 html.dir-mod-system ::selection { background: #187d98; color: #efffff; }
 html.dir-mod-system :focus-visible { outline: 2px solid #f0fdff; outline-offset: 3px; }
-html.dir-mod-system .navbar { border-bottom: 1px solid var(--system-doc-edge); box-shadow: none; }
+html.dir-mod-system .navbar { border-bottom: 1px solid var(--system-doc-line); box-shadow: var(--system-doc-shadow); }
 /* Override footer--dark locally; root variables are masked by that class. */
 html.dir-mod-system .footer {
   --ifm-footer-background-color: #030e17;
@@ -70,16 +76,22 @@ html.dir-mod-system .footer {
   --ifm-footer-link-hover-color: #baf7ff;
   border-top: 1px solid var(--system-doc-edge);
 }
-html.dir-mod-system .menu { background: #051823; }
-html.dir-mod-system .menu__link--active { border-inline-start: 2px solid #61e6ff; }
+html.dir-mod-system .menu { background: var(--system-doc-header); }
+html.dir-mod-system .menu__link--active {
+  border-inline-start: 2px solid #61e6ff;
+  background: var(--system-doc-selected);
+  box-shadow: inset 0 0 0 1px var(--system-doc-edge);
+  color: #dff8ff;
+}
 html.dir-mod-system .table-of-contents__link { color: #83a8b5; }
 html.dir-mod-system .table-of-contents__link--active { color: #9befff; }
 html.dir-mod-system .theme-doc-markdown h1 { letter-spacing: 0.02em; }
 html.dir-mod-system .theme-doc-markdown h2 {
   padding-block-end: 0.45rem;
   border-bottom: 1px solid var(--system-doc-edge);
+  background: var(--system-doc-card-header);
 }
-html.dir-mod-system .theme-doc-markdown h3 { color: #dff8ff; }
+html.dir-mod-system .theme-doc-markdown h3 { color: var(--ifm-heading-color); }
 html.dir-mod-system .theme-doc-markdown code { color: #c8f6ff; border-color: var(--system-doc-edge); }
 /* Arwes stays dark in both site modes. Prism sets these variables and token colors inline. */
 html.dir-mod-system .theme-code-block {
@@ -116,18 +128,35 @@ html.dir-mod-system .theme-code-block .token.class-name { color: #d3bdff !import
 html.dir-mod-system .theme-code-block .token.deleted { color: #ffb4b4 !important; }
 html.dir-mod-system blockquote { border-inline-start-color: #61e6ff; background: #051f2b; }
 html.dir-mod-system table { border-color: var(--system-doc-edge); }
-html.dir-mod-system table thead tr { background: #062b36; border-color: var(--system-doc-edge); }
+html.dir-mod-system table thead tr { background: var(--system-doc-card-header); border-color: var(--system-doc-edge); }
+html.dir-mod-system table th { color: var(--ifm-heading-color); }
 html.dir-mod-system table tr { background: #051823; border-color: var(--system-doc-edge); }
 html.dir-mod-system table tr:nth-child(2n) { background: #051f2b; }
 html.dir-mod-system table th,
 html.dir-mod-system table td { border-color: var(--system-doc-edge); }
 html.dir-mod-system .card,
-html.dir-mod-system .pagination-nav__link { border: 1px solid var(--system-doc-edge); background: #051f2b; border-radius: 0; }
+html.dir-mod-system .pagination-nav__link {
+  border: 1px solid var(--system-doc-edge);
+  background: var(--system-doc-panel);
+  border-radius: 0;
+  box-shadow: var(--system-doc-shadow);
+}
+html.dir-mod-system .card__header { background: var(--system-doc-card-header); color: var(--ifm-heading-color); }
 html.dir-mod-system .card:hover,
 html.dir-mod-system .pagination-nav__link:hover { border-color: #61e6ff; }
 html.dir-mod-system .alert { background: #051f2b; border-color: #187d98; color: #dff8ff; border-radius: 0; }
 html.dir-mod-system .alert a { color: #9befff; text-decoration: underline; }
 html.dir-mod-system .button { border-radius: 0; }
+html.dir-mod-system .button--primary {
+  border-color: #61e6ff;
+  background: #136577;
+  color: #efffff;
+}
+html.dir-mod-system .button--primary:hover { background: #258b9d; color: #efffff; }
+html.dir-mod-system .tabs__item--active {
+  background: var(--system-doc-selected);
+  color: #dff8ff;
+}
 
 @media (max-width: 650px) {
   html.dir-mod-system .theme-doc-markdown h1 { font-size: 1.9rem; }

@@ -35,7 +35,7 @@ JSON 模板在 assets/system/cards 中，通过 CardNode 的 dispatch Codec 解�
 
 任务格子的格式化标题通过居中的 flex 包装层排列颜色片段，片段使用受宽度限制的 block 文本框，兼顾单行与换行居中。AUI 1.2.9 对嵌套 inline 片段不应用整行 text-align，仅给外层设置 center 无效；这里的覆盖只作用于任务格子标题，不改变普通正文和其他卡片的格式化文本。
 
-所有界面共用 `assets/apricityui/apricity/system/assistant.css` 的布局与组件样式，并加载当前选择的 AUI 主题。完整界面使用同目录下的 `assistant.html`，由 `AssistantScreen` 承载。默认使用青蓝半透明面板、细边框和暖金色重点色；模块工具栏位于对话记录下方、输入框上方，点击当前模块入口可收起，关闭时不重复触发查询。
+所有界面共用 `assets/apricityui/apricity/system/assistant.css` 的布局与组件样式，由同目录下的 `assistant-theme.css` 映射当前选择的 AUI 主题。完整界面使用同目录下的 `assistant.html`，由 `AssistantScreen` 承载。默认使用 Arwes 青色、深色半透明面板和细边框，卡片标题与正文通过不同深度的底色区分，边框使用静态内侧高光；模块工具栏位于对话记录下方、输入框上方，点击当前模块入口可收起，关闭时不重复触发查询。
 
 设置“常规”页嵌入 AUI 原生 `<theme-switcher>`，接收其 `aui-theme-change` 事件；`AssistantThemes` 将主题 ID 写入 `ClientConfig` 并立即保存到 `config/system/system-client.json`。AUI 本身只切换当前文档，本模组在页面初始化及资源重载后应用已保存主题，并同步现有的 `system/` 活动文档，覆盖完整、简约、设置、用量页面和 HUD。主题样式加载成功后才替换旧主题，过期的异步结果不能覆盖新选择；通知交互状态只增删自身状态类，保留主题作用域。HUD 根背景及装饰伪元素固定透明或隐藏，主题只绘制通知面板。其他模组的页面不受影响。
 
@@ -61,7 +61,7 @@ AUI 的全局鼠标释放键由依赖自身管理，系统不再通过 Mixin 过
 
 助手名称和介绍来自当前连接同步的 `system:system` 注册表，完整界面的标题/欢迎区、简约界面的说话人/空闲介绍和 HUD 通知共用 `AssistantClient.system()`。两个字段都是翻译键，在客户端解析；绑定文案的参数依次为宿主名、系统名称和介绍，播报只读取宿主名及系统名称。数据包不会下发语言文件，自定义翻译需配套资源包，格式见[系统定义](https://github.com/IAFEnvoy/System-Mod/blob/master/docs/datapacks.md#系统定义)。
 
-共享样式将文字、面板、边框、按钮、强调色、圆角与字体接到 AUI 主题变量；完整界面、简约模式、HUD 消息和用量账本使用同一套映射，布局差异通过 `body.simple`、`body.notification` 和 `body.usage` 调整，不使用独立样式文件。默认 `t09-arwes-transparent` 同时启用 `t08-arwes` 基础作用域，保留原先较深的主面板与暖金色重点，其他主题按自己的色板显示。样式不依赖外部工程路径。
+共享样式将文字、面板、边框、按钮、强调色、圆角与字体接到 AUI 主题变量；完整界面、简约模式、HUD 消息和用量账本使用同一套映射，布局差异通过 `body.simple`、`body.notification` 和 `body.usage` 调整。默认 `t09-arwes-transparent` 同时启用 `t08-arwes` 基础作用域，使用 AUI 原生青色色板，其他主题按自己的色板显示。左侧模块列表在独立的内缩区域滚动，上下留空，长名称省略显示。文档站使用相同的面板层次和青色风格，并保留不透明的 t08 背景。样式不依赖外部工程路径。
 
 字体优先使用所选 AUI 主题的 `--font-body`；主题没有提供时，回退到客户端已安装的微软雅黑 UI、微软雅黑、思源黑体/Noto Sans、苹方及通用无衬线字体。共享样式的结果正文为 14px，辅助说明至少 12px，标题和按钮使用 600 字重；主题也可提供自己的排版规则。本模组没有附带字体文件，不同操作系统的实际字形可能不同。
 

@@ -9,7 +9,11 @@ async function group(name) {
   return Object.fromEntries(await Promise.all(manifest[name].map(async id =>
     [id, await read(`./resources/${name}/${id}.json`, true)])));
 }
-export const [templates, languages, sharedCSS, themeCSS, previewCSS] = await Promise.all([
-  group('templates'), group('lang'), read('./resources/assistant.css'),
+const [templates, languages, tokensCSS, layoutCSS, themeCSS, previewCSS] = await Promise.all([
+  group('templates'), group('lang'), read('./resources/assistant-theme.css'), read('./resources/assistant.css'),
   read('./styles/t08-arwes.css'), read('./styles/preview.css'),
 ]);
+
+// The sandbox embeds CSS directly; resolve the shared import without a relative URL in srcdoc.
+const sharedCSS = tokensCSS + '\n' + layoutCSS.replace('@import "assistant-theme.css";', '');
+export { templates, languages, sharedCSS, themeCSS, previewCSS };

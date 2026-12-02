@@ -9,7 +9,7 @@ Edit and preview a card directly below. Templates, the node tree, properties, co
 
 <SystemCardEditorWidget />
 
-The online version and the System documentation use the ApricityUI **t08-arwes opaque theme**. Items, players and FTB icons in the preview are placeholders; the actual layout and native tooltips still follow the in-game AUI. Valid drafts are kept in the current browser; exporting a working file is recommended so they survive clearing site data.
+The online version and the System documentation use the ApricityUI **t08-arwes opaque theme**, with the game's cyan borders, heading backgrounds and selected states. The online preview inlines `assistant-theme.css` and `assistant.css` so relative imports do not break inside its separate preview document. Items, players and FTB icons in the preview are placeholders; the actual layout and native tooltips still follow the in-game AUI. Valid drafts are kept in the current browser; exporting a working file is recommended so they survive clearing site data.
 
 ## Local source version
 
@@ -92,7 +92,7 @@ Valid edits are written to the current site's browser local draft on a best-effo
 
 ## Preview scope and built-in snapshot
 
-`src/resources/` holds a snapshot of the current 28 card templates, the Chinese and English language tables and the shared `assistant.css`. Templates live in `templates/*.json` and can be modified or added individually; Vite collects them through `import.meta.glob`, so there is no embedded list in the HTML to maintain. The snapshot does not automatically pick up later changes to game resources; see [client JSON cards](overview.md) for the full fields and the in-game layout rules.
+`src/resources/` holds snapshots of card templates, the Chinese and English language tables, and the shared `assistant-theme.css` and `assistant.css`; the online version currently includes 28 templates. Templates live in `templates/*.json` and can be modified or added individually. The local Vite version collects them through `import.meta.glob`, while the online version loads a `manifest.json` list. The snapshot does not automatically pick up later changes to game resources; see [client JSON cards](overview.md) for the full fields and the in-game layout rules.
 
 The browser preview is for checking structure and parameter substitution, and differs from AUI's layout implementation: items, FTB icons and player models are drawn as placeholder blocks with plain tooltips; Saturn player information uses example parameters; Markdown only approximates headings, lists, quotes, code, emphasis and links. Resource pack textures, native tooltips, theme details, button permissions and business behavior have to be confirmed in game. The preview caps loops and node drawing, while the exported JSON stays complete.
 
@@ -120,6 +120,7 @@ html/
         └── resources/
             ├── templates/*.json   each template maintained separately
             ├── lang/*.json        Chinese and English language snapshots
+            ├── assistant-theme.css snapshot of the game's theme token mapping
             ├── assistant.css      snapshot of the shared in-game styles
             └── snapshot.json      date of the last sync
 ```
@@ -132,4 +133,4 @@ Run the following command in the editor directory to refresh the resource snapsh
 npm run sync:resources
 ```
 
-The command reads `src/main/resources/assets/system/cards/*.json`, `assets/system/lang/{zh_cn,en_us}.json` and `assets/apricityui/apricity/system/assistant.css`; it parses the inputs first, then overwrites the corresponding editor files, deletes template snapshots that no longer exist in the game resources, and updates the date. The command overwrites manual changes to snapshot files, so save layouts you want to keep into game resources or an export file first. Normal startup or builds do not overwrite the snapshot automatically; to look at the latest cards temporarily you can still use "Open JSON".
+The command reads `src/main/resources/assets/system/cards/*.json`, `assets/system/lang/{zh_cn,en_us}.json`, and both `assistant-theme.css` and `assistant.css` under `assets/apricityui/apricity/system/`; it parses the inputs first, then overwrites the corresponding editor files, deletes template snapshots that no longer exist in the game resources, and updates the date. The command overwrites manual changes to snapshot files, so save layouts you want to keep into game resources or an export file first. Normal startup or builds do not overwrite the snapshot automatically; to look at the latest cards temporarily you can still use "Open JSON".

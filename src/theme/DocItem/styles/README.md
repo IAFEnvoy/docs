@@ -14,7 +14,7 @@
 
 主题来自 `E:\Website\Theme\iron-oath` 和 `E:\Website\Theme\t01-ore`，适配 Docusaurus 的 `--ifm-*` 变量及正文、导航、侧栏、卡片、提示、表格和代码块；不直接加载测试台或示例页面的样式。Ore 在站点的两种模式下均保留原有深色配色，不修改用户保存的全站深浅偏好。
 
-System 参考 AUI 的 `common/src/main/resources/assets/apricityui/apricity/apricityui/theme/t08-arwes/t08-arwes.css`，文档页映射为独立的 Docusaurus 变量和组件规则，编辑器则使用原始主题快照。两者均保留不透明深色表面，不改变用户保存的全站深浅偏好。编辑器资源位于 `static/tools/system-card-editor/`，通过独立文档隔离快捷键、预览 CSS 与浏览器草稿。
+System 参考 AUI 的 `common/src/main/resources/assets/apricityui/apricity/apricityui/theme/t08-arwes/t08-arwes.css`，文档页映射为独立的 Docusaurus 变量和组件规则，编辑器则使用原始主题快照。面板层次、标题底色、静态内侧高光和选中状态与 System 共享样式保持一致，使用原生青色色板。两者均保留不透明深色表面，不改变用户保存的全站深浅偏好。编辑器资源位于 `static/tools/system-card-editor/`，通过独立文档隔离快捷键、预览 CSS 与浏览器草稿；`resources.js` 将 `assistant-theme.css` 和去掉相对导入的 `assistant.css` 内联到预览，更新样式时应同步这两个快照。
 
 本地字体和许可放在 `assets/` 中。铁誓标题使用 Cinzel 与 Noto Serif SC 的 Unicode 分片；Ore 的像素字体只用于标题和按钮。两套主题的正文均使用系统字体，代码保留等宽字体，手机输入保持 16px，不依赖外部字体 CDN。构建器会处理相对字体路径，并生成带内容哈希的资源网址。
 

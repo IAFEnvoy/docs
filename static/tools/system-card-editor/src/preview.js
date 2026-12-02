@@ -761,6 +761,7 @@ export function createPreview({ frame, getState, select, log }) {
           : mode() === "simple"
             ? "simple"
             : "");
+      doc.body.dataset.systemTheme = "t08-arwes";
       doc.body.replaceChildren();
       const workspace = element("div");
       workspace.id = "workspace";
