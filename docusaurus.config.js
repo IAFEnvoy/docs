@@ -141,6 +141,7 @@ const config = {
             position: 'left',
             label: 'Mods',
             items: [
+              { to: '/docs/mod/carpet-neoforge', label: 'Carpet (NeoForge)', icon: 'img/navbar/carpet-neoforge.webp' },
               { to: '/docs/mod/dragon-mounts-reforged', label: 'Dragon Mounts: Reforged', icon: 'img/navbar/dragon-mounts-reforged.webp' },
               { to: '/docs/mod/ice-and-fire-ce', label: 'Ice And Fire CE', icon: 'img/navbar/ice-and-fire-ce.webp' },
               { to: '/docs/mod/mxt', label: 'MiXianTu', icon: 'img/navbar/mxt.webp' },
