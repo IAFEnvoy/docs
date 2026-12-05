@@ -64,7 +64,11 @@ For standard Minecraft text components, prefer writing `{"text":"text"}` or `{"t
 
 ## Items and icons
 
-Item stack templates use the vanilla ItemStackTemplate: `id`, an optional `count` (default 1) and `components`. The template is read when data loads, and the stack is created only when it is used. `IconReference` accepts either a texture ID string or an item stack template object; **a bare item ID string is treated as a texture ID**, so use an object for item icons.
+Item stacks use the vanilla `ItemStack`: `id`, an optional `count` (default 1) and `components`, always written as an object. They are decoded when data loads, and each use copies the stack. `IconReference` accepts either a texture ID string or an item stack object; **a bare item ID string is treated as a texture ID**, so use an object for item icons.
+
+:::info[Version difference]
+On 26.1.2 this is `ItemStackTemplate`, which also accepts a bare item ID such as `"minecraft:stone"`. 1.21.1 has no such type: its `ItemStack.CODEC` accepts only the object form.
+:::
 
 ```json
 {

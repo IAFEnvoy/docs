@@ -64,7 +64,11 @@ sidebar_position: 1
 
 ## 物品与图标
 
-物品堆模板使用原版 ItemStackTemplate：`id`、可选 `count`（默认 1）和 `components`。数据加载时读取模板，使用时才创建堆叠。`IconReference` 接受贴图 ID 字符串或物品堆模板对象；**裸物品 ID 字符串会被当作贴图 ID**，物品图标请用对象。
+物品堆使用原版 `ItemStack`：`id`、可选 `count`（默认 1）和 `components`，必须写成对象形式。数据加载时解析出物品堆，每次使用复制一份。`IconReference` 接受贴图 ID 字符串或物品堆对象；**裸物品 ID 字符串会被当作贴图 ID**，物品图标请用对象。
+
+:::info[版本差异]
+26.1.2 上这里是 `ItemStackTemplate`，允许 `"minecraft:stone"` 这样的裸物品 ID 简写；1.21.1 没有该类型，对应的 `ItemStack.CODEC` 只接受对象写法。
+:::
 
 ```json
 {

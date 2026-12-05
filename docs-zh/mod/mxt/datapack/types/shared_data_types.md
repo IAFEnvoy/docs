@@ -81,7 +81,9 @@ description: 多个注册表共用的复杂值：Cost、AuraGain、AttributeEntr
 
 缺少某个通道只会被报成「无法支付」，永远不会被报成定义坏了。**解不出来的条目会让整份定义加载失败**（未知 `type`、缺必填字段都会）：`costs` 数组不套用容错列表的口径，不存在「打一条警告然后把这一项丢掉」。
 
-用这个数组的字段共 11 个：`ability.costs`（**所有技能类型共用**，所以 `mxt:mount` 的每 tick 燃料与 `mxt:upkeep` 的每周期费用也写在这里）、`mxt:channelled` 的 `upkeep_costs`、`realm_stage.costs`、`cultivation.costs`（灵气条目由场地付、其余由修炼者付）、`formation.activation_costs` 与 `formation.maintenance_costs`、`forging_method.costs`、`contract_type.costs`（签订契约的代价，由主人支付）、`talisman.costs`（`mxt:aura` 条目从载体自己的存量扣，其余向持有者收）、`quality.upgrade_costs`，以及灵气合成配方（`mxt:spirit_shaped` / `mxt:spirit_shapeless`）的 `aura`。其中灵气合成配方的 `aura` **只收 `mxt:aura` 条目**（写其它类型是加载错误），它也接受 `{"<灵气 id>": 数值提供器}` 的映射写法。
+该数组用于 `ability.costs`（**所有技能类型共用**，包括 `mxt:mount` 的每 tick 燃料与 `mxt:upkeep` 的每周期费用）、`mxt:channelled` 的 `upkeep_costs`、`realm_stage.costs`、`cultivation.costs`（灵气由场地支付，其余由修炼者支付）、`formation.activation_costs`、`formation.maintenance_costs`、`forging_method.costs`、`contract_type.costs`（由签订契约的主人支付）、`talisman.costs`（灵气由载体支付，其余由持有者支付）和 `quality.upgrade_costs`。
+
+[灵气合成配方的 `aura` 字段](../json/spirit_crafting.md#aura-字段)使用灵气 ID 到数值提供器的映射。
 
 以下字段不使用 `Cost`：
 

@@ -36,7 +36,7 @@ Matched against the shape of `pattern`.
 | `pattern` | String[] | **required** | One to three rows, each one to three characters. |
 | `key` | Character-to-ingredient map | **required** | Maps every symbol used in `pattern` to its ingredient. Each key must be a single non-space character. |
 | `result` | `ItemStackTemplate` | **required** | The item produced, written in the vanilla item stack template shape. |
-| `aura` | `Cost` array limited to `mxt:aura` entries | **required** | The aura cost of one craft, paid out of the table's own store with fractions preserved. See [Shared Data Types · `Cost`](../types/shared_data_types.md#cost). |
+| `aura` | Map from aura IDs to `NumberProvider` values | **required** | The aura required for one craft. The table pays from its own store and preserves fractional amounts. |
 
 ```json
 {
@@ -51,9 +51,9 @@ Matched against the shape of `pattern`.
   "result": {
     "id": "minecraft:magma_block"
   },
-  "aura": [
-    {"type": "mxt:aura", "aura": "mxt:common", "amount": 20}
-  ]
+  "aura": {
+    "mxt:common": 20
+  }
 }
 ```
 
@@ -68,7 +68,7 @@ The ingredients have to match the non-empty slots of the grid exactly, in any or
 | `type` | String | **required** | Must be `mxt:spirit_shapeless`. |
 | `ingredients` | Ingredient array | **required** | One to nine ingredients, matched in any order. |
 | `result` | `ItemStackTemplate` | **required** | The item produced, written in the vanilla item stack template shape. |
-| `aura` | `Cost` array limited to `mxt:aura` entries | **required** | The aura cost of one craft, paid out of the table's own store with fractions preserved. See [Shared Data Types · `Cost`](../types/shared_data_types.md#cost). |
+| `aura` | Map from aura IDs to `NumberProvider` values | **required** | The aura required for one craft. The table pays from its own store and preserves fractional amounts. |
 
 ```json
 {
@@ -80,9 +80,9 @@ The ingredients have to match the non-empty slots of the grid exactly, in any or
   "result": {
     "id": "minecraft:sea_lantern"
   },
-  "aura": [
-    {"type": "mxt:aura", "aura": "mxt:common", "amount": 8}
-  ]
+  "aura": {
+    "mxt:common": 8
+  }
 }
 ```
 
@@ -102,7 +102,7 @@ The ingredients have to match the non-empty slots of the grid exactly, in any or
     }
   },
   "result": { "id": "example:refined_talisman" },
-  "aura": [{ "type": "mxt:aura", "aura": "mxt:common", "amount": 20 }]
+  "aura": { "mxt:common": 20 }
 }
 ```
 
@@ -132,11 +132,11 @@ It judges the [tier the stack resolves to](./quality.md#resolution) (component �
 
 ## The `aura` Field {#the-aura-field}
 
-`aura` is a `Cost` array that **takes only `mxt:aura` entries** — any other type is a load error, and so is an empty array. An entry's `aura` is an **aura identity**, not a stored number: what is spent is that aura itself, identified by its definition; the definition's own `resource` field says which value it is counted in, see [`mxt:aura`](./aura.md). The table's own store pays here, so the charge is that aura, not the value it is measured in.
+`aura` is a JSON object with at least one entry. Each key is an ID from the [`mxt:aura`](./aura.md) registry. Each value is a [number provider](../../../../library/saturn/types/number.md), which can be a constant, expression, or structured provider.
 
-The whole array has to be paid in one go: if a single aura is missing, nothing is crafted — there is no partial deduction. Whether it can be paid depends only on the table's own store, never on how much anyone else carries.
+The table pays all requirements together. If it is short of any required aura, it neither crafts the result nor debits any of the other auras.
 
-`amount` is a number provider evaluated when the recipe matches, retaining fractions: `0.25` costs `0.25`. The result must be finite and positive; otherwise the craft is refused without corrupting stock. Stock, requirements, the 99-times buffer capacity and menu synchronization all retain double precision; the UI displays two decimal places. The same aura can also be written as an "aura id to number" map, where each entry is read as an `mxt:aura` entry.
+Each evaluated amount must be finite and positive. The table preserves fractions, so `0.25` costs exactly `0.25`. The interface shows two decimal places. To migrate a recipe written as an array, use each entry's `aura` as the object key and its `amount` as the corresponding value.
 
 The table keeps aura for the recipe it currently matches, and nothing else: **changing the grid, or matching a different recipe, discards whatever was stored**, and a grid that matches nothing clears it too. The table takes at most `99 ×` the amount one craft needs per aura, and anything sent beyond that is handed back unchanged. This store is **not saved to disk** — reloading the table restores the grid and the result slot only.
 

@@ -81,7 +81,9 @@ Prefer a single entry for a target's whole fee. With a balance of 5 and fees of 
 
 A missing channel is only ever reported as "cannot pay", never as a broken definition. **An entry that cannot be decoded fails the load of the whole definition** (an unknown `type` and a missing required field both do): the `costs` array does not use the lenient list rule, so there is no "log a warning and drop this entry".
 
-**11** fields take this array: `ability.costs` (**shared by every ability type**, which is why the per-tick fuel of `mxt:mount` and the per-period cost of `mxt:upkeep` are written here too), the `upkeep_costs` of `mxt:channelled`, `realm_stage.costs`, `cultivation.costs` (its aura entries are paid by the ground, every other entry by the cultivator), `formation.activation_costs` and `formation.maintenance_costs`, `forging_method.costs`, `contract_type.costs` (the price of signing a contract, paid by the owner), `talisman.costs` (an `mxt:aura` entry comes out of the carrier's own store, every other entry is charged to the holder), `quality.upgrade_costs`, and the `aura` of a spirit crafting recipe (`mxt:spirit_shaped` / `mxt:spirit_shapeless`). A spirit crafting recipe's `aura` accepts **only `mxt:aura` entries** (any other type is a load error), and it also accepts the `{"<aura id>": NumberProvider}` map form.
+This array is used by `ability.costs` (shared by all ability types, including `mxt:mount` fuel per tick and `mxt:upkeep` charges per period), `mxt:channelled`'s `upkeep_costs`, `realm_stage.costs`, `cultivation.costs` (the ground pays for aura and the cultivator pays the rest), `formation.activation_costs`, `formation.maintenance_costs`, `forging_method.costs`, `contract_type.costs` (paid by the owner signing the contract), `talisman.costs` (the carrier pays for aura and the holder pays the rest), and `quality.upgrade_costs`.
+
+The [`aura` field of spirit crafting recipes](../json/spirit_crafting.md#the-aura-field) maps aura IDs to number providers.
 
 The following fields do not use `Cost`:
 

@@ -36,7 +36,7 @@ hide_table_of_contents: true
 | `pattern` | String[] | **必填** | 一到三行，每行一到三个字符。 |
 | `key` | 字符到材料的映射 | **必填** | 把 `pattern` 里的每个符号映射到它的材料。每个键都必须是单个非空格字符。 |
 | `result` | `ItemStackTemplate` | **必填** | 产出的物品，按原版物品栈模板的形状书写。 |
-| `aura` | 只含 `mxt:aura` 条目的 `Cost` 数组 | **必填** | 一次合成的灵气消耗，从工作台自己的存量支付，保留小数。写法见[共享数据类型 · `Cost`](../types/shared_data_types.md#cost)。 |
+| `aura` | 灵气 ID 到 `NumberProvider` 的映射 | **必填** | 一次合成的灵气消耗，从工作台的存量支付，保留小数。 |
 
 ```json
 {
@@ -51,9 +51,9 @@ hide_table_of_contents: true
   "result": {
     "id": "minecraft:magma_block"
   },
-  "aura": [
-    {"type": "mxt:aura", "aura": "mxt:common", "amount": 20}
-  ]
+  "aura": {
+    "mxt:common": 20
+  }
 }
 ```
 
@@ -68,7 +68,7 @@ hide_table_of_contents: true
 | `type` | String | **必填** | 必须是 `mxt:spirit_shapeless`。 |
 | `ingredients` | 材料数组 | **必填** | 一到九个材料，任意顺序匹配。 |
 | `result` | `ItemStackTemplate` | **必填** | 产出的物品，按原版物品栈模板的形状书写。 |
-| `aura` | 只含 `mxt:aura` 条目的 `Cost` 数组 | **必填** | 一次合成的灵气消耗，从工作台自己的存量支付，保留小数。写法见[共享数据类型 · `Cost`](../types/shared_data_types.md#cost)。 |
+| `aura` | 灵气 ID 到 `NumberProvider` 的映射 | **必填** | 一次合成的灵气消耗，从工作台的存量支付，保留小数。 |
 
 ```json
 {
@@ -80,9 +80,9 @@ hide_table_of_contents: true
   "result": {
     "id": "minecraft:sea_lantern"
   },
-  "aura": [
-    {"type": "mxt:aura", "aura": "mxt:common", "amount": 8}
-  ]
+  "aura": {
+    "mxt:common": 8
+  }
 }
 ```
 
@@ -102,7 +102,7 @@ hide_table_of_contents: true
     }
   },
   "result": { "id": "example:refined_talisman" },
-  "aura": [{ "type": "mxt:aura", "aura": "mxt:common", "amount": 20 }]
+  "aura": { "mxt:common": 20 }
 }
 ```
 
@@ -132,11 +132,11 @@ hide_table_of_contents: true
 
 ## `aura` 字段 {#aura-字段}
 
-`aura` 是一份 `Cost` 数组，**只收 `mxt:aura` 条目**，写其它类型是加载错误，空数组也是。条目里的 `aura` 是一门**灵气身份**，不是某个数值：扣的是这门灵气本身，由它的定义标识；定义自己的 `resource` 字段指出它按哪个数值计数，见 [`mxt:aura`](./aura.md)。这里从工作台存量支付，所以扣的就是这门灵气，而不是它度量的那个数值。
+`aura` 是一个至少包含一项的 JSON 对象。键是 [`mxt:aura`](./aura.md) 注册表中的灵气 ID，值是[数值提供器](../../../../library/saturn/types/number.md)，支持常量、表达式和结构化提供器。
 
-整份数组必须一次付清：缺一门灵气就一次都不合成，部分扣除不存在。付不付得起只看工作台自己的存量，与别人身上有多少无关。
+工作台必须一次付清所有灵气。任意一门灵气不足时，本次合成不会发生，也不会扣除其他灵气。
 
-`amount` 是数值提供器，匹配到配方时求值并保留小数，`0.25` 就扣 `0.25`。结果必须有限且为正，否则这次合成不成立，存量不会被扣坏。库存、需求、99 倍缓冲容量与菜单同步均保留 double 精度，界面显示两位小数。同一门灵气也可以写成"灵气 id 到数值"的映射，那种写法的每一项按 `mxt:aura` 条目读入。
+各项结果必须为有限正数。计算保留小数，例如 `0.25` 就扣 `0.25`。界面显示两位小数。使用旧数组格式的配方需要将每项的 `aura` 作为对象键、`amount` 作为对应值。
 
 工作台接收的灵气只为当前匹配到的配方保存，**改动网格、或者网格匹配到了另一个配方，已经存进去的灵气就被丢掉**；网格没有任何配方匹配时同样清空。工作台能接收的上限是每种灵气 `99 ×` 一次合成所需的量，多送的部分原样退回。这份存量**不落盘**，工作台重新加载时只恢复网格与产物槽。
 
