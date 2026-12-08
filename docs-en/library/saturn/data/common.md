@@ -86,7 +86,7 @@ Weighted actions and number distributions use the following entry structure. The
 | Field | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `value` | Value specified by the enclosing field | yes | — | For example an action or a number provider. |
-| `weight` | Integer | no | `1` | Negative numbers are treated as 0; the specific total-weight fallback is decided by the type that uses it. |
+| `weight` | [Number provider](../types/number.md) | no | `1` | Evaluated in the formula context at draw time. |
 
 ```json
 {
@@ -109,7 +109,7 @@ Weighted actions and number distributions use the following entry structure. The
 }
 ```
 
-When the total weight of an action is 0, one entry is chosen uniformly from the non-empty list; the `weighted_list` number provider returns 0 when its total weight is non-positive. System lottery pools use positive integer weights under their own rules instead.
+`data` is accepted as an alias for `value`. Weights can be constants, including fractions, expressions, or structured number providers. Non-positive and non-finite results count as zero. A non-empty action list with zero total weight picks uniformly. The `weighted_list` provider returns 0 in that case.
 
 ## Attribute modifiers
 

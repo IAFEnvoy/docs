@@ -18,6 +18,7 @@ description: 本体提供的框架级物品、Curios 槽位、快捷键、HUD �
 | 炼丹、画符与颜料 | [炼丹与符笔](./brush-and-pigment.md) |
 | 查裂隙锚的放置与编辑操作 | [裂隙](./rift.md) |
 | 召唤与调整燃烧流星 | [流星](./meteor.md) |
+| 查看修士、请教功法与配置档案 | [修士 NPC](./cultivators.md) |
 | 用命令调试或管理玩法 | [命令](./commands.md) |
 | 查服务端配置项 | [服务端配置](./config.md) |
 | 配置背武器与腰带槽位 | [Curios 槽位](./curios-slots.md) |

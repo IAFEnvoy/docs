@@ -191,9 +191,9 @@ NumberProvider 可写为数字、公式字符串，或本目录的带 type 对�
 | 字段 | 类型 | 必填 | 默认值 | 说明 |
 | --- | --- | --- | --- | --- |
 | `type` | 资源 ID | 是 | — | `saturn:weighted_list` |
-| `distribution` | 加权条目数组（value、weight） | 是 | — | 加权条目数组，每项包含 value 与 weight。 |
+| `distribution` | 加权条目数组 | 是 | — | 每项的 `value` 为数值提供器，`weight` 为数值提供器。 |
 
-每项包含数值提供器 value 与整数 weight，默认权重 1。列表至少一项，负权重按 0 处理；总权重非正时记录诊断并返回 0。
+分布至少包含一项。总权重为 0 时记录诊断并返回 0。权重格式见[加权条目](../data/common.md#加权条目)。
 
 <details>
 <summary>示例</summary>

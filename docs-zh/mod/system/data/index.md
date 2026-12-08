@@ -14,12 +14,17 @@ sidebar_position: 0
 | [抽奖奖池](./lottery-pool.md) | `data/<namespace>/system/lottery_pool/<path>.json` | 重开世界或重启服务端 |
 | [币种](./currency.md) | `data/<namespace>/system/currency/<path>.json` | 重开世界或重启服务端 |
 | [在线作业](./online-job.md) | `data/<namespace>/system/online_job/<path>.json` | 重开世界或重启服务端 |
+| [成就触发规则](./advancement-rule.md) | `data/<namespace>/system/advancement_rule/<path>.json` | 重开世界或重启服务端 |
+| [FTB 任务分类](./ftb-quest-role.md) | `data/<namespace>/system/ftb_quest_role/<path>.json` | 重开世界或重启服务端 |
+| [玩家进度估值](./progression-profile.md) | `data/<namespace>/system/progression_profile/<path>.json` | 重开世界或重启服务端 |
+| [装备维修规则](./repair-rule.md) | `data/<namespace>/system/repair_rule/<path>.json` | 重开世界或重启服务端 |
+| [整合包物品来源](./item-source.md) | `data/<namespace>/system/item_source/<path>.json` | 重开世界或重启服务端 |
 | [提示词](./prompt.md) | `data/<namespace>/system/prompt/<path>.txt` | 新请求使用 `/reload` 后的版本 |
 | [卡片模板](../cards/template.md) | `assets/<namespace>/cards/<path>.json` | 客户端资源重载 |
 
 例如 `data/example/system/system/daily.json` 定义系统 `example:daily`。路径中的第一个 `system` 是注册表命名空间，第二个 `system` 是注册表路径；不要省略其中一级。
 
-系统、模块与币种元数据使用同步数据包注册表；签到奖励、商品、奖池和在线作业只在服务端加载。玩家钱包余额不随币种注册表广播。原版 tag 可经资源重载更新，定义对象本身不做热替换。可选 FTB 模块不会自动写入所有服务器都必须解析的默认定义。
+系统、模块与币种元数据使用同步数据包注册表；签到奖励、商品、奖池、在线作业以及成就触发规则、FTB 任务分类、玩家进度估值、装备维修规则和整合包物品来源只在服务端加载。玩家钱包余额不随币种注册表广播。原版 tag 可经资源重载更新，定义对象本身不做热替换。可选 FTB 模块不会自动写入所有服务器都必须解析的默认定义。
 
 ## 文本与翻译 {#translated-text}
 

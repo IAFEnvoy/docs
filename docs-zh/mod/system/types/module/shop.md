@@ -5,7 +5,7 @@ sidebar_position: 10
 
 `system:shop`
 
-浏览商品、预览费用并经确认购买。
+浏览商品、预览费用并经确认购买。固定商品可以与启用的[无限出售](./value_shop.md)模块共用商城页面。
 
 写入模块定义的 server 对象，以 type 选择实现。系统的 modules 引用模块配置 ID，不能直接放实现类型对象。公共结构见[模块定义](../../data/module.md)。
 

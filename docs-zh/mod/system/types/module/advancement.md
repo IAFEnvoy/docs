@@ -5,7 +5,7 @@ sidebar_position: 10
 
 `system:advancement`
 
-监听 system-advancements.json 规则，执行解锁标记与固定奖励工作流。
+读取[数据包成就规则](../../data/advancement-rule.md)和[服务端配置规则](../../config/advancements.md)，执行解锁标记与固定奖励工作流。
 
 写入模块定义的 server 对象，以 type 选择实现。系统的 modules 引用模块配置 ID，不能直接放实现类型对象。公共结构见[模块定义](../../data/module.md)。
 

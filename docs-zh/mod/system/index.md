@@ -8,10 +8,10 @@ title: "系统"
 
 | 项目 | 本文档对应版本 |
 | --- | --- |
-| 系统 | 1.0-beta.3 开发分支，尚未发布 |
+| 系统 | 1.0-beta.5（26.1.2 主开发分支） |
 | Minecraft / Java | 26.1.2 / 25 |
-| NeoForge | 开发版本 26.1.2.114 |
-| 必装依赖 | Saturn 1.3.1、Jupiter；客户端另需 ApricityUI 1.2.9 |
+| NeoForge | 开发版本 26.1.2.126 |
+| 必装依赖 | Saturn 1.4-beta.1、Jupiter，客户端另需 ApricityUI 1.2.9。Assistant Core 与 Evaluate 随 System 分发。 |
 | 可选依赖 | FTB Quests；语音录音可使用 Simple Voice Chat |
 
 | 版本分支 | 维护方式 | 同步情况 |

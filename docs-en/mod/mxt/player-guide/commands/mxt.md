@@ -76,6 +76,10 @@ The mod's root command: registries, attachments, profiling, values, cultivation,
 
     Spirit-beast contracts: the list, one record and the operations. See [`/contract`](./contract.md).
 
+  - `... npc ...`
+
+    Spawn, bind, and manage cultivators. See [`/mxt npc`](./npc.md).
+
   - `... secret_realm ...`
 
     Secret realm definitions, instances, entry and exit, and maintenance. See [`/secret_realm`](./secret_realm.md).

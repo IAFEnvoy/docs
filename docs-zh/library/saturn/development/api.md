@@ -116,6 +116,7 @@ Saturn 只有两个实体附件：`SaturnAttachments.RESOURCE_HOLDER`（数值�
 ### 3.5 公式
 
 - `NumberProvider` 内置 8 种（`constant` / `expression` / `context_variable` / `sum` / `uniform` / `binomial` / `weighted_list` / `conditional`），另有 `js`。
+- 加权动作和 `WeightedList` 使用 Saturn 的 `Weighted<T>`。`weight()` 返回 `NumberProvider`，抽取时使用当前 `FormulaContext` 求值。数据包格式见[加权条目](../data/common.md#加权条目)。
 - 自己的变量注册到 `FORMULA_VARIABLE`，函数注册到 `FORMULA_FUNCTION`（exp4j `Function`）。
 - `FormulaContext` 字段：`caster` / `target` / `player` / `registries` / `resource` / `random` + 显式值表。
 

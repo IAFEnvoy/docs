@@ -334,9 +334,9 @@ channel 可用 chat、action_bar。target=self 选择 actor / 物品持有者，
 | 字段 | 类型 | 必填 | 默认值 | 说明 |
 | --- | --- | --- | --- | --- |
 | `type` | 资源 ID | 是 | — | `saturn:choice` |
-| `actions` | 加权条目数组（value、weight） | 是 | — | 子动作数组；顺序类型依次执行，加权类型按 value 和 weight 选择。 |
+| `actions` | 加权条目数组 | 是 | — | 每项的 `value` 为子动作，`weight` 为数值提供器。 |
 
-每项包含 value 与 weight，见[加权条目](../../data/common.md#加权条目)。负权重按 0 处理；总权重为 0 时从非空动作列表均匀选择。空动作列表不执行。
+非空动作列表总权重为 0 时均匀选择。空列表不执行。权重格式见[加权条目](../../data/common.md#加权条目)。
 
 <details>
 <summary>示例</summary>

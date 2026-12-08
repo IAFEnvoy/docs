@@ -39,4 +39,4 @@ The three contexts that read a stored value report nothing while that value has 
 
 Both concentration contexts report a minimum of `0` and have no change time, so `mxt:recently_changed` does not apply. `mxt:environment_concentration` uses the resource name in its label. `mxt:actual_concentration` is labelled “Perceived aura concentration”. When a bar omits `maximum`, its scale uses the pool maximum from the synced sample. An unbounded pool requires a finite display maximum on the bar.
 
-`mxt:target_overlay` and `mxt:boss_overlay` are drawn in two passes split by `anchor`, so a target bar written with `anchor: right` is drawn on the right.
+Saturn displays `mxt:target_overlay` and `mxt:boss_overlay` at the top of the HUD by default. With Jade installed and **Entity Resource Bars** enabled, the bars appear in the target's tooltip using Jade's theme. Each row uses the resource's name and follows its `value_display` setting. The bars return to the HUD when the tooltip is hidden or the integration is disabled.

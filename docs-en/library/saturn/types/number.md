@@ -190,9 +190,9 @@ Picks a value from the distribution entries by weight.
 | Field | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `type` | Resource ID | yes | — | `saturn:weighted_list` |
-| `distribution` | Array of weighted entries (value, weight) | yes | — | Weighted entry array; each entry contains a value and a weight. |
+| `distribution` | Array of weighted entries | yes | — | Each entry has a number provider in `value` and a numeric provider in `weight`. |
 
-Each entry contains a number provider `value` and an integer `weight`; the default weight is 1. The list must have at least one entry, negative weights are treated as 0, and when the total weight is not positive a diagnostic is logged and 0 is returned.
+The distribution must contain at least one entry. When the total weight is zero, the provider logs a diagnostic and returns 0. See [Weighted entries](../data/common.md#weighted-entries) for the weight format.
 
 <details>
 <summary>Example</summary>

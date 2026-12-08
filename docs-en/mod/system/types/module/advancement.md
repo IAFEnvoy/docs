@@ -5,7 +5,7 @@ sidebar_position: 10
 
 `system:advancement`
 
-Listens to the rules in system-advancements.json and runs unlock marker and fixed reward workflows.
+Loads [data pack advancement rules](../../data/advancement-rule.md) and [server configuration rules](../../config/advancements.md) to unlock features and credit fixed rewards.
 
 This type is written into the `server` object of a module definition, with `type` selecting the implementation. A system's `modules` reference module configuration IDs and cannot hold implementation type objects directly. For the common structure see [Module definition](../../data/module.md).
 

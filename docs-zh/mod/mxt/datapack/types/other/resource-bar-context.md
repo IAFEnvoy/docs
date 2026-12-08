@@ -39,4 +39,4 @@ hide_table_of_contents: true
 
 两条浓度上下文的最小值都是 `0`，没有变更时刻，因此 `mxt:recently_changed` 不适用。`mxt:environment_concentration` 的标题使用资源名称，`mxt:actual_concentration` 的标题为「感受到的灵气浓度」。省略资源条的 `maximum` 时，满条对应同步采样中的池上限。若该池没有有限上限，须在资源条上配置有限的显示刻度。
 
-`mxt:target_overlay` 与 `mxt:boss_overlay` 按 `anchor` 分左右两遍绘制，写 `anchor: right` 的目标条就画在右边。
+`mxt:target_overlay` 与 `mxt:boss_overlay` 默认由 Saturn 在 HUD 顶部显示。安装 Jade 后，打开「实体资源条」即可在目标的提示框内查看这两类资源条。提示框沿用 Jade 的主题，以资源名称标识各条，并按 `value_display` 显示数值。隐藏 Jade 提示框或关闭该扩展时，目标资源条恢复到 HUD。

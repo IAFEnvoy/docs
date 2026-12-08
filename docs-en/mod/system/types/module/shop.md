@@ -5,7 +5,7 @@ sidebar_position: 10
 
 `system:shop`
 
-Browses offers, previews the cost and purchases after confirmation.
+Browses offers, previews the cost and purchases after confirmation. Fixed offers share the shop page with enabled [unlimited selling](./value_shop.md) modules.
 
 This type is written into the `server` object of a module definition, with `type` selecting the implementation. A system's `modules` reference module configuration IDs and cannot hold implementation type objects directly. For the common structure see [Module definition](../../data/module.md).
 

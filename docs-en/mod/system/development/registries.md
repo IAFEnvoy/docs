@@ -121,10 +121,15 @@ The internal `Map<String, Supplier<...>>` uses ConcurrentHashMap and is maintain
 | Shop offer registry `system:shop_offer` | `SystemDataPackRegistries`, `SystemResourceKeys.SHOP_OFFER` | Server-side ShopOfferEntry; module offers filtering |
 | Lottery pool registry `system:lottery_pool` | `SystemDataPackRegistries`, `SystemResourceKeys.LOTTERY_POOL` | Server-side LotteryPool; module pools filtering |
 | [Online job registry](../data/online-job.md) `system:online_job` | `SystemDataPackRegistries`, `SystemResourceKeys.ONLINE_JOB` | Server-side OnlineJobEntry; module jobs selection, tags at tags/system/online_job |
+| [Advancement trigger rule](../data/advancement-rule.md) `system:advancement_rule` | `SystemDataPackRegistries`, `SystemResourceKeys.ADVANCEMENT_RULE` | Starts an event workflow on advancement completion |
+| [FTB quest role](../data/ftb-quest-role.md) `system:ftb_quest_role` | `SystemDataPackRegistries`, `SystemResourceKeys.FTB_QUEST_ROLE` | Overrides automatic classification by quest or chapter |
+| [Player progression profile](../data/progression-profile.md) `system:progression_profile` | `SystemDataPackRegistries`, `SystemResourceKeys.PROGRESSION_PROFILE` | Shares Evaluate valuation settings between offline sign-in and unlimited selling |
+| [Equipment repair rule](../data/repair-rule.md) `system:repair_rule` | `SystemDataPackRegistries`, `SystemResourceKeys.REPAIR_RULE` | Defines workshop repair selection, costs and durability restoration |
+| [Modpack item source](../data/item-source.md) `system:item_source` | `SystemDataPackRegistries`, `SystemResourceKeys.ITEM_SOURCE` | Adds conditional sources to item queries |
 | [Currency registry](../data/currency.md) `system:currency` | `SystemDataPackRegistries`, `SystemResourceKeys.CURRENCY` | Synced CurrencyDefinition metadata, without player balances |
 | Saturn `SaturnResourceKeys.COST_TYPE` | `SystemCosts` | [system:currency](../types/cost/currency.md); charges the System wallet |
 | Saturn `SaturnResourceKeys.ENTITY_ACTION_TYPE` | `SystemEntityActions` | `system:add_module`, `system:remove_module`, [`system:add_currency`](../types/entity-action/add_currency.md) |
-| Saturn `SaturnResourceKeys.ENTITY_CONDITION_TYPE` | `SystemEntityConditions` | `system:has_module`, `system:has_system`, [`system:currency`](../types/entity-condition/currency.md) |
+| Saturn `SaturnResourceKeys.ENTITY_CONDITION_TYPE` | `SystemEntityConditions` | `system:has_module`, `system:has_system`, [`system:currency`](../types/entity-condition/currency.md), [`system:has_feature`](../types/entity-condition/has_feature.md) |
 | Saturn `SaturnRegistries.DATA_STORAGE_TYPE` | `SystemDataStorages` | DataStorage Codec for module permissions, advancements, Agent logs, transactions, inbox, sign-in, online jobs, wallets and persistent cards; `ECONOMY` corresponds to system:economy, `ONLINE_JOBS` to system:online_jobs, `DISPLAY_CARDS` corresponds to system:display_cards |
 | Vanilla `Registries.SOUND_EVENT` | `SystemSoundEvents` | `system:notification` |
 | Client key mapping registration event | `SystemKeyMappings` | `CATEGORY`, `TOGGLE_INTERFACE`, `VOICE_INPUT`; registered with a NeoForge dedicated event |

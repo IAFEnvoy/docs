@@ -121,10 +121,15 @@ JSON 示例：`{"type":"system:item","item":"{{result_items.0}}"}`。完整字�
 | 商城商品注册表 `system:shop_offer` | `SystemDataPackRegistries`、`SystemResourceKeys.SHOP_OFFER` | 服务端 ShopOfferEntry；模块 offers 筛选 |
 | 抽奖奖池注册表 `system:lottery_pool` | `SystemDataPackRegistries`、`SystemResourceKeys.LOTTERY_POOL` | 服务端 LotteryPool；模块 pools 筛选 |
 | [在线作业注册表](../data/online-job.md) `system:online_job` | `SystemDataPackRegistries`、`SystemResourceKeys.ONLINE_JOB` | 服务端 OnlineJobEntry；模块 jobs 筛选，tag 路径 tags/system/online_job |
+| [成就触发规则](../data/advancement-rule.md) `system:advancement_rule` | `SystemDataPackRegistries`、`SystemResourceKeys.ADVANCEMENT_RULE` | 成就完成后启动事件工作流 |
+| [FTB 任务分类](../data/ftb-quest-role.md) `system:ftb_quest_role` | `SystemDataPackRegistries`、`SystemResourceKeys.FTB_QUEST_ROLE` | 按任务或章节覆盖自动分类 |
+| [玩家进度估值](../data/progression-profile.md) `system:progression_profile` | `SystemDataPackRegistries`、`SystemResourceKeys.PROGRESSION_PROFILE` | 离线签到和无限出售共用的 Evaluate 估值配置 |
+| [装备维修规则](../data/repair-rule.md) `system:repair_rule` | `SystemDataPackRegistries`、`SystemResourceKeys.REPAIR_RULE` | 工坊 repairs 筛选、定价与耐久恢复 |
+| [整合包物品来源](../data/item-source.md) `system:item_source` | `SystemDataPackRegistries`、`SystemResourceKeys.ITEM_SOURCE` | 为物品查询补充受条件控制的来源 |
 | [币种注册表](../data/currency.md) `system:currency` | `SystemDataPackRegistries`、`SystemResourceKeys.CURRENCY` | 同步 CurrencyDefinition 元数据，不同步玩家余额 |
 | Saturn `SaturnResourceKeys.COST_TYPE` | `SystemCosts` | [system:currency](../types/cost/currency.md)；从系统钱包扣款 |
 | Saturn `SaturnResourceKeys.ENTITY_ACTION_TYPE` | `SystemEntityActions` | `system:add_module`、`system:remove_module`、[`system:add_currency`](../types/entity-action/add_currency.md) |
-| Saturn `SaturnResourceKeys.ENTITY_CONDITION_TYPE` | `SystemEntityConditions` | `system:has_module`、`system:has_system`、[`system:currency`](../types/entity-condition/currency.md) |
+| Saturn `SaturnResourceKeys.ENTITY_CONDITION_TYPE` | `SystemEntityConditions` | `system:has_module`、`system:has_system`、[`system:currency`](../types/entity-condition/currency.md)、[`system:has_feature`](../types/entity-condition/has_feature.md) |
 | Saturn `SaturnRegistries.DATA_STORAGE_TYPE` | `SystemDataStorages` | 模块权限、成就、Agent 日志、交易、收件箱、签到、在线作业、钱包及常驻卡片的 DataStorage Codec；`ECONOMY` 对应 system:economy，`ONLINE_JOBS` 对应 system:online_jobs，`DISPLAY_CARDS` 对应 system:display_cards |
 | 原版 `Registries.SOUND_EVENT` | `SystemSoundEvents` | `system:notification` |
 | 客户端按键注册事件 | `SystemKeyMappings` | `CATEGORY`、`TOGGLE_INTERFACE`、`VOICE_INPUT`；使用 NeoForge 专用事件登记 |

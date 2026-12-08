@@ -5,7 +5,7 @@ sidebar_position: 10
 
 `system:items`
 
-Queries items and recipe sources and builds item and source cards.
+Queries items and recipe sources and builds item and source cards. Use [item source definitions](../../data/item-source.md) to add methods such as machine processing, rewards or trades. Enter `/recipe <item ID> pack` in the System input box to see custom sources.
 
 This type is written into the `server` object of a module definition, with `type` selecting the implementation. A system's `modules` reference module configuration IDs and cannot hold implementation type objects directly. For the common structure see [Module definition](../../data/module.md).
 

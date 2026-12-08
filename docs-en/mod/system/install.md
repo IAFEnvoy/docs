@@ -3,7 +3,7 @@ title: "Installation and getting started"
 sidebar_position: 1
 ---
 
-Install System, Saturn and Jupiter builds that match Minecraft 26.1.2, plus ApricityUI on the client. In multiplayer, both the server and the client need System; do not load client-only UI classes on a dedicated server.
+Install System, Saturn and Jupiter builds that match Minecraft 26.1.2, plus ApricityUI on the client. System bundles Assistant Core and Evaluate. In multiplayer, both the server and the client need System; do not load client-only UI classes on a dedicated server.
 
 The 1.21.1 branch is periodically synced from the main branch and may lag several versions behind. When installing, choose the mods and dependencies that correspond to 1.21.1; the actual features follow the installed version.
 

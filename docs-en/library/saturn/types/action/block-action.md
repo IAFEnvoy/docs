@@ -333,9 +333,9 @@ Picks one action at random by weight and runs it.
 | Field | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `type` | Resource ID | yes | — | `saturn:choice` |
-| `actions` | Array of weighted entries (value, weight) | yes | — | Array of sub-actions; sequential kinds run in order, weighted kinds pick by value and weight. |
+| `actions` | Array of weighted entries | yes | — | Each entry has a sub-action in `value` and a numeric provider in `weight`. |
 
-Each entry contains value and weight; see [Weighted entries](../../data/common.md#weighted-entries). Negative weights are treated as 0; when the total weight is 0, an entry is picked uniformly from the non-empty action list. An empty action list does nothing.
+A non-empty action list with zero total weight picks uniformly. An empty list does nothing. See [Weighted entries](../../data/common.md#weighted-entries) for the weight format.
 
 <details>
 <summary>Example</summary>

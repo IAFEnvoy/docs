@@ -8,10 +8,10 @@ System provides a configurable "system" assistant for Minecraft. Players can que
 
 | Item | Version covered by this document |
 | --- | --- |
-| System | 1.0-beta.3 development branch, not yet released |
+| System | 1.0-beta.5 (26.1.2 main development branch) |
 | Minecraft / Java | 26.1.2 / 25 |
-| NeoForge | Development version 26.1.2.114 |
-| Required dependencies | Saturn 1.3.1, Jupiter; the client also needs ApricityUI 1.2.9 |
+| NeoForge | Development version 26.1.2.126 |
+| Required dependencies | Saturn 1.4-beta.1 and Jupiter, plus ApricityUI 1.2.9 on the client. System bundles Assistant Core and Evaluate. |
 | Optional dependencies | FTB Quests; speech recording can use Simple Voice Chat |
 
 | Version branch | Maintenance | Sync status |

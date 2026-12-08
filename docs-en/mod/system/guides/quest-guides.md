@@ -18,7 +18,7 @@ Results show at most five different sources ordered by relevance, including the 
 
 ## Ingestion and permissions
 
-The rules currently in effect were confirmed with the user: only native CheckmarkTask quests, or quests that have no objectives, have guide body text and do not belong to the starter gift. Quests with ordinary mixed objectives, pure item-acquisition objectives and gift packs do not enter this index. "Guide" here is a structural filter that does not use AI to judge the writing style automatically; any quest description that meets the conditions can become a source.
+Use [FTB quest roles](../data/ftb-quest-role.md) to select guide quests explicitly. Without an explicit rule, quests with only native checkmark objectives or no objectives are eligible for automatic classification if they are not starter gifts. Indexing requires readable body text. Results still follow native visibility and text gating.
 
 Guide reading uses `FtbQuestReader.guideCandidates / guideReadable` separately and must not reuse the in-progress view that filters INTRODUCTION. Before returning, it checks that the chapter is still hidden, the quest's visibility for the current team, hideDetailsUntilStartable and hideTextUntilComplete. The completion state itself does not invalidate a guide that was originally visible.
 

@@ -65,6 +65,11 @@
         "en": "Souls"
       },
       {
+        "page": "player-guide/cultivators",
+        "zh": "修士 NPC",
+        "en": "Cultivator NPCs"
+      },
+      {
         "page": "player-guide/commands",
         "zh": "命令",
         "en": "Commands",
@@ -139,6 +144,11 @@
             "page": "player-guide/commands/lightning",
             "zh": "/lightning",
             "en": "/lightning"
+          },
+          {
+            "page": "player-guide/commands/npc",
+            "zh": "/mxt npc",
+            "en": "/mxt npc"
           },
           {
             "page": "player-guide/commands/physique",
@@ -594,6 +604,11 @@
             "page": "datapack/json/creature_profile",
             "zh": "creature_profile（生物档案）",
             "en": "creature_profile"
+          },
+          {
+            "page": "datapack/json/npc_profile",
+            "zh": "npc_profile（修士档案）",
+            "en": "npc_profile"
           },
           {
             "page": "datapack/json/cultivation",

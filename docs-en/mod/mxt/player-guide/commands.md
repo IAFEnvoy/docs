@@ -20,6 +20,7 @@ title: Commands
 - [/hud](./commands/hud.md)
 - [Reincarnation commands](../../reincarnation/commands.md)
 - [/lightning](./commands/lightning.md)
+- [/mxt npc](./commands/npc.md)
 - [/physique](./commands/physique.md)
 - [/picker](./commands/picker.md)
 - [/quality](./commands/quality.md)

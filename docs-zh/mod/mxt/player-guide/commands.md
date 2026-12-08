@@ -20,6 +20,7 @@ title: 命令
 - [/hud](./commands/hud.md)
 - [转生与寿元指令](../../reincarnation/commands.md)
 - [/lightning](./commands/lightning.md)
+- [/mxt npc](./commands/npc.md)
 - [/physique](./commands/physique.md)
 - [/picker](./commands/picker.md)
 - [/quality](./commands/quality.md)

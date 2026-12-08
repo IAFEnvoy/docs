@@ -15,6 +15,8 @@ This type is written into the `server` object of a module definition, with `type
 | --- | --- | --- | --- | --- |
 | `type` | Resource ID | yes | — | `system:signin` |
 | `rewards` | ID, #tag or mixed array | no | omitted | Optional sign-in reward IDs, #tags or a mixed array. |
+| `progression_profile` | [Progression profile](../../data/progression-profile.md) ID | No | Uses `offline` | Offline selection uses this shared profile when set. The bundled module references `system:default`. |
+| `offline` | Object | No | P90, factors of 0.8 and 1.3, recipes included | Set `percentile`, `lower_factor`, `upper_factor` and `recipes` inline when no shared profile is referenced. |
 
 Omitting the field adds no catalog restriction here; an explicit empty array means there are no selectable entries. The built-in module configurations use `#system:default` of their respective catalogs. The selectable entries of all enabled configurations of the same kind are unioned, and permissions are checked again before charging and claiming.
 
@@ -23,7 +25,8 @@ Omitting the field adds no catalog restriction here; an explicit empty array mea
 ```json
 {
   "type": "system:signin",
-  "rewards": "#system:default"
+  "rewards": "#system:default",
+  "progression_profile": "system:default"
 }
 ```
 

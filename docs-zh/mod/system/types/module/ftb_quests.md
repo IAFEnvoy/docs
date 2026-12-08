@@ -5,7 +5,7 @@ sidebar_position: 10
 
 `system:ftb_quests`
 
-提供任务查询、详情、提交、领奖、礼包和说明书检索。
+提供任务查询、详情、提交、领奖、礼包和说明书检索。 整合包可用 [FTB 任务分类](../../data/ftb-quest-role.md)覆盖指定任务或章节的分类。
 
 写入模块定义的 server 对象，以 type 选择实现。系统的 modules 引用模块配置 ID，不能直接放实现类型对象。公共结构见[模块定义](../../data/module.md)。
 

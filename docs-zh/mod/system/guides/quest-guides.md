@@ -18,7 +18,7 @@ FTB 的勾选任务经常用于整合包教程。它们继续从“进行中任�
 
 ## 收录与权限
 
-当前采用用户确认的规则：只有原生 CheckmarkTask 或没有目标、有说明正文、且不属于新手礼包的任务。普通混合目标、纯物品获取目标和礼包不进入本索引。这里的“说明书”是结构筛选，不使用 AI 自动判断文风；一段符合条件的任务说明都可以成为来源。
+整合包可用 [FTB 任务分类](../data/ftb-quest-role.md)显式选择说明书任务。无显式规则时，仅有原生勾选目标或无目标、且未被识别为礼包的任务可作为候选。收录仍需有可读正文，查询仍遵守原生可见性与文本解锁。
 
 说明书读取单独使用 `FtbQuestReader.guideCandidates / guideReadable`，不能复用会过滤 INTRODUCTION 的进行中视图。返回前检查章节始终隐藏、任务对当前队伍的可见性、hideDetailsUntilStartable 和 hideTextUntilComplete。完成状态本身不使原本可见的说明失效。
 

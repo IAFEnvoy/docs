@@ -76,6 +76,10 @@ title: /mxt
 
     灵兽契约的名单、记录与操作。见 [`/contract`](./contract.md)。
 
+  - `... npc ...`
+
+    生成、绑定和管理修士。见 [`/mxt npc`](./npc.md)。
+
   - `... secret_realm ...`
 
     秘境定义、实例、进出与维护。见 [`/secret_realm`](./secret_realm.md)。

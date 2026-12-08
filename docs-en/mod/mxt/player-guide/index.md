@@ -18,6 +18,7 @@ The mod itself provides framework items, slots, commands and interaction; the ac
 | Brew pills, draw talismans and refill pigment | [Alchemy and the Brush](./brush-and-pigment.md) |
 | Look up Rift Anchor placement and editing controls | [Rifts](./rift.md) |
 | Summon and customize burning meteors | [Meteors](./meteor.md) |
+| Inspect cultivators, learn techniques, and configure NPCs | [Cultivator NPCs](./cultivators.md) |
 | Debug or manage gameplay with commands | [Commands](./commands.md) |
 | Look up the server configuration entries | [Server Configuration](./config.md) |
 | Configure the back weapon and belt slots | [Curios Slots](./curios-slots.md) |

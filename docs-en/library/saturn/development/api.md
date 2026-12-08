@@ -116,6 +116,7 @@ Saturn has only two entity attachments: `SaturnAttachments.RESOURCE_HOLDER` (num
 ### 3.5 Formulas
 
 - `NumberProvider` ships 8 built-in types (`constant` / `expression` / `context_variable` / `sum` / `uniform` / `binomial` / `weighted_list` / `conditional`), plus `js`.
+- Weighted actions and `WeightedList` use Saturn's `Weighted<T>`. Its `weight()` returns a `NumberProvider`, which evaluates against the current `FormulaContext` at draw time. See [Weighted entries](../data/common.md#weighted-entries) for the data pack format.
 - Register your own variables in `FORMULA_VARIABLE` and functions in `FORMULA_FUNCTION` (an exp4j `Function`).
 - `FormulaContext` fields: `caster` / `target` / `player` / `registries` / `resource` / `random` + an explicit value table.
 

@@ -5,7 +5,7 @@ sidebar_position: 10
 
 `system:ftb_quests`
 
-Provides quest search, details, submission, claiming, gift packs and guide book lookup.
+Provides quest search, details, submission, claiming, gift packs and guide book lookup. Modpacks can override the classification of specific quests and chapters with [FTB quest roles](../../data/ftb-quest-role.md).
 
 This type is written into the `server` object of a module definition, with `type` selecting the implementation. A system's `modules` reference module configuration IDs and cannot hold implementation type objects directly. For the common structure see [Module definition](../../data/module.md).
 

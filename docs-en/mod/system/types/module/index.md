@@ -12,13 +12,14 @@ The `server` object that is written into a module definition, with `type` select
 | [`system:usage`](./usage.md) | Provides entry points for viewing AI and network request usage. |
 | [`system:player`](./player.md) | Provides player profile queries and a host information card. |
 | [`system:items`](./items.md) | Queries items and recipe sources and builds item and source cards. |
-| [`system:signin`](./signin.md) | Provides sign-in, reward selection and reward crediting. |
+| [`system:signin`](./signin.md) | Provides sign-in, reward selection and reward crediting with optional shared valuation settings. |
 | [`system:inbox`](./inbox.md) | Shows pending entitlements and performs item delivery. |
 | [`system:shop`](./shop.md) | Browses offers, previews the cost and purchases after confirmation. |
+| [`system:value_shop`](./value_shop.md) | Generates unlimited-stock shop offers in searches, up to the player's progression ceiling. |
 | [`system:lottery`](./lottery.md) | Browses lottery pools, previews the probabilities and draws after confirmation. |
-| [`system:advancement`](./advancement.md) | Listens to the rules in system-advancements.json and runs unlock marker and fixed reward workflows. |
+| [`system:advancement`](./advancement.md) | Unlocks features and credits rewards according to data pack or server advancement rules. |
 | [`system:ftb_quests`](./ftb_quests.md) | Provides quest search, details, submission, claiming, gift packs and guide book lookup. |
 | [`system:web_search`](./web_search.md) | Provides DeepSeek Search and Fetch capabilities after explicit authorization. |
 | [`system:economy`](./economy.md) | Provides multi-currency wallets, balance queries and administrator economy commands. |
-| [`system:workshop`](./workshop.md) | Quotes and repairs a damaged main-hand item after payment confirmation. |
+| [`system:workshop`](./workshop.md) | Repairs, upgrades and salvages main-hand equipment. |
 | [`system:online_jobs`](./online_jobs.md) | Times online jobs and manually credits completed outputs to the inbox. |

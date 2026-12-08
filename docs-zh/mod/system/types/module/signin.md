@@ -15,6 +15,8 @@ sidebar_position: 10
 | --- | --- | --- | --- | --- |
 | `type` | 资源 ID | 是 | — | `system:signin` |
 | `rewards` | ID、#tag 或混合数组 | 否 | 省略 | 可选签到奖励 ID、#tag 或混合数组。 |
+| `progression_profile` | [进度估值](../../data/progression-profile.md) ID | 否 | 使用 `offline` | 离线选择时优先使用该共享配置。内置模块引用 `system:default`。 |
+| `offline` | 对象 | 否 | P90、倍率 0.8～1.3、采集配方 | 未引用共享配置时，可内联 `percentile`、`lower_factor`、`upper_factor` 和 `recipes`。 |
 
 选项省略时不添加此处的目录限制；显式空数组表示没有可选项。内置模块配置使用各自目录的 `#system:default`。所有启用同类配置的选项取并集，扣款与领取前再次检查权限。
 
@@ -23,7 +25,8 @@ sidebar_position: 10
 ```json
 {
   "type": "system:signin",
-  "rewards": "#system:default"
+  "rewards": "#system:default",
+  "progression_profile": "system:default"
 }
 ```
 
