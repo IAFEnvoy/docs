@@ -4,7 +4,7 @@ description: Default companion tasks, chat commands, trigger conditions, and man
 sidebar_position: 1.5
 ---
 
-The tables describe the default behavior bindings. Give active orders to your carried team directly or put a companion's name after `!`, as in `!Blade fetch 8 minecraft:raw_iron`. For block orders, look at an awakened block you own and use `!this`. [Awakening and addressing companions](./play.md)
+The tables describe the default behavior bindings. You can give active orders to your carried team through experimental team coordination. To order a specific companion, put its name after `!`, as in `!Blade fetch 8 minecraft:raw_iron`. For block orders, look at an awakened block you own and use `!this`. [Awakening and addressing companions](./play.md)
 
 For the difference between instant, active, passive, and triggered tasks, see [Task Concepts](./concepts.md).
 

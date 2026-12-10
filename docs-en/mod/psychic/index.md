@@ -16,7 +16,7 @@ Awaken your tools, weapons, and machines as companions. Give them names and call
 | --- | --- |
 | Minecraft | 26.1.2 |
 | NeoForge | 26.1.2.129 or a newer 26.1.2 build |
-| Psychic | 1.0-beta.1 (current source build) |
+| Psychic | 1.0-beta.2 (current source build) |
 | Saturn | 1.6-beta.1 for Minecraft 26.1.2 |
 | Jupiter | 2.4.2 or newer |
 | Java | 25 |
@@ -29,7 +29,7 @@ Install Psychic, Saturn, and Jupiter in `mods/` on both the client and server. P
 
 As an operator, hold a supported item and run `/psychic awaken`, or look at a supported block and run `/psychic awaken block`. Only the companion's owner can give it orders. Modpacks can define their own survival awakening rules with Saturn.
 
-Look at an ore block and send `!mine` to let your carried companions choose who goes. Press **G** to open the wheel for the selected companion. Built-in orders work offline. Servers can configure an AI model for free chat and unresolved orders.
+Look at an ore block and send `!mine` to let your carried companions choose who goes. **Team coordination is experimental.** Press **G** to open the wheel for the selected companion. Built-in orders work offline. Servers can configure an AI model for free chat and unresolved orders.
 
 - Awaken your first companion and try the built-in commands. [Player guide](./play.md)
 - Understand what starts a task and how it runs. [Task Concepts](./concepts.md)
@@ -40,8 +40,10 @@ Look at an ore block and send `!mine` to let your carried companions choose who 
 
 ## Build from source
 
-Clone with `--recurse-submodules` or run `git submodule update --init --recursive` in an existing checkout. In a Saturn 26.1.2 checkout with the independent wheel API, run `./gradlew publishToMavenLocal` with Java 25 to install `com.iafenvoy.saturn:Saturn:1.6-beta.1`.
+Clone with `--recurse-submodules` or run `git submodule update --init --recursive` in an existing checkout. Run `./gradlew build` with Java 25. Gradle downloads `curse.maven:saturn-lib-1767455:10183540` from CurseMaven by default. The packaged JAR is in `build/libs/`. Install the matching Saturn JAR on both the client and server when playing.
 
-Run `./gradlew build` in Psychic. Its packaged JAR is in `build/libs/`. Install the matching Saturn JAR on both the client and server when playing. Use `./gradlew runTestClient` or `./gradlew runTestServer` to load the separate `psychic_test` mod and its example data packs in development.
+To develop against Saturn source, run `./gradlew publishToMavenLocal` in a Saturn 26.1.2 checkout with the independent wheel API, then run `./gradlew build -Psaturn_local_version=1.6-beta.1` in Psychic. Set the property to the version you published locally.
+
+Use `./gradlew runTestClient` or `./gradlew runTestServer` to load the separate `psychic_test` mod and its example data packs in development.
 
 [Assistant Core](../../library/assistant-core/index.md) · [Saturn](../../library/saturn/index.md) · [Jupiter](../../library/jupiter/index.md)

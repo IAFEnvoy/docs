@@ -16,6 +16,8 @@ Each registry entry takes its ID from the namespace and the file name. For examp
 | `module_binding/<name>.json` | Enables modules for an entity type or block entity type, with an optional item tag filter on entity bindings. |
 | `growth_profile/<name>.json` | Defines mana capacity, regeneration, chat cost, and experience thresholds. |
 
+A `behavior` defines when a task starts and which `action` it runs. The action does the work, and some actions read settings from a Saturn ability through `action.ability`. Put the task ID in a module's `tasks` list and bind that module to the companion to grant the task.
+
 A spirit definition requires exactly one of `item_tag` or `block_entity_tag`. Enter the tag ID without a `#`. When definitions overlap, the highest `priority` wins, with IDs breaking ties. `address_aliases` adds call names. `material_search_range` is a radius in blocks from 0 to 16, with a default of 0. Built-in tools and the furnace use 8. Use `growth_profile` to select a custom growth profile and `render` to select a client render profile.
 
 ### Add a task to axes
@@ -135,7 +137,9 @@ Define each achievement in `data/<namespace>/psychic/spirit_achievement/<name>.j
 }
 ```
 
-A criterion can also use `psychic:task_result` with `behavior`, `result`, and optional `count`, or `psychic:level` with `level`. Event IDs include `psychic:guard`, `psychic:carrier_transfer`, and `psychic:carrier_recovery`. The default count is 1. On completion, Saturn's `entity_action` runs on the online owner. The `bi_entity_action` runs with a live companion as the actor and the owner in the same dimension as the target. The `psychic:spirit_message` action puts the line in the owner's chat with a `[Companion name]` prefix.
+A criterion can also use `psychic:task_result` with `behavior`, `result`, and optional `count`, or `psychic:level` with `level`. Event IDs include `psychic:guard`, `psychic:carrier_transfer`, and `psychic:carrier_recovery`. The default count is 1. A successful tool interaction with a block reports `psychic:tool_used`, and successfully shearing an animal reports `psychic:sheared`. Both results match the current behavior ID.
+
+On completion, Saturn's `entity_action` runs on the online owner. The `bi_entity_action` uses the deployed companion as the actor and its owner in the same dimension as the target. The `psychic:spirit_message` action shows the line in the owner's chat with a `[Companion name]` prefix and the unlocked achievement title.
 
 Add a carried behavior that accepts empty arguments to the companion wheel with `"wheel": {"title": "wheel.example.watch", "order": 10}`. Use a translation key for `title`, lower values to place entries earlier, and the optional `icon` field for a Saturn icon. The task still checks level, mana, and cooldown.
 
@@ -153,7 +157,7 @@ Write both carrier tags as IDs without a `#`. Lower `priority` values win when s
 
 ## Tune team work and guarding
 
-Team orders use existing carried `active` behaviors. Module bindings, `routing.operation`, `minimum_level`, task requirements, and `task_mana` control which tasks and companions qualify. The server handles assignment, duplicate orders, and handoffs.
+Team coordination is experimental. Team orders use existing carried `active` behaviors. Module bindings, `routing.operation`, `minimum_level`, task requirements, and `task_mana` control which tasks and companions qualify. The server handles assignment, duplicate orders, and handoffs.
 
 Bind a Saturn ability of type `psychic:guard` through a module's `abilities` list. Use `damage_condition` to match incoming damage, such as `{"type": "saturn:projectile"}`. Among candidates whose carriers survive, lower `priority` values come first, followed by damage specialization, workload, and cost. An ability can set `minimum_level`, `mana`, `durability`, and `cooldown_ticks`. `surviving_durability` caps the remaining durability of a carrier that survives. A guard can break the carrier when `allow_break` is enabled and a recovery rule exists. Both `allow_pvp` and `allow_break` default to `false` on custom abilities.
 

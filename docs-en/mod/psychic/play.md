@@ -37,6 +37,12 @@ A spirit sword can keep attacking after it joins a fight and carry back drops fr
 
 ### Team orders and the companion wheel {#team-and-wheel}
 
+:::info Experimental feature
+
+Team coordination is experimental. Automatic assignment, task handoffs, and the choice of which companion guards you may change in future updates.
+
+:::
+
 Look at an ore block and send `!mine`, or send `!team fetch 8 minecraft:raw_iron`. For active orders like these, the server assigns one companion based on task eligibility, workload, distance, and available mana. Named orders go to the companions whose names match. A repeated team order reports that the job is underway. Mining and fetching can hand off once if the first attempt fails before producing or taking anything.
 
 Use `/psychic select <number or name>` to select a carried companion. Press **G** to open its wheel and click an entry to use it. You can rebind the key in Minecraft's Controls settings. Hover over an unavailable entry to see its level or other requirements.
@@ -84,4 +90,6 @@ See all default tasks and costs. [Built-in behaviors](./behaviors.md)
 
 Carried and block companions have mana and experience. At level 1, the default profile has 100 mana and regenerates 0.5 mana per second. Hovering and free flight each have their own running costs. A companion can return to your back to rest and resume flight after recovering enough mana. Tasks that run out of mana pause and resume once enough has recovered. In a furnace order the item transfers cost mana and vanilla smelting proceeds normally once the items are loaded.
 
-Tasks that award experience increase the companion's level, raising its mana capacity and regeneration and unlocking some behaviors. At level 3, the default pickaxe unlocks vein mining, the sword unlocks watch duty, and the furnace unlocks smelting notifications. Run `/psychic achievements` to view the selected companion's achievements. Built-in achievement dialogue appears in chat with a `[Companion name]` prefix. With Jade installed, look at an awakened block or a flying companion to see its primary name and current mana. [Configure growth and task costs](./extensions.md#mana-and-growth)
+Tasks that award experience increase the companion's level, raising its mana capacity and regeneration and unlocking some behaviors. At level 3, the default pickaxe unlocks vein mining, the sword unlocks watch duty, and the furnace unlocks smelting notifications. With Jade installed, look at an awakened block or a flying companion to see its primary name and current mana. [Configure growth and task costs](./extensions.md#mana-and-growth)
+
+Run `/psychic achievements` to see the selected companion's achievements and progress. A pickaxe can earn “Follow the Vein” by mining a vein, and shears can earn “A Little Off the Top” by completing a shearing order. When a built-in achievement unlocks, its title appears on the same chat line as the companion's dialogue, which starts with `[Companion name]`. Open chat and hover over the achievement title in either the unlock message or the list to see how to earn it.

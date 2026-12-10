@@ -16,6 +16,8 @@ sidebar_position: 3
 | `module_binding/<名称>.json` | 按实体或方块实体类型启用模块。实体绑定可额外按物品标签筛选。 |
 | `growth_profile/<名称>.json` | 配置蓝量上限、恢复、聊天消耗和升级所需的经验。 |
 
+`behavior` 定义任务何时启动和调用哪个 `action`。动作执行实际操作，有些动作会通过 `action.ability` 读取对应的 Saturn 能力。把任务 ID 加入模块的 `tasks`，再将模块绑定到伙伴，该伙伴就能获得这项任务。
+
 伙伴定义必须填写 `item_tag` 或 `block_entity_tag` 其中一项，标签 ID 不带 `#`。多个定义匹配时取 `priority` 最大的定义，同优先级按 ID 排序。`address_aliases` 添加呼叫名。`material_search_range` 以格为单位，范围 0–16，默认 0，内置工具和熔炉使用 8。用 `growth_profile` 引用成长配置，用 `render` 引用客户端渲染配置。
 
 ### 给斧添加一个任务
@@ -135,7 +137,9 @@ sidebar_position: 3
 }
 ```
 
-`criterion` 也接受 `psychic:task_result`（`behavior`、`result` 和可选 `count`）或 `psychic:level`（`level`）。事件包括 `psychic:guard`、`psychic:carrier_transfer` 和 `psychic:carrier_recovery`。`count` 默认为 1。达成时可运行 Saturn 的 `entity_action` 或 `bi_entity_action`。前者的实体是在线主人，后者以同维度的在场伙伴为发起者、主人为目标。`psychic:spirit_message` 在主人的聊天栏显示 `[伙伴名] 台词`。
+`criterion` 也接受 `psychic:task_result`（`behavior`、`result` 和可选 `count`）或 `psychic:level`（`level`）。事件包括 `psychic:guard`、`psychic:carrier_transfer` 和 `psychic:carrier_recovery`。`count` 默认为 1。工具成功操作方块时上报 `psychic:tool_used`，成功给动物剪毛时上报 `psychic:sheared`。两个结果都按当前行为 ID 匹配成就。
+
+达成时可运行 Saturn 的 `entity_action` 或 `bi_entity_action`。前者的实体是在线主人，后者以同维度的在场伙伴为发起者、主人为目标。`psychic:spirit_message` 在主人的聊天栏显示 `[伙伴名] 台词`，并在同一行附上解锁的成就名。
 
 可用空参数调用的随身行为可以用 `"wheel": {"title": "wheel.example.watch", "order": 10}` 加入伙伴轮盘。`title` 是翻译键，`order` 越小越靠前，也可以用 `icon` 指定 Saturn 图标。等级、蓝耗和冷却仍由原行为校验。
 
@@ -153,7 +157,7 @@ sidebar_position: 3
 
 ## 调整协同和挡刀
 
-队伍从现有随身 `active` 行为中选人。通过模块绑定、`routing.operation`、`minimum_level`、技能要求和 `task_mana` 调整识别和接单条件。选人、去重和接力顺序由服务端处理。
+伙伴协同是实验性功能。队伍从现有随身 `active` 行为中选人。通过模块绑定、`routing.operation`、`minimum_level`、任务要求和 `task_mana` 调整识别和接单条件。选人、去重和接力顺序由服务端处理。
 
 给模块的 `abilities` 添加 `psychic:guard` 类型的 Saturn 能力，可以配置挡刀专长。用 `damage_condition` 匹配实际伤害，例如 `{"type": "saturn:projectile"}`。在能保住载体的候选中，`priority` 越小越优先，再比较伤害专长、忙闲和消耗。各能力可设置 `minimum_level`、`mana`、`durability` 和 `cooldown_ticks`。`surviving_durability` 限制挡完后尚存载体的耐久。只有启用 `allow_break` 且载体有复原规则时才允许破碎挡刀。`allow_pvp` 和 `allow_break` 在自定义能力中默认均为 `false`。
 
