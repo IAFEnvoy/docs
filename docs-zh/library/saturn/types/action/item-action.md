@@ -8,6 +8,22 @@ sidebar_position: 4
 
 ## 类型
 
+### `saturn:add_ability` {#saturnadd_ability}
+
+将技能写入目标物品堆的 `saturn:item_abilities` 组件。原有条目会保留，重复技能只添加一次。空列表不会改动物品堆。
+
+| 字段 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| `type` | 资源 ID | 是 | — | `saturn:add_ability` |
+| `abilities` | 技能 ID 数组 | 是 | — | `saturn:ability` 注册表中的条目。 |
+
+```json
+{
+  "type": "saturn:add_ability",
+  "abilities": ["example:sword_focus"]
+}
+```
+
 ### `saturn:add_enchantment` {#saturnadd_enchantment}
 
 按映射为物品增加或覆盖附魔等级。

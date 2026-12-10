@@ -310,17 +310,19 @@ description: 模组注册的全部内置实体条件类型，以及每种类型�
 
 形状与 `mxt:health` 相同。从未服过丹药的实体读 `0`，也不会因此多出一份空记录。丹毒如何涨、阈值在哪、过量后剩多少写在 [pill](../../json/pill.md)；要直接改写这个数用 `mxt:modify_pill_toxicity`。
 
-### `mxt:has_equipped_item` {#mxt-has-equipped-item}
+### `saturn:has_equipped_item` {#mxt-has-equipped-item}
+
+通用条件参见 Saturn 的 [`saturn:has_equipped_item`](../../../../../library/saturn/types/condition/entity-condition.md#saturnhas_equipped_item)。旧数据包里的 `mxt:has_equipped_item` 仍然可用。
 
 当实体穿戴或手持的物品堆满足一条[物品条件](./item_condition_types.md)时通过。
 
 | 字段 | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
 | `item_condition?` | [物品条件](./item_condition_types.md) | 无条件 | 对每一堆物品测的条件。 |
-| `slots?` | 槽位名或数组 | 全部原版槽位与全部 Curios 槽位 | 限定要检查的槽位。 |
+| `slots?` | 槽位名数组 | 全部原版槽位与全部 Curios 槽位 | 限定要检查的槽位。 |
 
 ```json
-{"type": "mxt:has_equipped_item", "item_condition": {"type": "mxt:item_tag", "tag": "#example:swords"}}
+{"type": "saturn:has_equipped_item", "item_condition": {"type": "mxt:item_tag", "tag": "#example:swords"}}
 ```
 
 这是把被动 `mxt:modifier` 绑定在装备上的自然做法。`slots` 可以写原版装备槽名（`mainhand`、`offhand`、`head`、`chest`、`legs`、`feet`、`body`），也可以写带 `curios:` 前缀的 Curios 槽位（`curios:back_weapon`）；不写则询问全部原版槽位与全部 Curios 槽位。匹配不到任何东西的名字只是永远不通过。

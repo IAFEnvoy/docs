@@ -325,6 +325,14 @@ Checks whether the item stack is the given item.
 
 </details>
 
+### `saturn:item_abilities` {#saturnitem_abilities}
+
+Passes if the stack grants any of the requested abilities through its `saturn:item_abilities` component or an installed ability provider. The required `abilities` field accepts an ability ID, a `#tag`, or a nonempty array of IDs and tags.
+
+```json
+{"type":"saturn:item_abilities","abilities":["example:sword_focus"]}
+```
+
 ### `saturn:item_matcher` {#saturnitem_matcher}
 
 Checks the item stack against multiple item matcher entries.

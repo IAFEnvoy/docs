@@ -44,8 +44,10 @@ The **Payload** column is the Java shape the codec decodes into, not JSON key na
 | `mxt:item_aura` | `{ "per_item": number }` | Stores the remaining aura per ordinary fuel item. |
 | `mxt:spirit_storage` | `amounts`, optional `per_item` | Finite, non-negative amounts keyed by aura ID. Spirit stones read the balance only when `per_item` is `true`. Talismans and artifacts use their own storage rules. Fresh stones count as full, and uncharged talismans count as empty. An empty map records a drained store. |
 | `mxt:artifact_state` | `ArtifactStateComponent` (optional `owner_uuid`, `owner_name`, `nourishment`) | An artifact's owner and how well it has been fed. The **identity** is the UUID (every ownership question asks it); the name is display only, written once by whoever claimed the stack. Which artifact it is comes from the item's definition and how much aura it holds lives in `mxt:spirit_storage` - neither is repeated here. |
-| `mxt:item_abilities` | `ItemAbilitiesComponent` (`abilities`) | Ability IDs granted **in addition to** the definition's while the stack is equipped or otherwise active, unioned. The `mxt:add_ability` action is its dedicated producer (an entry already present is not written twice, and existing entries are always kept). |
-| `mxt:storage` | `DataStorageHolder` | The host for ability runtime state (cooldown, charges, toggle, timer, target lock). One `(ability id, state kind)` address is exactly one slot, so a second value of a kind already there **replaces** it instead of joining it. Values are mutable and written wholesale by the content side or the item host. |
+| `saturn:item_abilities` | `{"abilities": ["example:focus"]}` | Ability IDs granted by the stack, combined with the abilities from the artifact definition. `saturn:add_ability` adds entries and preserves existing ones. |
+| `saturn:storage` | Array of `{"id": "example:storage", "value": {...}}` records | Stores state on this stack. Each ability ID and state kind has one slot. For example, `mxt:storage` abilities use it for their container contents. |
+
+Existing items using the legacy component IDs `mxt:item_abilities` and `mxt:storage` load normally and are saved with the Saturn IDs.
 
 ### Curses {#curses}
 

@@ -50,7 +50,7 @@ These items are ordinary `Item`s as well, with no behaviour of their own; bindin
 | Category | Items |
 | --- | --- |
 | Base materials | `mxt:spirit_iron_ingot`, `mxt:spirit_iron_nugget`, `mxt:spirit_wood`, `mxt:spirit_wood_core`, `mxt:cinnabar`, `mxt:alchemy_dregs`, `mxt:impurity` |
-| Placeholder carrier | Spirit Ring (`mxt:spirit_ring`). A data pack can give it abilities through the [`mxt:item_abilities` component](../technical/data-components.md) and the shared item ability rules. |
+| Placeholder carrier | Spirit Ring (`mxt:spirit_ring`). A data pack can give it abilities through the [`saturn:item_abilities` component](../technical/data-components.md) and the shared item ability rules. |
 | Identity and records | `mxt:wooden_token`, `mxt:stone_token`, `mxt:blank_talisman` |
 | Fixed props | `mxt:contract_scroll`, `mxt:beast_taming_bell` |
 

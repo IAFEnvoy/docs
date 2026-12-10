@@ -40,6 +40,8 @@ Saturn 是**纯代码库**：没有任何内置定义（JSON）、没有测试�
 | 数据文件目录 | `data/<命名空间>/mxt/<注册表>/<条目>.json` | `data/<命名空间>/saturn/<注册表>/<条目>.json` |
 | lang 键前缀 | `mxt.*` | `saturn.*` |
 | 附件 id | `mxt:resource_holder` / `mxt:ability_holder` | `saturn:*` |
+| 物品技能组件 | `mxt:item_abilities`、`mxt:storage` | `saturn:item_abilities`、`saturn:storage`。旧物品通过 MiXianTu 的别名加载，之后以 Saturn 的 ID 保存。 |
+| 添加技能动作 | `mxt:add_ability` | `saturn:add_ability`。MiXianTu 继续接受旧 ID。 |
 | 界面入口 | `key.mxt.*` / `screen.mxt.*` / `hud.mxt.*`；轮盘的 `key.mxt.wheel*` 与 `wheel.mxt.*` 原样不动 | `key.saturn.*`（只有 `hud_layout`）/ `screen.saturn.*` / `hud.saturn.*` |
 | 上下文扩展键 | `mxt:origin` | `saturn:origin` |
 | HUD 布局文件 | `config/<modid>/mxt-hud.json` | `config/saturn/hud.json` |
@@ -84,7 +86,6 @@ Saturn 是**纯代码库**：没有任何内置定义（JSON）、没有测试�
 | 灵气相关 | `data/aura/*`、`AuraClientState`、内容缓存 | D2 决定 aura 不进前置 |
 | 内容值类型 | `data/cultivation|item|quality|progression/*` | 世界观定义 |
 | 资源运行时的一半 | `ResourceContainerEntry` / `ResourceRegenStage` / `ResourceUseService` / `VesselPour*` | 依赖物品组件、修炼方式、灵液容器 |
-| 物品宿主组件 | `mxt:storage` | Saturn 没有物品侧存储 |
 
 ### 2.3 改写（形状变了）
 

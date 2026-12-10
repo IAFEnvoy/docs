@@ -44,8 +44,10 @@ description: 物品数据组件的字段、读写职责与定义解析优先级�
 | `mxt:item_aura` | `{ "per_item": 数值 }` | 保存普通燃料每件剩余的灵气。 |
 | `mxt:spirit_storage` | `amounts`，可选 `per_item` | 按灵气 ID 保存有限非负数值。灵石存量必须标记 `per_item: true`，否则按空处理。符箓和法器按各自规则读取。全新灵石视为满，未灌注的符箓视为空。空表表示已耗空。 |
 | `mxt:artifact_state` | `ArtifactStateComponent`（可选 `owner_uuid`、`owner_name`、`nourishment`） | 保存法器归属与温养度。UUID 用于归属校验，名称由认主者写入，仅用于显示。法器身份由物品定义解析，灵气存量由 `mxt:spirit_storage` 保存。 |
-| `mxt:item_abilities` | `ItemAbilitiesComponent`（`abilities`） | 装备或激活期间**额外**授予的技能 id 列表，与定义声明的并集。行为 `mxt:add_ability` 是它的专用生产者（已写过的一条不写第二遍、原有条目一律保留）。 |
-| `mxt:storage` | `DataStorageHolder` | 技能运行期状态的宿主（冷却、充能、开关、计时、锁目标）。一对 `(技能 id, 状态种类)` 地址对应一格，同一种类的第二个值会**替换**而不是并列。值本身是可变的，由内容侧或物品宿主整份写入。 |
+| `saturn:item_abilities` | `{"abilities": ["example:focus"]}` | 物品堆授予的技能 ID，与法器定义声明的技能合并。`saturn:add_ability` 会添加新条目并保留已有条目。 |
+| `saturn:storage` | 由 `{"id": "example:storage", "value": {...}}` 条目组成的数组 | 保存这堆物品上的技能状态。每对技能 ID 和状态种类对应一个位置，例如 `mxt:storage` 储物技能的箱子内容。 |
+
+使用旧组件 ID `mxt:item_abilities` 或 `mxt:storage` 的物品可以继续读取，重新保存时会写入 Saturn 的 ID。
 
 ### 诅咒 {#诅咒}
 

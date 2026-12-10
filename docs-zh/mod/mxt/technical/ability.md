@@ -63,7 +63,7 @@ description: 一次施放要过哪些校验、按键型与直接施放的区别�
 
 默认的 `mxt:active_state` 不在这六种里：它记的是 `condition` 上一次求值的结果，是运行期比对生效边沿用的，内容碰不到它。要读开关用 `mxt:toggle`。
 
-`mxt:container` 也不在这六种里：它住在物品组件 `mxt:storage` 上，归 `mxt:storage` 技能类型一个人用，只有运行期维护它。
+`mxt:container` 也不在这六种里：它住在物品组件 `saturn:storage` 上，归 `mxt:storage` 技能类型一个人用，只有运行期维护它。
 
 ## 冷却 {#冷却}
 

@@ -95,11 +95,11 @@ description: "给一件物品挂一条储物技能：格数如何算、箱子存
 
 任何一条不成立，这次按下被拒绝。
 
-箱子的内容存在物品的组件 `mxt:storage` 上。物品提示框会报一行「已用 / 总格数」，跟着箱子里的东西变。
+箱子的内容存在物品的组件 `saturn:storage` 上。物品提示框会报一行「已用 / 总格数」，跟着箱子里的东西变。
 
 ## 第 4 步 —— 预填箱子内容 {#第-4-步-——-预填箱子内容}
 
-组件 `mxt:storage` 的值是一个**数组**，每条记录是一只箱子：
+组件 `saturn:storage` 的值是一个**数组**，每条记录是一只箱子：
 
 ```json
 [
@@ -122,7 +122,7 @@ description: "给一件物品挂一条储物技能：格数如何算、箱子存
 数据包侧唯一能「预填」的办法就是原版组件语法：
 
 ```text
-/give @s minecraft:diamond_sword[mxt:storage=[{"id":"example:blade_storage","value":{"type":"mxt:container","contents":[{"id":"minecraft:stone","count":3}]}}]]
+/give @s minecraft:diamond_sword[saturn:storage=[{"id":"example:blade_storage","value":{"type":"mxt:container","contents":[{"id":"minecraft:stone","count":3}]}}]]
 ```
 
 配方产物、战利品函数也能这么写。**没有任何数据包行为或条件能把这只箱子读回来**：放进取出只能在打开的窗口里点。该系统就是这样分工的——数据包负责预填，玩家在窗口里收发。
@@ -146,7 +146,7 @@ description: "给一件物品挂一条储物技能：格数如何算、箱子存
 | 技能不在名册上，按下去被拒绝，提示是 `NOT_GRANTED` 一类 | 物品没有可用的用途，也没有任何来源授予这条技能。承载物拿在手上或放进 Curios 槽时才会被授予。 |
 | 按下去被拒绝，提示框里连「已用 / 总格数」那一行都没有 | `slots` 求值 `≤ 0`。求值先向下取整，负数按 `0` 算。 |
 | 写 `"slots": 60`，装出来只有 54 格 | 正常。行数最多 6，容量也就最多 54 格。**不报错**。 |
-| 物品上的 `mxt:storage` 解码被直接拒绝 | 组件里两条记录的 `id` 与类型都相同。一个 `id` 就是一只箱子，写两遍不是「后者覆盖前者」。 |
+| 物品上的 `saturn:storage` 解码被直接拒绝 | 组件里两条记录的 `id` 与类型都相同。一个 `id` 就是一只箱子，写两遍不是「后者覆盖前者」。 |
 | 一放东西就报整包编码失败 | `contents` 里写了 `minecraft:air`。空的那一格只能写空堆。 |
 | 用 `mxt:modify_ability_storage` 写 `{"type":"mxt:container"}`，箱子里什么也没多 | 那个行为写的是实体身上的状态，窗口读的是物品堆上的组件，两者之间没有桥。**不报错，也没有效果**。 |
 | 储物技能里写 `storage_slots`、`components` 这类键毫无作用 | 没有这些键，未知键被静默忽略。**不报错**。 |

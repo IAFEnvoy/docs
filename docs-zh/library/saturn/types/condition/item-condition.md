@@ -326,6 +326,14 @@ sidebar_position: 4
 
 </details>
 
+### `saturn:item_abilities` {#saturnitem_abilities}
+
+物品堆的 `saturn:item_abilities` 组件和已接入的技能来源中，只要有一条技能匹配，条件就通过。必填字段 `abilities` 可填技能 ID、`#标签`，或由两者组成的非空数组。
+
+```json
+{"type":"saturn:item_abilities","abilities":["example:sword_focus"]}
+```
+
 ### `saturn:item_matcher` {#saturnitem_matcher}
 
 按多个物品匹配条目检查物品堆。

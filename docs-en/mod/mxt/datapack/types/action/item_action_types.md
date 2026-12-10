@@ -62,7 +62,7 @@ The [Datapack Visual Editor](https://datapack.mcdev.tech/) shows the field list 
 | `mxt:remove_enchantment` | `enchantment?`, `level?`, `reset_repair_cost?` | Removes or lowers enchantments on the stack and can reset its repair cost. |
 | `mxt:add_enchantment` | `enchantments`, `override?` | Adds or upgrades enchantments on the stack. |
 | `mxt:merge_components` | `components` | Merges a vanilla data component patch into the stack. |
-| `mxt:add_ability` | `abilities` | Merges abilities into the stack's `mxt:item_abilities` data component: an entry that is already written is not written a second time, and the entries already in the component are all kept. It is that component's **dedicated producer**. |
+| `saturn:add_ability` | `abilities` | Merges abilities into the stack's `saturn:item_abilities` data component: an entry that is already written is not written a second time, and the entries already in the component are all kept. It is that component's **dedicated producer**. |
 
 ### `mxt:charge_artifact` {#mxt-charge-artifact}
 
@@ -86,18 +86,20 @@ The ceiling is taken first from the `spirit_capacity` the `artifact` matching th
 
 This action needs a server and a holder, and returns immediately without a holder. For every point really taken, nurture rises by "the amount taken ÷ this time's effective ceiling", and it only ever goes up.
 
-### `mxt:add_ability` {#mxt-add-ability}
+### `saturn:add_ability` {#mxt-add-ability}
 
-Merges abilities into the stack's `mxt:item_abilities` data component.
+Existing packs can still use `mxt:add_ability`. See [Saturn's item action reference](../../../../../library/saturn/types/action/item-action.md#saturnadd_ability).
+
+Merges abilities into the stack's `saturn:item_abilities` data component.
 
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |
 | `abilities` | List of ability ids | **required** | The abilities to write into the component; no `#tag`. |
 
 ```json
-"claim_action": { "type": "mxt:add_ability", "abilities": ["example:sword_focus"] }
+"claim_action": { "type": "saturn:add_ability", "abilities": ["example:sword_focus"] }
 ```
 
 An entry that is already written is not written a second time, and the entries already in the component are all kept. An empty stack, or an empty `abilities` list, does nothing.
 
-Besides the definition's own `abilities`, an item can carry abilities through the `mxt:item_abilities` data component (`{"abilities": ["example:foo"]}`): what the runtime reads is the **union of what the definition declares and what the component writes**, so two stacks claimed by one artifact definition can carry different abilities. The component stores **ability ids only** and takes no tags (tags are expanded on the definition's side, in its `abilities`), so every id written has to resolve in the ability registry, and entries that do not resolve are dropped. This action writes ids and reads the current registry, so a newly written id only takes effect at the point where the item is next read by the runtime.
+Besides the definition's own `abilities`, an item can carry abilities through the `saturn:item_abilities` data component (`{"abilities": ["example:foo"]}`): what the runtime reads is the **union of what the definition declares and what the component writes**, so two stacks claimed by one artifact definition can carry different abilities. The component stores **ability ids only** and takes no tags (tags are expanded on the definition's side, in its `abilities`), so every id written has to resolve in the ability registry, and entries that do not resolve are dropped. This action writes ids and reads the current registry, so a newly written id only takes effect at the point where the item is next read by the runtime.

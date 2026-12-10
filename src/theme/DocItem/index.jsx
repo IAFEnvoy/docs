@@ -14,6 +14,7 @@ const styles = {
   'mod/system': () => import('./styles/system.css'),
   'mod/mxt': () => import('./styles/mxt.css'),
   'mod/psychic': () => import('./styles/mxt.css'),
+  'mod/sect': () => import('./styles/mxt.css'),
 };
 
 export default function DirectoryDocItem(props) {

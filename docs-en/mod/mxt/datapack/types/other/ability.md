@@ -149,7 +149,7 @@ How the slot count settles: `floor(value)` → clamped to the 32-bit integer ran
 
 Failure reasons on a press: not a server-side player = `UNAVAILABLE`, nothing carried in hand = `NO_CARRIER`, not the owner = `NOT_OWNED`.
 
-The contents live in the item component `mxt:storage`, as one record under this ability's own id. Two storage abilities on one carrier keep two separate boxes.
+The contents live in the item component `saturn:storage`, as one record under this ability's own id. Two storage abilities on one carrier keep two separate boxes.
 
 It spends no charge either.
 

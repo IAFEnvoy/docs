@@ -599,6 +599,18 @@ sidebar_position: 1
 
 </details>
 
+### `saturn:has_equipped_item` {#saturnhas_equipped_item}
+
+存在满足 `item_condition` 的非空装备时通过。省略该字段后，选中槽位里的任意非空装备都能通过。可选的 `slots` 数组接受 `mainhand` 等原版装备槽位名，或其他模组提供的带命名空间槽位名。省略或传入空数组会检查全部原版和扩展装备。未知槽位会被跳过。
+
+```json
+{
+  "type":"saturn:has_equipped_item",
+  "slots":["mainhand","offhand"],
+  "item_condition":{"type":"saturn:item_id","item":"minecraft:iron_sword"}
+}
+```
+
 ### `saturn:equipped_item` {#saturnequipped_item}
 
 检查指定装备槽的物品是否满足物品条件。

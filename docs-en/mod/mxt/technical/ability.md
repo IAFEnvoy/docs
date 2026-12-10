@@ -63,7 +63,7 @@ Content **can** write these six kinds, but only into a host that declared them. 
 
 The default `mxt:active_state` is not one of the six: it records the result of the last `condition` evaluation and is what the runtime compares to catch the edge where an ability starts or stops counting as in effect, so content cannot reach it. To read a switch, use `mxt:toggle`.
 
-`mxt:container` is not one of the six either: it lives in the item component `mxt:storage`, belongs to the `mxt:storage` ability type alone, and only the runtime maintains it.
+`mxt:container` is not one of the six either: it lives in the item component `saturn:storage`, belongs to the `mxt:storage` ability type alone, and only the runtime maintains it.
 
 ## Cooldown {#cooldown}
 

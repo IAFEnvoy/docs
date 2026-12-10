@@ -169,7 +169,9 @@ It follows the same resolution order as the quality gate and the tooltip (**thre
 
 `min_quality` compares positions on **the chain that tier is on** (the same implementation as upgrading and `/quality chain`) — positions on different chains mean nothing to each other, so **a cross-chain minimum always answers no**. Use it for "at least this tier" instead of maintaining a quality tag that lists every tier above. The same requirement is attached at two more places (the `mxt:quality` matcher entry and the `mxt:quality` ingredient, the latter being how a forging blueprint's `input` asks for a tier); see [Quality · Filtering items by tier](../../json/quality.md#gating).
 
-### `mxt:item_abilities` {#mxt-item-abilities}
+### `saturn:item_abilities` {#mxt-item-abilities}
+
+See [`saturn:item_abilities`](../../../../../library/saturn/types/condition/item-condition.md#saturnitem_abilities) in the Saturn reference. Existing packs can still use `mxt:item_abilities`.
 
 Checks the mxt [abilities](../../../../../library/saturn/data/ability.md) the stack grants.
 
@@ -178,7 +180,7 @@ Checks the mxt [abilities](../../../../../library/saturn/data/ability.md) the st
 | `abilities` | Ability id, `#` tag or array of them | **required** | At least one entry. |
 
 ```json
-{ "type": "mxt:item_abilities", "abilities": ["example:sword_focus"] }
+{ "type": "saturn:item_abilities", "abilities": ["example:sword_focus"] }
 ```
 
-It reads the union the runtime uses: the `abilities` the definition declares plus the ids written in the `mxt:item_abilities` component. An empty list is refused at load.
+It reads the union the runtime uses: the `abilities` the definition declares plus the ids written in the `saturn:item_abilities` component. An empty list is refused at load.

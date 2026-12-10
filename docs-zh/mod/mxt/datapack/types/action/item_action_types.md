@@ -62,7 +62,7 @@ description: 模组注册的全部内置物品行为类型，以及每种类型�
 | `mxt:remove_enchantment` | `enchantment?`、`level?`、`reset_repair_cost?` | 移除或降低该物品堆上的附魔，并可选择重置其修复成本。 |
 | `mxt:add_enchantment` | `enchantments`、`override?` | 给该物品堆添加或升级附魔。 |
 | `mxt:merge_components` | `components` | 把一份原版数据组件补丁合并进该物品堆。 |
-| `mxt:add_ability` | `abilities` | 把技能并进该物品堆的 `mxt:item_abilities` 数据组件：已经写过的一条不会写第二遍，组件里原有的条目一律保留。它是这个组件的**专用生产者**。 |
+| `saturn:add_ability` | `abilities` | 把技能并进该物品堆的 `saturn:item_abilities` 数据组件：已经写过的一条不会写第二遍，组件里原有的条目一律保留。它是这个组件的**专用生产者**。 |
 
 ### `mxt:charge_artifact` {#mxt-charge-artifact}
 
@@ -86,18 +86,20 @@ description: 模组注册的全部内置物品行为类型，以及每种类型�
 
 这条行为需要服务端与一个持有者，没有持有者时直接返回。每真的收下一点，温养度按「收下的量 ÷ 本次有效上限」上涨，只升不降。
 
-### `mxt:add_ability` {#mxt-add-ability}
+### `saturn:add_ability` {#mxt-add-ability}
 
-把技能并进该物品堆的 `mxt:item_abilities` 数据组件。
+旧数据包里的 `mxt:add_ability` 仍然可用。参见 [Saturn 物品动作](../../../../../library/saturn/types/action/item-action.md#saturnadd_ability)。
+
+把技能并进该物品堆的 `saturn:item_abilities` 数据组件。
 
 | 字段 | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
 | `abilities` | 技能 id 的列表 | **必填** | 要写进组件的技能；不接受 `#标签`。 |
 
 ```json
-"claim_action": { "type": "mxt:add_ability", "abilities": ["example:sword_focus"] }
+"claim_action": { "type": "saturn:add_ability", "abilities": ["example:sword_focus"] }
 ```
 
 已经写过的一条不会写第二遍，组件里原有的条目一律保留。物品堆为空、或 `abilities` 为空列表时什么都不做。
 
-除了定义里的 `abilities`，一件物品还能靠数据组件 `mxt:item_abilities`（`{"abilities": ["example:foo"]}`）自带技能：运行时读的是**定义声明的与组件写的并集**，所以同一件法器定义认领的两堆物品可以带不一样的技能。组件里只存**技能 id**，不收标签（标签在定义那一侧的 `abilities` 里展开），所以写下的每个 id 都要能在技能注册表里解析出来，解析不出来的条目会被丢掉。这条行为写入的是 id，读的是当前注册表，因此新写下的 id 要在物品重新被运行时读到那一步才生效。
+除了定义里的 `abilities`，一件物品还能靠数据组件 `saturn:item_abilities`（`{"abilities": ["example:foo"]}`）自带技能：运行时读的是**定义声明的与组件写的并集**，所以同一件法器定义认领的两堆物品可以带不一样的技能。组件里只存**技能 id**，不收标签（标签在定义那一侧的 `abilities` 里展开），所以写下的每个 id 都要能在技能注册表里解析出来，解析不出来的条目会被丢掉。这条行为写入的是 id，读的是当前注册表，因此新写下的 id 要在物品重新被运行时读到那一步才生效。

@@ -84,11 +84,11 @@ description: item_matcher_entry_type 的七个条目，各自的字段与匹配�
 
 `element` 与 `element_tags` 两边都写元素注册表的引用（条目或 `#` 标签），并**双向**展开成元素集合再取交集——草写的是「火灵草」、检查的是 `#warm_elements` 也能匹配，反过来亦然，所以标签写在哪一边都不影响结果。`material` 仍是普通标识符。标签是草的属性而不是物品的属性，所以内容可以写「任意火属性灵草」而不必知道之后有哪些物品被绑到那条草上。灵植注册表只在服务器运行时存在，因此在客户端该条目直接报告不匹配。
 
-实体条件里可以套在 `mxt:item_matcher` 中使用（它的 `items` 就是一个 `ItemMatcher`），例如用 `mxt:has_equipped_item` 判断「手上拿着火属性灵草」：
+实体条件里可以套在 `mxt:item_matcher` 中使用（它的 `items` 就是一个 `ItemMatcher`），例如用 `saturn:has_equipped_item` 判断「手上拿着火属性灵草」：
 
 ```json
 {
-  "type": "mxt:has_equipped_item",
+  "type": "saturn:has_equipped_item",
   "item_condition": {
     "type": "mxt:item_matcher",
     "items": [

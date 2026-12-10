@@ -33,6 +33,8 @@
 
 `reincarnation.webp` 使用转生项目根目录的 `logo.webp`，等比例缩小为 64 × 64 px。
 
+`sect.webp` 使用 Sect 随附的模组图标，等比例缩小到最长边 64 px。[原图](https://github.com/IAFEnvoy/Sect-Structure/blob/master/src/main/resources/logo.png)
+
 `carpet-neoforge.webp` 使用 Carpet (NeoForge) 随附的模组图标，等比例缩小为 64 × 64 px。[原图](https://github.com/IAFEnvoy/Carpet-NeoForge/blob/master/src/main/resources/assets/carpet/icon.png)
 
 图片随各原项目保留版权，不因存入本站而改用代码许可证。更新时从来源重新获取，并等比例缩小到最长边 64 px；不要放大已有小图。

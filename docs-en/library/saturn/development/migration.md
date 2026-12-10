@@ -40,6 +40,8 @@ Saturn is a **pure code library**: no built-in definitions (JSON) and no test pa
 | Data file directory | `data/<namespace>/mxt/<registry>/<entry>.json` | `data/<namespace>/saturn/<registry>/<entry>.json` |
 | lang key prefix | `mxt.*` | `saturn.*` |
 | Attachment ids | `mxt:resource_holder` / `mxt:ability_holder` | `saturn:*` |
+| Item ability components | `mxt:item_abilities`, `mxt:storage` | `saturn:item_abilities`, `saturn:storage`. MiXianTu aliases load existing items and subsequent saves use the Saturn IDs. |
+| Add-ability action | `mxt:add_ability` | `saturn:add_ability`. MiXianTu accepts the legacy ID. |
 | UI entry points | `key.mxt.*` / `screen.mxt.*` / `hud.mxt.*`; the wheel's `key.mxt.wheel*` and `wheel.mxt.*` are left untouched | `key.saturn.*` (`hud_layout` only) / `screen.saturn.*` / `hud.saturn.*` |
 | Context extension key | `mxt:origin` | `saturn:origin` |
 | HUD layout file | `config/<modid>/mxt-hud.json` | `config/saturn/hud.json` |
@@ -84,7 +86,6 @@ Saturn is a **pure code library**: no built-in definitions (JSON) and no test pa
 | Aura-related | `data/aura/*`, `AuraClientState`, content caches | D2 decided that aura does not go into the library |
 | Content value types | `data/cultivation|item|quality|progression/*` | Worldview definitions |
 | Half of the resource runtime | `ResourceContainerEntry` / `ResourceRegenStage` / `ResourceUseService` / `VesselPour*` | Depends on item components, cultivation methods and spiritual liquid vessels |
-| Item host component | `mxt:storage` | Saturn has no item-side storage |
 
 ### 2.3 Rewritten (shape changed)
 

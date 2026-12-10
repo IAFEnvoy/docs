@@ -49,7 +49,7 @@ MiXianTu 不为每个玩法预设具体数值，但提供少量通用承载物�
 | 分类 | 物品 |
 | --- | --- |
 | 基础材料 | `mxt:spirit_iron_ingot`、`mxt:spirit_iron_nugget`、`mxt:spirit_wood`、`mxt:spirit_wood_core`、`mxt:cinnabar`、`mxt:alchemy_dregs`、`mxt:impurity` |
-| 占位载体 | 灵戒（`mxt:spirit_ring`），由数据包提供 [`mxt:item_abilities` 技能组件](../technical/data-components.md)后，可按通用物品技能规则使用。 |
+| 占位载体 | 灵戒（`mxt:spirit_ring`），由数据包提供 [`saturn:item_abilities` 技能组件](../technical/data-components.md)后，可按通用物品技能规则使用。 |
 | 身份与记录 | `mxt:wooden_token`、`mxt:stone_token`、`mxt:blank_talisman` |
 | 固定道具 | `mxt:contract_scroll`、`mxt:beast_taming_bell` |
 

@@ -95,11 +95,11 @@ Three things are checked before it opens:
 
 Any one of them failing refuses the press.
 
-The contents live in the item's `mxt:storage` component. The item tooltip reports a "used / total slots" line that follows what is inside.
+The contents live in the item's `saturn:storage` component. The item tooltip reports a "used / total slots" line that follows what is inside.
 
 ## Step 4 — Pre-filling the Contents {#step-4-—-pre-filling-the-contents}
 
-The value of the `mxt:storage` component is an **array**, and each record is one box:
+The value of the `saturn:storage` component is an **array**, and each record is one box:
 
 ```json
 [
@@ -122,7 +122,7 @@ The value of the `mxt:storage` component is an **array**, and each record is one
 The only way a data pack can pre-fill a box is the vanilla component syntax:
 
 ```text
-/give @s minecraft:diamond_sword[mxt:storage=[{"id":"example:blade_storage","value":{"type":"mxt:container","contents":[{"id":"minecraft:stone","count":3}]}}]]
+/give @s minecraft:diamond_sword[saturn:storage=[{"id":"example:blade_storage","value":{"type":"mxt:container","contents":[{"id":"minecraft:stone","count":3}]}}]]
 ```
 
 Recipe outputs and loot functions can write it the same way. **No data pack action or condition can read that box back**: putting in and taking out happen only by clicking in the open window. That is the split this system is built on — the data pack pre-fills, the player moves things in the window.
@@ -146,7 +146,7 @@ Abilities and artifacts are definitions in data pack registries, so load the wor
 | The ability is not on the roster and the press is refused, with a `NOT_GRANTED`-style message | The item has no usable purpose of its own and nothing grants the ability. It is granted only while the carrier is in a hand or a Curios slot. |
 | The press is refused, and the tooltip does not even show a "used / total slots" line | `slots` evaluated to `0` or less. The value is floored first, and a negative counts as `0`. |
 | `"slots": 60` only produces 54 slots | Expected. Rows are capped at six, so the capacity is capped at 54 slots. **No error.** |
-| The `mxt:storage` component is refused at decode time | Two records inside it carry the same `id` and the same type. One `id` is one box; writing it twice is not "the last one wins". |
+| The `saturn:storage` component is refused at decode time | Two records inside it carry the same `id` and the same type. One `id` is one box; writing it twice is not "the last one wins". |
 | Storing anything makes the whole packet fail to encode | A `contents` entry is `minecraft:air`. An empty cell is an empty stack, nothing else. |
 | `mxt:modify_ability_storage` with `{"type":"mxt:container"}` puts nothing into the box | That action writes state on the entity, while the window reads the component on the item stack. There is no bridge between the two. **No error, no effect.** |
 | Keys such as `storage_slots` or `components` on a storage ability do nothing | There are no such keys; an unknown key is silently ignored. **No error.** |

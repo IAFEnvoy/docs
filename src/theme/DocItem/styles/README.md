@@ -11,6 +11,7 @@
 | `mod/system` | `system.css` | ApricityUI t08-arwes，不透明深色青色边框 |
 | `mod/mxt` | `mxt.css` | 松烟 / Songyan，宣纸木签与暖墨深色，与 AUI 界面保持一致 |
 | `mod/psychic` | `mxt.css` | 万物通灵与觅仙途共用松烟文档主题 |
+| `mod/sect` | `mxt.css` | Sect 灵域文档共用松烟主题 |
 
 主题来自 `E:\Website\Theme\iron-oath` 和 `E:\Website\Theme\t01-ore`，适配 Docusaurus 的 `--ifm-*` 变量及正文、导航、侧栏、卡片、提示、表格和代码块；不直接加载测试台或示例页面的样式。Ore 在站点的两种模式下均保留原有深色配色，不修改用户保存的全站深浅偏好。
 
@@ -20,7 +21,7 @@ System 参考 AUI 的 `common/src/main/resources/assets/apricityui/apricity/apri
 
 ## 添加样式
 
-`mxt.css` 将松烟主题适配为 Docusaurus 组件，使用宣纸底色、宋体标题、木色控件、小方角与朱砂选中标记，深色模式采用暖墨褐色。文档主题规则同时匹配 `html.dir-mod-mxt` 和 `html.dir-mod-psychic`，深浅色跟随本站 `data-theme`。觅仙途编辑器的独立布局规则限定在 `html.dir-mod-mxt` 下，编辑器组件样式位于 `src/components/mxt-tools/tools.css`。
+`mxt.css` 将松烟主题适配为 Docusaurus 组件，使用宣纸底色、宋体标题、木色控件、小方角与朱砂选中标记，深色模式采用暖墨褐色。文档主题规则匹配 `html.dir-mod-mxt`、`html.dir-mod-psychic` 和 `html.dir-mod-sect`，深浅色跟随本站 `data-theme`。觅仙途编辑器的独立布局规则限定在 `html.dir-mod-mxt` 下，编辑器组件样式位于 `src/components/mxt-tools/tools.css`。
 
 1. 在此目录创建项目 CSS，例如 `ice-and-fire-ce.css`。
 2. 在 `src/theme/DocItem/index.jsx` 的 `styles` 中注册文档 ID 前两段对应的加载函数：

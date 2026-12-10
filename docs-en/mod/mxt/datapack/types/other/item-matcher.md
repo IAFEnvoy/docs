@@ -84,11 +84,11 @@ Matches an item that is a [spirit herb](../../json/spirit_herb.md) whose `elemen
 
 `element` and `element_tags` are both written against the element registry (an entry or a `#tag`) and are expanded into element sets on **both** sides before the intersection is taken, so a herb aligned with fire matches a query for `#warm_elements` and the other way round; which side the tag is written on does not affect the result. `material` stays a plain identifier. The tags are a property of the herb rather than of the item, so content can say "any fire-aligned spirit herb" without knowing which items a later pack binds to that herb. The herb registry only exists while a server runs, so on the client the entry reports no match.
 
-It can be nested inside `mxt:item_matcher` in an entity condition (its `items` is an `ItemMatcher`), for example with `mxt:has_equipped_item` to test "holding a fire-aligned spirit herb":
+It can be nested inside `mxt:item_matcher` in an entity condition (its `items` is an `ItemMatcher`), for example with `saturn:has_equipped_item` to test "holding a fire-aligned spirit herb":
 
 ```json
 {
-  "type": "mxt:has_equipped_item",
+  "type": "saturn:has_equipped_item",
   "item_condition": {
     "type": "mxt:item_matcher",
     "items": [

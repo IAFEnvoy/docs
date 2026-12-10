@@ -7,6 +7,22 @@ Operates on the item stack and its holder from the context. It is not an item de
 
 ## Types
 
+### `saturn:add_ability` {#saturnadd_ability}
+
+Grants abilities on the target stack through its `saturn:item_abilities` component. Existing entries are preserved and duplicate abilities are added only once. An empty list leaves the stack as it is.
+
+| Field | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `type` | Resource ID | yes | — | `saturn:add_ability` |
+| `abilities` | Array of ability IDs | yes | — | Entries in the `saturn:ability` registry. |
+
+```json
+{
+  "type": "saturn:add_ability",
+  "abilities": ["example:sword_focus"]
+}
+```
+
 ### `saturn:add_enchantment` {#saturnadd_enchantment}
 
 Adds or overrides enchantment levels on the item according to a map.

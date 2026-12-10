@@ -169,7 +169,9 @@ description: 模组注册的所有内置物品条件类型，以及每种类型�
 
 `min_quality` 按**该档位所在的该链**比位置（与升级、`/quality chain` 同一份实现）——不同链的序号没有可比性，所以**跨链一律返回 `false`**。要"至少某档"就用它，不必再维护一条把高档位列进去的品质标签。同一份要求还挂在另外两个口子上（匹配器条目 `mxt:quality`、自定义材料 `mxt:quality`——后者也是锻造蓝图 `input` 里"材料至少某档"的写法），见[品质 · 按档位筛物品](../../json/quality.md#gating)。
 
-### `mxt:item_abilities` {#mxt-item-abilities}
+### `saturn:item_abilities` {#mxt-item-abilities}
+
+通用条件参见 Saturn 的 [`saturn:item_abilities`](../../../../../library/saturn/types/condition/item-condition.md#saturnitem_abilities)。旧数据包里的 `mxt:item_abilities` 仍然可用。
 
 检查物品堆授予的 mxt [技能](../../../../../library/saturn/data/ability.md)。
 
@@ -178,7 +180,7 @@ description: 模组注册的所有内置物品条件类型，以及每种类型�
 | `abilities` | 技能 id、`#标签` 或它们的数组 | **必填** | 至少一项。 |
 
 ```json
-{ "type": "mxt:item_abilities", "abilities": ["example:sword_focus"] }
+{ "type": "saturn:item_abilities", "abilities": ["example:sword_focus"] }
 ```
 
-读的是运行时用的那份并集：定义声明的 `abilities` 加上 `mxt:item_abilities` 组件写下的 id。空表在加载期被拒。
+读的是运行时用的那份并集：定义声明的 `abilities` 加上 `saturn:item_abilities` 组件写下的 id。空表在加载期被拒。

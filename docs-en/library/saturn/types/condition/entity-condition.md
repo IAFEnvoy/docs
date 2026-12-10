@@ -598,6 +598,18 @@ Checks whether the entity is of the given type.
 
 </details>
 
+### `saturn:has_equipped_item` {#saturnhas_equipped_item}
+
+Passes if a nonempty equipment stack satisfies `item_condition`. When omitted, any nonempty stack in the selected slots passes. The optional `slots` array accepts vanilla equipment names such as `mainhand` and namespaced slots supplied by other mods. An omitted or empty array checks all vanilla and provider equipment. Unknown slots are skipped.
+
+```json
+{
+  "type":"saturn:has_equipped_item",
+  "slots":["mainhand","offhand"],
+  "item_condition":{"type":"saturn:item_id","item":"minecraft:iron_sword"}
+}
+```
+
 ### `saturn:equipped_item` {#saturnequipped_item}
 
 Checks whether the item in the given equipment slot satisfies an item condition.

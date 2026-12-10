@@ -148,7 +148,7 @@ hide_table_of_contents: true
 
 按下的失败原因：不是服务端玩家＝ `UNAVAILABLE`，手上没有承载物＝ `NO_CARRIER`，不是主人＝ `NOT_OWNED`。
 
-内容住在物品组件 `mxt:storage` 上，按这条技能自己的 id 记一条记录。同一个载体上的两条储物技能各有各的箱子。
+内容住在物品组件 `saturn:storage` 上，按这条技能自己的 id 记一条记录。同一个载体上的两条储物技能各有各的箱子。
 
 它同样不扣充能。
 

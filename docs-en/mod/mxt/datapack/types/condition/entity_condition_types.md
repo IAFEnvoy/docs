@@ -310,17 +310,19 @@ Compares the pill toxicity accumulated on the entity.
 
 Same shape as `mxt:health`. An entity that has never taken a pill reads `0` and does not gain an empty record for it. What raises toxicity, where the threshold sits and what is left after an overdose are on [pill](../../json/pill.md); to write the number directly, use `mxt:modify_pill_toxicity`.
 
-### `mxt:has_equipped_item` {#mxt-has-equipped-item}
+### `saturn:has_equipped_item` {#mxt-has-equipped-item}
+
+See [`saturn:has_equipped_item`](../../../../../library/saturn/types/condition/entity-condition.md#saturnhas_equipped_item) in the Saturn reference. Existing packs can still use `mxt:has_equipped_item`.
 
 Passes when a stack the entity wears or holds satisfies an [item condition](./item_condition_types.md).
 
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |
 | `item_condition?` | [Item condition](./item_condition_types.md) | No condition | The condition to test against every stack. |
-| `slots?` | Slot name or array | Every vanilla slot and every Curios slot | Restricts which slots are checked. |
+| `slots?` | Array of slot names | Every vanilla slot and every Curios slot | Restricts which slots are checked. |
 
 ```json
-{"type": "mxt:has_equipped_item", "item_condition": {"type": "mxt:item_tag", "tag": "#example:swords"}}
+{"type": "saturn:has_equipped_item", "item_condition": {"type": "mxt:item_tag", "tag": "#example:swords"}}
 ```
 
 This is the natural way to bind a passive `mxt:modifier` to gear. `slots` takes vanilla equipment slot names (`mainhand`, `offhand`, `head`, `chest`, `legs`, `feet`, `body`) or Curios slots with a `curios:` prefix (`curios:back_weapon`); leave it out and every vanilla slot and every Curios slot is asked. A name that matches nothing never passes.

@@ -208,6 +208,8 @@ This trigger can also be used directly in a `TriggerSubscription` or a triggered
 
 **Hooks**: register each provider with its own mod id through `api.AbilityHooks.register(ownerId, hooks)`. Reusing an id replaces only that provider; null removes only that provider. Damage multipliers multiply, every permission check must pass, all commit callbacks run in registration order, ability lists are deduplicated, and equipment is combined by stack identity. The legacy `set(...)` updates a separate compatibility slot without replacing named providers; new integrations use `register`.
 
+**Item abilities.** The `saturn:item_abilities` component accepts `{"abilities":["example:ability"]}`. [`saturn:add_ability`](../types/action/item-action.md#saturnadd_ability) adds grants to the stack. Equipment and wheel queries combine these grants with the contributions from `AbilityHooks.itemAbilities` and remove duplicates. Use `ItemStorageService.get/set` to access `saturn:storage`, addressed by the ability and state kind on that stack.
+
 **Events** (`event`): `AbilityUseEvent.Pre/Post`, `AbilityTriggeredEvent`, `ResourceConsumeEvent.Pre/Post`, `CollectAbilityGrantsEvent`, `CollectPassiveAttributesEvent`, `CollectTickStagesEvent`, `TriggerRehydrateEvent`. Content events (cultivation, curses, pills, formations, secret realms…) are not in Saturn.
 
 **Sources and tick order**: `runtime.Sources` defines generic factories and open `Grant` / `Declaration` categories; consumers own their gameplay categories. The collection event accepts any source id. Declaring an id gives the collector ownership of its entire grant set; withdrawing it revokes that set, and ownership is saved with the attachment. Independent grants must use different ids. Reconciliation adds new sources before removing old ones to preserve still-granted ability state; legacy `saturn:grant/...` sources remain managed. `EQUIPPED` identifies additional equipment. `runtime.EntityTickStages` contains only library stages (`RESOURCES` / `TRIGGERS` / `ATTRIBUTES` / `EQUIPMENT` / `ABILITIES` / `CASTS` / `CHANNEL`); consumers contribute their own order values through `CollectTickStagesEvent`.
@@ -244,13 +246,13 @@ public MyMod(IEventBus bus) {
 ```
 
 - `api/AliasManager`: `Optional<Identifier> alias(String namespace, Identifier id)`, returning an old id of some built-in entry, or empty if the namespace was never used that way; `AliasManager.SAME_PATH` puts the same path into the content side's namespace.
-- `registry/SaturnAliases`: `set(manager)` / `add(namespace)`. Inside a **`RegisterEvent` at `EventPriority.LOWEST`**, it walks every entry of the built-in registrars plus the 2 vanilla loot registrars and **registers the same value once more** under the old id — by then each registrar's own entries are registered, the holders are bound, and the registry is not yet frozen.
-- Why the wrapper layer: the registry throws `Adding duplicate value` for "the same object hanging under two ids" (`MappedRegistry` checks for duplicates with an `IdentityHashMap`). So `MapCodec` is rebuilt as an equivalent instance with `xmap(identity, identity)`, `Function` delegates through `SimpleFunction`, and `FormulaVariable` and `ResourceBarContext` delegate through record-style wrappers.
+- `registry/SaturnAliases` provides `set(manager)` and `add(namespace)`. Its lowest-priority `RegisterEvent` handler sets up compatibility IDs for built-in types, loot entries, and item components.
+- Built-in types and loot entries register equivalent delegates for old IDs. Map codecs use an identity mapping and resource bar contexts delegate to the original.
 - Skipped: old ids the registry already occupies (still used by the content side itself), `saturn`'s own namespace, and attachments — an attachment id lives on the entity, so a second id would become a second attachment rather than a rename.
 - `player_view_field` does not get aliases either: field IDs correspond to saved facts, and a second record would collect twice, so it must not be used as a rename mechanism.
 - Timing: `add` must be called in the mod constructor; adding it after setup logs one warn and is ignored.
 - **Formula functions and formula variables do not take part in aliasing**: both are resolved by name (functions by `getName`, variables by `names` / `prefixes`), so a second id adds no lookup path and would only make the same name appear twice in the registry, while the formula index throws on duplicate names. Old data writing `mxt:round` or `mxt:caster_` never went through a registry id in the first place, so no alias is needed.
-- Difference from NeoForge's `DeferredRegister.addAlias`: that one only records the alias in `IRegistryExtension` and syncs it with the registry snapshot, and in the current version vanilla lookups (`Registry#get` / `byNameCodec`) do not go through `resolve`; what actually makes old ids resolvable is the second registration here.
+- Item data components use NeoForge registry aliases. Calling `SaturnAliases.add("mxt")` lets old stacks load `mxt:item_abilities` and `mxt:storage` as the canonical Saturn components. Saving the stack writes the Saturn IDs. The old action `mxt:add_ability` also resolves.
 
 ## 4. What Saturn Does Not Do Yet (Dependents Must Not Treat These as Existing Capabilities)
 
@@ -261,7 +263,7 @@ public MyMod(IEventBus bus) {
 | Script bindings for triggers | The `js` trigger type is in Saturn, but the binding that hooks subscriptions/publishing into scripts is on the content side. |
 | Aura / pool / bank | Not in Saturn; `Cost` + `CostTarget` + `CostContext.with(...)` is your channel. |
 | Quality | Neither the `quality` matcher entry nor `QualityRequirement` is in Saturn. |
-| Item-side storage | `DataStorageHolder` only hangs on `AbilityAttachment`, with no item component. |
+
 | Profiler screen and networking | Only `/saturn profiler`; for a graphical interface read `ServerProfiling.snapshot` yourself — `ProfilerFrame` ships its own `CODEC` and `STREAM_CODEC`, so just put it in your own packet. |
 | Player view tests | There are already independent core checks and main source set information row GameTests; other systems are outside their verification scope. |
 | Built-in data pack definitions | Information row/Group JSON is included; gameplay resources and ability definitions are provided by the content mod. |
