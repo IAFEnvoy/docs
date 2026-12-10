@@ -66,6 +66,7 @@ sidebar_position: 3
 | `tool_description` | 向模型说明任务用途和参数格式。 |
 | `interruptible`、`resume` | 持续任务能否让出控制权和恢复，默认均为 `true`。 |
 | `timeout_ticks`、`cooldown_ticks` | 超时和冷却，单位为刻，默认均为 0。 |
+| `minimum_level` | 执行任务所需的最低伙伴等级，默认 1。 |
 | `growth.experience_per_result` | 每个成果的经验，默认 0。成果数由动作报告。 |
 
 ## 唤醒动作与条件 {#awakening-actions-and-conditions}
@@ -117,6 +118,44 @@ sidebar_position: 3
 | `transfer_mana` | 完成一次物品传输时消耗的蓝量点数，例如熔炉投料或送回一批产物。 |
 
 把伙伴定义的 `growth_profile` 指向成长配置 ID。默认配置的 `max_level` 为 10，`base_mana` 为 100，一级以后每级通过 `mana_per_level` 增加 10 点。`recovery_per_second` 初始为 0.5，随后每级按 `recovery_per_level` 增加 0.05。`chat_cost` 为 20。首次升级需要 `base_experience` 的 80 点经验，此后每次升级所需经验按 `experience_step` 增加 40。
+
+## 成就、轮盘和载体
+
+每个成就是 `data/<命名空间>/psychic/spirit_achievement/<名称>.json` 下的一个对象。把成就 ID 加到 `data/<命名空间>/tags/psychic/spirit_achievement/<标签>.json`，再在随身伙伴的定义中用 `"achievement_tags": ["#example:miner"]` 引用标签。进度按伙伴保存，同一成就被多个标签引用时只计一次。
+
+```json title="data/example/psychic/spirit_achievement/first_guard.json"
+{
+  "title": "achievement.example.first_guard.title",
+  "description": "achievement.example.first_guard.description",
+  "criterion": {"type": "psychic:event", "event": "psychic:guard"},
+  "entity_action": {
+    "type": "psychic:spirit_message",
+    "message": "achievement.example.first_guard.message"
+  }
+}
+```
+
+`criterion` 也接受 `psychic:task_result`（`behavior`、`result` 和可选 `count`）或 `psychic:level`（`level`）。事件包括 `psychic:guard`、`psychic:carrier_transfer` 和 `psychic:carrier_recovery`。`count` 默认为 1。达成时可运行 Saturn 的 `entity_action` 或 `bi_entity_action`。前者的实体是在线主人，后者以同维度的在场伙伴为发起者、主人为目标。`psychic:spirit_message` 在主人的聊天栏显示 `[伙伴名] 台词`。
+
+可用空参数调用的随身行为可以用 `"wheel": {"title": "wheel.example.watch", "order": 10}` 加入伙伴轮盘。`title` 是翻译键，`order` 越小越靠前，也可以用 `icon` 指定 Saturn 图标。等级、蓝耗和冷却仍由原行为校验。
+
+```json title="data/example/psychic/carrier_transfer/sword.json"
+{
+  "source_item_tag": "psychic:sword",
+  "target_item_tag": "psychic:sword",
+  "priority": -1,
+  "medium": {"ingredient": "minecraft:amethyst_shard", "count": 1},
+  "recovery": {"ingredient": "minecraft:amethyst_shard", "count": 3}
+}
+```
+
+两个载体标签都写 ID，省略 `#`。多条规则匹配时，`priority` 越小越优先，同优先级按规则 ID 排序。`medium` 用于传承，可选的 `recovery` 用于破碎复原。两者的 `count` 默认 1，范围 1–99。Java 扩展可以订阅 `CarrierTransferEvent` 校验迁移，或用 `copyStorage` 搬运指定的自定义存储。
+
+## 调整协同和挡刀
+
+队伍从现有随身 `active` 行为中选人。通过模块绑定、`routing.operation`、`minimum_level`、技能要求和 `task_mana` 调整识别和接单条件。选人、去重和接力顺序由服务端处理。
+
+给模块的 `abilities` 添加 `psychic:guard` 类型的 Saturn 能力，可以配置挡刀专长。用 `damage_condition` 匹配实际伤害，例如 `{"type": "saturn:projectile"}`。在能保住载体的候选中，`priority` 越小越优先，再比较伤害专长、忙闲和消耗。各能力可设置 `minimum_level`、`mana`、`durability` 和 `cooldown_ticks`。`surviving_durability` 限制挡完后尚存载体的耐久。只有启用 `allow_break` 且载体有复原规则时才允许破碎挡刀。`allow_pvp` 和 `allow_break` 在自定义能力中默认均为 `false`。
 
 ## 配置物品渲染
 

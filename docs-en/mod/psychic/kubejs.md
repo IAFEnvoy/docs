@@ -86,6 +86,7 @@ Reopen the world or restart the dedicated server to load the task and module reg
 | `event.origin` | The task's origin as a `Vec3`. |
 | `event.setReply(text)` | Sets a chat reply of up to 160 characters. In a tick callback, set it only on ticks that should send a message. |
 | `event.addResults(count)` | Reports positive result counts for the task's `growth.experience_per_result` setting. |
+| `event.reportAchievementResult(result, count)` | Reports a positive count for a namespaced result ID. Advances achievements that match the current task and result ID. |
 | `event.success()`, `event.cancel()` | Ends the callback immediately. Call `success()` to complete the action or task, or `cancel()` to stop it. Set a reply before either call. |
 
 A `PsychicEvents.action` handler needs `event.success()` to report success. A `PsychicEvents.task` handler that returns normally will run again on the next running tick. Use `timeout_ticks` to give the scheduler a deadline. Put mana costs in the module's `task_mana`. [Task concepts](./concepts.md) · [Mana configuration](./extensions.md#mana-and-growth)

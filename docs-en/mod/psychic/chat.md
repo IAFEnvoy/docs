@@ -52,7 +52,9 @@ Run `/reload` to apply changes to the lexicon and grammar. Reopen the world or r
 
 ## Configure model fallback
 
-If local routing leaves an instruction unresolved, Psychic can ask a model to choose from that companion's available active and instant tasks. Set `PSYCHIC_MODEL_API_KEY` in the environment of the process hosting the world. For a DeepSeek endpoint, `DEEPSEEK_API_KEY` also works. Set it on the dedicated server for multiplayer or in the local game process for single-player.
+If local routing leaves an instruction unresolved, Psychic can ask a model to choose from that companion's active and instant tasks. Explicit `!team` orders and orders with no available default companion can also fall back to the carried team's active tasks. The server assigns the companion using the task and current game state.
+
+Set `PSYCHIC_MODEL_API_KEY` in the environment of the process hosting the world. For a DeepSeek endpoint, `DEEPSEEK_API_KEY` also works. Set it on the dedicated server for multiplayer or in the local game process for single-player.
 
 Open Psychic's server settings from the Mods menu or edit the `ai` section of `config/psychic/psychic-server.json`. Restart the process hosting the world to apply changes.
 

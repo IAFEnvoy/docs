@@ -16,8 +16,8 @@ sidebar_position: 0
 | --- | --- |
 | Minecraft | 26.1.2 |
 | NeoForge | 26.1.2.129 或更新的 26.1.2 构建 |
-| 万物通灵 | 1.0-beta.1 |
-| Saturn | 1.4-beta.1 或更新版本 |
+| 万物通灵 | 1.0-beta.1（当前源码构建） |
+| Saturn | 适用于 Minecraft 26.1.2 的 1.6-beta.1 |
 | Jupiter | 2.4.2 或更新版本 |
 | Java | 25 |
 | KubeJS | 可选，用于编写脚本。项目构建使用 26.1.2-8.0.8。 |
@@ -29,7 +29,7 @@ sidebar_position: 0
 
 管理员手持支持通灵的物品，执行 `/psychic awaken`，或看向支持通灵的方块，执行 `/psychic awaken block`。只有主人可以给伙伴下令。整合包可以通过 Saturn 配置自己的生存模式唤醒规则。
 
-内置指令支持离线使用。服务端也可以选配 AI 模型，用于自由聊天和本地无法解析的指令。
+看向矿石发 `!挖这块`，随身队伍会选一位伙伴接单。按 **G** 可以打开当前选中伙伴的轮盘。内置指令支持离线使用，服务端也可以为自由聊天和未匹配的指令配置 AI 模型。
 
 - 唤醒第一个伙伴并试用内置指令。[玩家指南](./play.md)
 - 了解任务如何启动和执行。[任务概念](./concepts.md)
@@ -40,6 +40,8 @@ sidebar_position: 0
 
 ## 从源码构建
 
-克隆源码时使用 `--recurse-submodules`，已有源码可运行 `git submodule update --init --recursive`。使用 Java 25 运行 `./gradlew build`，打包后的 JAR 位于 `build/libs/`。可以用 `./gradlew runTestClient` 或 `./gradlew runTestServer` 在开发环境加载单独的 `psychic_test` 测试模组及其示例数据包。
+克隆源码时使用 `--recurse-submodules`，已有源码可运行 `git submodule update --init --recursive`。在包含独立轮盘 API 的 Saturn 26.1.2 源码中，用 Java 25 执行 `./gradlew publishToMavenLocal`，安装 `com.iafenvoy.saturn:Saturn:1.6-beta.1`。
+
+再在万物通灵源码中执行 `./gradlew build`，JAR 位于 `build/libs/`。安装到游戏时，客户端和服务端也要放入对应的 Saturn JAR。可以用 `./gradlew runTestClient` 或 `./gradlew runTestServer` 加载独立的 `psychic_test` 测试模组及其示例数据包。
 
 [Assistant Core](../../library/assistant-core/index.md) · [Saturn](../../library/saturn/index.md) · [Jupiter](../../library/jupiter/index.md)

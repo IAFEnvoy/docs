@@ -1,6 +1,6 @@
 ---
 title: Player Guide
-description: Awaken, name, and command companions, and set up automatic furnace smelting.
+description: Awaken and command companions, use team orders and the wheel, and transfer or recover a spirit.
 sidebar_position: 1
 ---
 
@@ -35,6 +35,22 @@ The companion keeps its original item while flying or riding on your back. Up to
 
 A spirit sword can keep attacking after it joins a fight and carry back drops from mobs it kills. The default sword stores up to nine stacks. Excess drops stay at the kill site, and stored items wait for space in your inventory. To trigger PvP assistance, hit the same opponent twice within five seconds. Use `/psychic assist off` or `/psychic assist on` to control automatic assistance for the selected companion.
 
+### Team orders and the companion wheel {#team-and-wheel}
+
+Look at an ore block and send `!mine`, or send `!team fetch 8 minecraft:raw_iron`. For active orders like these, the server assigns one companion based on task eligibility, workload, distance, and available mana. Named orders go to the companions whose names match. A repeated team order reports that the job is underway. Mining and fetching can hand off once if the first attempt fails before producing or taking anything.
+
+Use `/psychic select <number or name>` to select a carried companion. Press **G** to open its wheel and click an entry to use it. You can rebind the key in Minecraft's Controls settings. Hover over an unavailable entry to see its level or other requirements.
+
+### Guard and recovery {#guard-and-recovery}
+
+By default, spirit swords can intercept a fatal hit at level 5. Totems and other vanilla death protection resolve first. If protection is still needed, the server considers companions in hand, on your back, or flying within 16 blocks and prioritizes a carrier that will survive. Only the companion that intervenes pays the cost. You survive with 1 health point. The default sword guard costs 40 mana and deducts 8 durability, then leaves a surviving carrier with 1 durability. A 60-second cooldown applies across the team. The default guard is disabled in PvP.
+
+An eligible carrier that breaks during a guard or normal tool use leaves an owner-bound Spirit Fragment. Run `/psychic recover`, then add the fragment, an unawakened carrier of the same kind, and the required material. By default, swords and pickaxes require 3 amethyst shards. The spirit keeps its identity, names, experience, and achievements and starts with 10% of the new mana capacity. Run `/psychic recover list` to see spirits awaiting recovery. Each proof can be redeemed once.
+
+### Transfer a spirit {#carrier-transfer}
+
+Use `/psychic transfer` to move a spirit to an unawakened carrier. Take a deployed companion back with `/psychic equip` and let outstanding deliveries and conversations finish. Put the old carrier, the new carrier, and the required material into the menu. Review the new carrier's level, mana, and tasks before confirming. By default, sword-to-sword and pickaxe-to-pickaxe transfers cost 1 amethyst shard. The original item becomes ordinary, and each item keeps its own vanilla durability and components. The spirit keeps its identity, experience, and achievements. Its mana is capped at the new limit.
+
 ## Supply and run a furnace
 
 Put ingredients and fuel in nearby containers within eight blocks of a default awakened furnace. The search uses loaded containers and skips awakened containers, which can give out supplies on their own owner's orders. While looking at the furnace, send `!this smelt 8 minecraft:raw_iron`. It gathers the input, tops up the fuel as needed, and leaves the ingots in its output slot.
@@ -68,4 +84,4 @@ See all default tasks and costs. [Built-in behaviors](./behaviors.md)
 
 Carried and block companions have mana and experience. At level 1, the default profile has 100 mana and regenerates 0.5 mana per second. Hovering and free flight each have their own running costs. A companion can return to your back to rest and resume flight after recovering enough mana. Tasks that run out of mana pause and resume once enough has recovered. In a furnace order the item transfers cost mana and vanilla smelting proceeds normally once the items are loaded.
 
-Tasks that award experience increase the companion's level, raising its mana capacity and regeneration. With Jade installed, look at an awakened block or a flying companion to see its primary name and current mana. [Configure growth and task costs](./extensions.md#mana-and-growth)
+Tasks that award experience increase the companion's level, raising its mana capacity and regeneration and unlocking some behaviors. At level 3, the default pickaxe unlocks vein mining, the sword unlocks watch duty, and the furnace unlocks smelting notifications. Run `/psychic achievements` to view the selected companion's achievements. Built-in achievement dialogue appears in chat with a `[Companion name]` prefix. With Jade installed, look at an awakened block or a flying companion to see its primary name and current mana. [Configure growth and task costs](./extensions.md#mana-and-growth)

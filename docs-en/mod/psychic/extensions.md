@@ -66,6 +66,7 @@ Reopen the world or restart the server to load the registry entries. Awaken an a
 | `tool_description` | Describes a callable task and its argument syntax for model routing. |
 | `interruptible`, `resume` | Whether an ongoing task can yield to another one and resume afterward. Both default to `true`. |
 | `timeout_ticks`, `cooldown_ticks` | Timeout and cooldown in ticks. Both default to zero. |
+| `minimum_level` | Minimum companion level for the task. Defaults to 1. |
 | `growth.experience_per_result` | Experience awarded per result, defaulting to zero. The action reports completed results. |
 
 ## Awakening actions and conditions {#awakening-actions-and-conditions}
@@ -117,6 +118,44 @@ A module's `task_mana` maps task IDs in its `tasks` list to costs. Each cost def
 | `transfer_mana` | Points spent when a task commits a discrete item transfer, such as furnace loading or returning a batch. |
 
 Set a spirit definition's `growth_profile` to a profile ID. In the default profile, `max_level` is 10, `base_mana` is 100, and `mana_per_level` adds 10 per level above the first. `recovery_per_second` starts at 0.5 and `recovery_per_level` adds 0.05 per level. `chat_cost` is 20. `base_experience` is 80 for the first level-up, and `experience_step` adds 40 to each subsequent threshold.
+
+## Achievements, wheel entries, and carriers
+
+Define each achievement in `data/<namespace>/psychic/spirit_achievement/<name>.json`. Put achievement IDs in `data/<namespace>/tags/psychic/spirit_achievement/<tag>.json`, then reference the tag from a carried spirit definition with `"achievement_tags": ["#example:miner"]`. Each spirit keeps its own progress. Referencing an achievement through several tags counts it once.
+
+```json title="data/example/psychic/spirit_achievement/first_guard.json"
+{
+  "title": "achievement.example.first_guard.title",
+  "description": "achievement.example.first_guard.description",
+  "criterion": {"type": "psychic:event", "event": "psychic:guard"},
+  "entity_action": {
+    "type": "psychic:spirit_message",
+    "message": "achievement.example.first_guard.message"
+  }
+}
+```
+
+A criterion can also use `psychic:task_result` with `behavior`, `result`, and optional `count`, or `psychic:level` with `level`. Event IDs include `psychic:guard`, `psychic:carrier_transfer`, and `psychic:carrier_recovery`. The default count is 1. On completion, Saturn's `entity_action` runs on the online owner. The `bi_entity_action` runs with a live companion as the actor and the owner in the same dimension as the target. The `psychic:spirit_message` action puts the line in the owner's chat with a `[Companion name]` prefix.
+
+Add a carried behavior that accepts empty arguments to the companion wheel with `"wheel": {"title": "wheel.example.watch", "order": 10}`. Use a translation key for `title`, lower values to place entries earlier, and the optional `icon` field for a Saturn icon. The task still checks level, mana, and cooldown.
+
+```json title="data/example/psychic/carrier_transfer/sword.json"
+{
+  "source_item_tag": "psychic:sword",
+  "target_item_tag": "psychic:sword",
+  "priority": -1,
+  "medium": {"ingredient": "minecraft:amethyst_shard", "count": 1},
+  "recovery": {"ingredient": "minecraft:amethyst_shard", "count": 3}
+}
+```
+
+Write both carrier tags as IDs without a `#`. Lower `priority` values win when several rules match, with rule ID breaking ties. `medium` is the transfer cost and optional `recovery` is the cost to redeem a fragment. Both counts default to 1 and accept 1–99. Java integrations can subscribe to `CarrierTransferEvent` to validate a move or call `copyStorage` to migrate specific custom storage.
+
+## Tune team work and guarding
+
+Team orders use existing carried `active` behaviors. Module bindings, `routing.operation`, `minimum_level`, task requirements, and `task_mana` control which tasks and companions qualify. The server handles assignment, duplicate orders, and handoffs.
+
+Bind a Saturn ability of type `psychic:guard` through a module's `abilities` list. Use `damage_condition` to match incoming damage, such as `{"type": "saturn:projectile"}`. Among candidates whose carriers survive, lower `priority` values come first, followed by damage specialization, workload, and cost. An ability can set `minimum_level`, `mana`, `durability`, and `cooldown_ticks`. `surviving_durability` caps the remaining durability of a carrier that survives. A guard can break the carrier when `allow_break` is enabled and a recovery rule exists. Both `allow_pvp` and `allow_break` default to `false` on custom abilities.
 
 ## Configure the item render
 

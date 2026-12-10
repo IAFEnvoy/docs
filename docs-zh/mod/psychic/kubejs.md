@@ -86,6 +86,7 @@ PsychicEvents.task('example:wait', event => {
 | `event.origin` | 任务原点，类型为 `Vec3`。 |
 | `event.setReply(text)` | 设置最多 160 字符的聊天回复。在持续任务中，只在需要发消息的刻设置。 |
 | `event.addResults(count)` | 上报正数结果量，用于任务的 `growth.experience_per_result` 经验配置。 |
+| `event.reportAchievementResult(result, count)` | 用带命名空间的成果 ID 上报正数次数，推进匹配当前任务和成果 ID 的成就。 |
 | `event.success()`、`event.cancel()` | 立即结束当前回调。用 `success()` 成功结束动作或任务，用 `cancel()` 停止。需要回复时先调用 `setReply`。 |
 
 `PsychicEvents.action` 回调要调用 `event.success()` 才会报告成功。`PsychicEvents.task` 回调正常返回后，会在下一次任务运行刻继续调用。用 `timeout_ticks` 设置调度超时，通过模块的 `task_mana` 配置耗蓝。[任务概念](./concepts.md) · [蓝量配置](./extensions.md#mana-and-growth)
