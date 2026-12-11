@@ -10,7 +10,7 @@ sidebar_position: 3
 2. 创建测试世界时启用数据包。以名为 `realm-settings` 的专服数据包为例，将它放入世界的 `datapacks` 目录，并设置 `initial-enabled-packs=vanilla,mod_data,file/realm-settings`。
 3. 在新生成区块验收。旧地形和已落地结构保存在存档中，修改地理参数后，新旧区块交界可能出现接缝。
 
-## 地理与道路
+## 地理与道路 {#geography-and-roads}
 
 下表的内置值来自随模组提供的维度文件。
 
@@ -30,7 +30,13 @@ sidebar_position: 3
 ## 聚落与地名
 
 - 通过 `data/sect/worldgen/structure_set/county.json` 的 `placement.county_to_sect_ratio` 调整县城目标数量。内置目标为每座宗门对应 `2.5` 座县城，最终数量还取决于地形和结构避让。[县城结构集](https://github.com/IAFEnvoy/Sect-Structure/blob/master/src/main/resources/data/sect/worldgen/structure_set/county.json)
+
+### 命名数据包 {#naming-data-packs}
+
 - 通过 `sect:atlas_name_pool` 注册表及其标签添加地名词条，在 `data/<命名空间>/atlas_lang/<语言代码>.json` 提供译文。在维度首次保存命名规则之前启用新增词库。[命名数据包示例](https://github.com/IAFEnvoy/Sect-Structure/blob/master/research/cultivation-realm-worldgen.md#舆图命名)
+
+### 县道材料 {#county-road-materials}
+
 - 可按气候为道路、木桥和码头设置材料风格。[县道材料风格](https://github.com/IAFEnvoy/Sect-Structure/blob/master/docs/sect-city-road-design.md#材料风格数据包)
 
 [返回快速入门](./index.md)。

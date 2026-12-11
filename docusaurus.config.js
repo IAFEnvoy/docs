@@ -133,7 +133,7 @@ const config = {
               { to: '/docs/library/uranus', label: 'Uranus', icon: 'img/navbar/uranus.webp' },
               { to: '/docs/library/neptune', label: 'Neptune', icon: 'img/navbar/neptune.webp' },
               { to: '/docs/library/evaluate', label: 'Evaluate', icon: 'img/navbar/evaluate.webp' },
-              { to: '/docs/library/assistant-core', label: 'Assistant Core' },
+              { to: '/docs/library/assistant-core', label: 'Assistant Core', icon: 'img/navbar/assistant-core.webp' },
             ]
           },
           {

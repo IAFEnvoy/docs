@@ -11,6 +11,7 @@ hide_table_of_contents: true
 | `weight` | 正整数，默认 1 | 未指定档案时的抽取权重。 |
 | `entities`、`condition` | 实体类型或标签数组、实体条件，可省略 | 空数组作用于通用修士。绑定已有生物时填写其实体类型或标签。 |
 | `initialization` | 对象，可省略 | `roots`、`physiques`、`realms`、`techniques` 分别引用固定条目，可再通过 `random` 添加加权候选。首次绑定时按各自的授予规则处理。 |
+| `initialize_action` | [实体动作](../../../../library/saturn/types/action/entity-action.md)或动作数组，可省略 | 新修士加入世界后由服务端执行一次，动作中的实体是修士本人。 |
 | `appearance` | 对象，可省略 | `models`、`skins`、`faces`、`hair`、`outfits`、`accessories` 为各部位的候选。 |
 | `activities`、`schedule` | 活动 ID 到活动的映射、日程数组，可省略 | 日程条目包含 `activity`、`from`、`to` 和可选的 `priority`。 |
 | `cultivation`、`breakthroughs` | 修炼动作与灵气 ID 数组，可省略 | 到达打坐点后尝试该修炼动作。突破仍受对应境界的原有条件约束。 |
@@ -22,11 +23,13 @@ hide_table_of_contents: true
 
 数据包可以定义自己的分组 ID。同一档案最多填写 16 组，修行方向最多 64 个 ID，其他组最多 32 个。每组至少填写一个 ID，组内的 ID 必须唯一。`/mxt npc inspect <目标>` 会按组显示这些档案标签。修士的实际行为由日程、功法和技能配置决定。
 
-自动选档时，从选中档案的修行方向中按相对权重抽取。直接填写 ID 时权重为 1。加权条目使用 `data` 和 `weight`，权重为 1 至 1,000,000 的整数。
+生成修士时，无论自动选择还是指定档案，都会从所用档案的修行方向中按相对权重抽取。直接填写 ID 时权重为 1。加权条目使用 `data` 和 `weight`，权重为 1 至 1,000,000 的整数。
 
-至少有两个有效候选时，有 5% 概率无放回再抽一个。抽取结果随实例保存。指定档案生成或手动绑定时，使用档案列出的全部修行方向。
+至少有两个候选时，有 5% 概率从剩余候选中再抽一个。抽取结果随修士保存。`/mxt npc bind` 为已有生物使用档案列出的全部修行方向。
 
 `initialization.random` 可以为 `roots`、`physiques`、`realms`、`techniques` 分别配置加权数组。每个池最多选出一个条目，固定条目先应用。随机池跳过已固定的同一条目，境界池还会跳过已有固定境界的灵气链。抽中的条目受各自的授予条件约束。首次绑定后，实例沿用已获得的修行数据。
+
+`initialize_action` 执行时，修行方向和初始修行状态已经确定。自动选档和指定档案召唤都会触发。动作数组按顺序执行。手动绑定、读档、数据包重载和重掷外观均不会再次执行。
 
 ```json
 {
@@ -46,6 +49,7 @@ hide_table_of_contents: true
       ]
     }
   },
+  "initialize_action": {"type": "saturn:execute_command", "command": "tag @s add example_wanderer"},
   "appearance": {
     "models": [{"id": "wide", "weight": 3}, {"id": "slim"}],
     "faces": [{"id": "mxt:gentle"}, {"id": "mxt:bearded"}],

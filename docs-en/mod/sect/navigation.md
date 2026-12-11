@@ -15,7 +15,7 @@ sidebar_position: 2
 
 ## Read a Continent Chart
 
-![Continent Chart showing a county town, a village, and surveyed roads](./assets/continent-chart.webp)
+![Continent Chart showing the full coastline and domain borders](./assets/continent-chart.webp)
 
 - Drag to pan, scroll to zoom around the pointer, and select **Fit** to show the whole continent.
 - Hover over a domain to highlight its boundary and show its name. Use the legend to toggle settlement names, villages, main roads, and other layers.

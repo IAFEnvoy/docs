@@ -6,7 +6,7 @@ Operators use these commands to spawn and manage cultivators. The server's data 
 
 | Command | Purpose |
 | --- | --- |
-| `/mxt npc spawn [profile]` | Spawns a cultivator at the command position. Omit the profile to select an eligible profile by weight. An automatically selected profile usually gives one cultivation path. With at least two candidates, there is a 5% chance of drawing two. Specifying a profile uses all of its listed paths. |
+| `/mxt npc spawn [profile]` | Spawns a cultivator at the command position. Omit the profile to select an eligible profile by weight. If the profile lists cultivation paths, the cultivator draws one by weight. With at least two candidates, there is a 5% chance of drawing a second path from the remaining candidates. |
 | `/mxt npc inspect <target>` | Shows the profile, role groups, model, outfit, and appearance seed. |
 | `/mxt npc bind <target> <profile>` | Binds a profile to an eligible mob. The first binding initializes cultivation data. Later bindings preserve cultivation data the target has acquired. |
 | `/mxt npc unbind <target>` | Unbinds the current profile. |

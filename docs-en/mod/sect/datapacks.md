@@ -10,7 +10,7 @@ To customize the built-in Cultivation Realm, copy its dimension definition into 
 2. Enable the pack when creating a test world. On a dedicated server, for example, put the pack in the world's `datapacks` directory and set `initial-enabled-packs=vanilla,mod_data,file/realm-settings` for a pack named `realm-settings`.
 3. Check the result in freshly generated chunks. Existing terrain and structures remain saved, so changing geography in an explored world can create seams.
 
-## Geography and roads
+## Geography and roads {#geography-and-roads}
 
 The values below come from the bundled dimension file.
 
@@ -30,7 +30,13 @@ If you replace a biome and want sects to generate there, check that the biome be
 ## Settlements and names
 
 - Adjust `placement.county_to_sect_ratio` in `data/sect/worldgen/structure_set/county.json` to change the target county count. The bundled target is `2.5` counties per sect. Terrain and collision checks may reduce the number that can generate. [County structure set](https://github.com/IAFEnvoy/Sect-Structure/blob/master/src/main/resources/data/sect/worldgen/structure_set/county.json)
+
+### Naming data packs {#naming-data-packs}
+
 - Extend atlas names through the `sect:atlas_name_pool` registry and its tags. Supply translations in `data/<namespace>/atlas_lang/<language>.json`. Enable new word pools before the dimension saves its naming rules for the first time. [Naming data pack example](https://github.com/IAFEnvoy/Sect-Structure/blob/master/research/cultivation-realm-worldgen.md#舆图命名)
+
+### County road materials {#county-road-materials}
+
 - Road, bridge, and dock palettes can be customized by climate through material sets. [Road material format](https://github.com/IAFEnvoy/Sect-Structure/blob/master/docs/sect-city-road-design.md#材料风格数据包)
 
 [Return to Getting Started](./index.md).

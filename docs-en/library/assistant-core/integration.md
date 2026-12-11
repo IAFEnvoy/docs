@@ -31,6 +31,12 @@ Create an `AssistantChannel<A>` with the host namespace and the attachment `Stre
 
 The host supplies the endpoint, model, and API key. It checks which workflows the player can invoke and validates tool arguments against the current game state. Use `AiManagementCommands.register` to add AI management commands to the host's Brigadier command tree. Implement its `Host` interface to supply permissions, persistence, and online status updates. The available conversation modes are `offline`, `standard`, `extended`, and `free`.
 
+## Cancellable model requests
+
+For conversations managed by the host, create one `ModelExecutor.Request` with an `ExecutionPolicy` and share it across every exchange and parallel branch of the interaction. `Request.submit` uses a bounded `TaskExecutor` and includes queue time in the deadline. `ModelExecutor.complete` applies the request's input-size, step, model-call and token limits. Keep one executor per model runtime to share its concurrency limit across users.
+
+Call `Request.cancel()` when the interaction ends. Cancelling a submitted future also cancels the request's other branches. Within a workflow, pass a `RequestCancellation` to `ModelExecutor.execute` and cancel it from the host's lifecycle callback. The OpenAI-compatible client cancels its HTTP request. Custom providers can override the cancellation-aware `ModelClient.complete` overload to stop their own transport. Already reported usage still reaches `ModelGateway.onUsage`. If a cancelled call returns no usage, its billing outcome is unknown. Recheck the session on the game thread before applying asynchronous results.
+
 ## TTS and ASR
 
 | Factory | Built-in providers |

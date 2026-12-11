@@ -11,6 +11,7 @@ hide_table_of_contents: true
 | `weight` | Positive integer, defaults to 1 | Selection weight when no profile is specified. |
 | `entities`, `condition` | List of entity types or tags, and an entity condition, optional | An empty list targets the generic cultivator. Include an entity type or tag to bind an existing mob. |
 | `initialization` | Object, optional | `roots`, `physiques`, `realms`, and `techniques` list fixed entries. The `random` object adds weighted candidates. The first binding applies the normal grant rules. |
+| `initialize_action` | [Entity action](../../../../library/saturn/types/action/entity-action.md) or array of actions, optional | Runs once on the server when a new cultivator enters the world, with that cultivator as the acting entity. |
 | `appearance` | Object, optional | Defines the `models`, `skins`, `faces`, `hair`, `outfits`, and `accessories` pools. |
 | `activities`, `schedule` | Activity map and schedule array, optional | A schedule entry names an `activity`, a `from` and `to` time, and an optional `priority`. |
 | `cultivation`, `breakthroughs` | Lists of cultivation method and aura IDs, optional | Tries these methods at a meditation point. Breakthroughs use the existing realm rules. |
@@ -22,11 +23,13 @@ Use `mxt:identity` for an identity such as a wanderer and `mxt:cultivation_path`
 
 Data packs can supply their own group IDs. A profile can declare up to 16 groups. The cultivation path group supports up to 64 IDs, and each other group supports up to 32. Each group must contain at least one ID and may contain each ID only once. `/mxt npc inspect <target>` shows the profile labels by group. The schedule, techniques, and abilities determine the cultivator's behavior.
 
-Automatic profile selection draws a cultivation path by relative weight. A bare ID has weight 1. Weighted entries use `data` and `weight`, with an integer weight from 1 to 1,000,000.
+When a cultivator spawns, it draws a cultivation path by relative weight from its profile, whether the profile was picked automatically or specified in the command. A bare ID has weight 1. Weighted entries use `data` and `weight`, with an integer weight from 1 to 1,000,000.
 
-With at least two eligible candidates, there is a 5% chance of drawing one more without replacement. The chosen paths are saved with the cultivator. Explicitly spawning or binding a profile uses every path listed in it.
+With at least two candidates, there is a 5% chance of drawing a second path from the remaining candidates. The chosen paths are saved with the cultivator. Using `/mxt npc bind` on an existing mob applies every path listed in the profile.
 
 `initialization.random` accepts separate weighted lists for `roots`, `physiques`, `realms`, and `techniques`. Each pool supplies up to one entry after the fixed entries in that category. Pools skip entries already listed as fixed. The realm pool also skips aura chains that have a fixed realm. Each selected entry follows its normal grant conditions. Later bindings retain the cultivation data acquired during the first binding.
+
+`initialize_action` runs after the cultivation paths and initial cultivation state are set. It runs whether the profile is chosen automatically or specified in the spawn command. Arrays run in order. Manual binding, loading a saved cultivator, reloading packs, and rerolling appearance do not run the action again.
 
 ```json
 {
@@ -46,6 +49,7 @@ With at least two eligible candidates, there is a 5% chance of drawing one more 
       ]
     }
   },
+  "initialize_action": {"type": "saturn:execute_command", "command": "tag @s add example_wanderer"},
   "appearance": {
     "models": [{"id": "wide", "weight": 3}, {"id": "slim"}],
     "faces": [{"id": "mxt:gentle"}, {"id": "mxt:bearded"}],
