@@ -1,15 +1,14 @@
 ---
 title: Installation
+sidebar_position: 1
 ---
 
 # How to install
 
-This article will tell you how to install this library for both players and developers.
-
 ## For players
 
-Download this mod on [CurseForge](https://www.curseforge.com/minecraft/mc-mods/neptune-lib).
+Download the mod on [CurseForge](https://www.curseforge.com/minecraft/mc-mods/neptune-lib). Neptune targets Minecraft 1.21.1 and needs NeoForge 21.1.210 or newer; Curios and EMI are optional.
 
 ## For developers
 
-You can download the jar with the link above, or use [CurseMaven](https://cursemaven.com)
+Add the jar as a dependency, or resolve it with [CurseMaven](https://cursemaven.com). Curios (`top.theillusivec4.curios:curios-neoforge`) and EMI (`dev.emi:emi-neoforge`) are compile-time only for the optional integrations.
