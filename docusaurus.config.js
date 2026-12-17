@@ -153,6 +153,7 @@ const config = {
               { to: '/docs/mod/reincarnation/', label: 'Reincarnation', icon: 'img/navbar/reincarnation.webp' },
               { to: '/docs/mod/sect', label: 'Sect', icon: 'img/navbar/sect.webp' },
               { to: '/docs/mod/starting-point-buy', label: 'Starting Point Buy', icon: 'img/navbar/starting-point-buy.webp' },
+              { to: '/docs/mod/stellar', label: 'Stellar', icon: 'img/navbar/stellar.webp' },
               { to: '/docs/mod/system', label: 'System', icon: 'img/navbar/system.webp' },
             ]
           },

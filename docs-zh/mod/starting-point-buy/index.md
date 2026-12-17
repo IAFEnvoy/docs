@@ -4,15 +4,9 @@ description: 通过数据包定义开局点数、选项联动、预设、完成�
 sidebar_position: 0
 ---
 
-![开局加点界面标志](./assets/logo.webp)
-
 开局加点界面（Starting Point Buy，模组 ID：`spb`）通过数据包定义开局分配流程。整合包作者通过 JSON 定义职业、天赋、属性和缺陷；玩家在左侧选择预设，在右侧调整选项，满足规则后确认开局。
 
 模组本身不内置职业、点数种类或数值平衡。资源、公式、条件、能力和动作复用 [Saturn](../../library/saturn/index.md)，支持多种点数、单选、多选、重复加点及选项间的价格和数量联动。
-
-:::info 扩展自 Saturn
-本模组构建在 [Saturn](../../library/saturn/index.md) 之上：资源、公式、条件、技能与动作等类型由 Saturn 提供。
-:::
 
 :::info 扩展自 Saturn
 本模组构建在 [Saturn](../../library/saturn/index.md) 之上：资源、公式、条件、技能与动作等类型由 Saturn 提供。
