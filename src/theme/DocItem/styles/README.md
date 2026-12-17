@@ -12,6 +12,7 @@
 | `mod/mxt` | `mxt.css` | 松烟 / Songyan，宣纸木签与暖墨深色，与 AUI 界面保持一致 |
 | `mod/psychic` | `mxt.css` | 万物通灵与觅仙途共用松烟文档主题 |
 | `mod/sect` | `mxt.css` | Sect 灵域文档共用松烟主题 |
+| `mod/stellar` | `stellar.css` | 星图 / Sidereal，浅色星图与深空星云，跟随站点深浅色 |
 
 主题来自 `E:\Website\Theme\iron-oath` 和 `E:\Website\Theme\t01-ore`，适配 Docusaurus 的 `--ifm-*` 变量及正文、导航、侧栏、卡片、提示、表格和代码块；不直接加载测试台或示例页面的样式。Ore 在站点的两种模式下均保留原有深色配色，不修改用户保存的全站深浅偏好。
 

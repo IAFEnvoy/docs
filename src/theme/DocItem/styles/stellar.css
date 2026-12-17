@@ -1,0 +1,215 @@
+/* Sidereal palette from E:/Website/Theme/sidereal, adapted to Docusaurus. */
+html.dir-mod-stellar {
+  --ifm-color-primary: #5743a9;
+  --ifm-color-primary-dark: #4e3c99;
+  --ifm-color-primary-darker: #46318e;
+  --ifm-color-primary-darkest: #382774;
+  --ifm-color-primary-light: #654fbc;
+  --ifm-color-primary-lighter: #705cc2;
+  --ifm-color-primary-lightest: #806fc9;
+  --ifm-background-color: #edf2fa;
+  --ifm-background-surface-color: #fafcff;
+  --ifm-color-content: #202940;
+  --ifm-color-content-secondary: #4d5d77;
+  --ifm-heading-color: #101d36;
+  --ifm-color-emphasis-100: #e9effb;
+  --ifm-color-emphasis-200: #d1dcef;
+  --ifm-color-emphasis-300: #b4c2da;
+  --ifm-color-emphasis-600: #62738f;
+  --ifm-color-emphasis-700: #4d5d77;
+  --ifm-color-emphasis-800: #2a3956;
+  --ifm-color-emphasis-900: #101d36;
+  --stellar-orbit: #165c88;
+  --stellar-orbit-light: #a8d9ed;
+  --stellar-surface-deep: #e1e9f8;
+  --stellar-selection: #d7ddff;
+  --stellar-focus: #126ba3;
+  --stellar-nebula-blue: #91cafc65;
+  --stellar-nebula-violet: #c6affb60;
+  --stellar-star-near: #4b6da557;
+  --stellar-star-far: #6583bd44;
+  --stellar-shadow: 0 6px 22px #1b356c14;
+  --stellar-info: #def0fb;
+  --stellar-success: #daf3e9;
+  --stellar-warning: #fff0d7;
+  --stellar-danger: #fce6ec;
+  --stellar-success-edge: #176854;
+  --stellar-warning-edge: #805012;
+  --stellar-danger-edge: #a73257;
+
+  --ifm-font-color-base: var(--ifm-color-content);
+  --ifm-font-color-secondary: var(--ifm-color-content-secondary);
+  --ifm-code-background: var(--stellar-surface-deep);
+  --ifm-navbar-background-color: var(--ifm-background-surface-color);
+  --ifm-navbar-link-color: var(--ifm-color-content);
+  --ifm-dropdown-background-color: var(--ifm-background-surface-color);
+  --ifm-dropdown-hover-background-color: var(--ifm-color-emphasis-100);
+  --ifm-menu-color: var(--ifm-color-content-secondary);
+  --ifm-menu-color-background-active: var(--stellar-selection);
+  --ifm-menu-color-background-hover: var(--ifm-color-emphasis-100);
+  --ifm-breadcrumb-item-background-active: var(--stellar-selection);
+  --ifm-toc-border-color: var(--ifm-color-emphasis-300);
+  --ifm-table-border-color: var(--ifm-color-emphasis-300);
+  --ifm-table-background: var(--ifm-background-surface-color);
+  --ifm-table-stripe-background: var(--ifm-color-emphasis-100);
+}
+
+html.dir-mod-stellar[data-theme='dark'] {
+  --ifm-color-primary: #b9abff;
+  --ifm-color-primary-dark: #a399ed;
+  --ifm-color-primary-darker: #988be8;
+  --ifm-color-primary-darkest: #8b7bde;
+  --ifm-color-primary-light: #c6baff;
+  --ifm-color-primary-lighter: #d2c7ff;
+  --ifm-color-primary-lightest: #e5deff;
+  --ifm-background-color: #080d1c;
+  --ifm-background-surface-color: #101a2e;
+  --ifm-color-content: #dce6fa;
+  --ifm-color-content-secondary: #a7b6d1;
+  --ifm-heading-color: #f4f7ff;
+  --ifm-color-emphasis-100: #16233d;
+  --ifm-color-emphasis-200: #273654;
+  --ifm-color-emphasis-300: #354565;
+  --ifm-color-emphasis-600: #899ab8;
+  --ifm-color-emphasis-700: #a7b6d1;
+  --ifm-color-emphasis-800: #c5d1e7;
+  --ifm-color-emphasis-900: #f4f7ff;
+  --stellar-orbit: #7bdcf6;
+  --stellar-orbit-light: #b4edff;
+  --stellar-surface-deep: #0b1325;
+  --stellar-selection: #29234b;
+  --stellar-focus: #92e7ff;
+  --stellar-nebula-blue: #244f9a61;
+  --stellar-nebula-violet: #7548bd49;
+  --stellar-star-near: #c3ddff70;
+  --stellar-star-far: #7bdcf65e;
+  --stellar-shadow: 0 6px 22px #02051166;
+  --stellar-info: #122f49;
+  --stellar-success: #153a36;
+  --stellar-warning: #382e29;
+  --stellar-danger: #3d243a;
+  --stellar-success-edge: #75dbb5;
+  --stellar-warning-edge: #ffd28e;
+  --stellar-danger-edge: #ff9db5;
+}
+
+html.dir-mod-stellar body {
+  background-image:
+    radial-gradient(circle at 19px 22px, var(--stellar-star-near) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 72px 51px, var(--stellar-star-far) 0 .7px, transparent 1.35px),
+    radial-gradient(circle at 28px 87px, var(--stellar-star-far) 0 .7px, transparent 1.35px),
+    radial-gradient(ellipse 54rem 34rem at 91% 0, var(--stellar-nebula-violet), transparent 75%),
+    radial-gradient(ellipse 46rem 37rem at 0 18rem, var(--stellar-nebula-blue), transparent 72%);
+  background-size: 151px 137px, 173px 191px, 107px 149px, 100% 100%, 100% 100%;
+}
+
+html.dir-mod-stellar ::selection {
+  color: var(--ifm-heading-color);
+  background: var(--stellar-selection);
+}
+
+html.dir-mod-stellar :focus-visible {
+  outline: 2px solid var(--stellar-focus);
+  outline-offset: 3px;
+}
+
+html.dir-mod-stellar :is(.navbar, .theme-doc-sidebar-container) {
+  border-color: var(--ifm-color-emphasis-300);
+  background: var(--ifm-background-surface-color);
+}
+
+html.dir-mod-stellar .navbar {
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+  box-shadow: var(--stellar-shadow);
+}
+
+html.dir-mod-stellar .footer {
+  --ifm-footer-background-color: var(--stellar-surface-deep);
+  --ifm-footer-color: var(--ifm-color-content-secondary);
+  --ifm-footer-title-color: var(--ifm-heading-color);
+  --ifm-footer-link-color: var(--ifm-color-content);
+  --ifm-footer-link-hover-color: var(--ifm-color-primary);
+  border-top: 1px solid var(--ifm-color-emphasis-300);
+}
+
+html.dir-mod-stellar .theme-doc-markdown > header h1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding-bottom: .75rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+  overflow-wrap: anywhere;
+}
+
+html.dir-mod-stellar .theme-doc-markdown > header h1::after {
+  content: '';
+  flex: 0 0 clamp(46px, 10vw, 96px);
+  height: clamp(22px, 4.5vw, 40px);
+  border: 1px solid var(--stellar-orbit);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 78% 12%, var(--stellar-orbit) 0 2px, transparent 3px),
+    radial-gradient(circle at 50% 50%, var(--stellar-orbit-light) 0 3px, var(--ifm-color-primary) 4px 8px, transparent 9px);
+  transform: rotate(-17deg);
+}
+
+html.dir-mod-stellar .theme-doc-markdown h2 {
+  padding-inline-start: .65rem;
+  border-inline-start: 2px solid var(--stellar-orbit);
+}
+
+html.dir-mod-stellar .theme-doc-markdown table {
+  max-width: 100%;
+}
+
+html.dir-mod-stellar .theme-doc-markdown th {
+  background: var(--stellar-surface-deep);
+}
+
+html.dir-mod-stellar .theme-doc-markdown blockquote {
+  border-inline-start-color: var(--stellar-orbit);
+  background: var(--ifm-color-emphasis-100);
+  color: var(--ifm-color-content-secondary);
+}
+
+html.dir-mod-stellar :is(.card, .pagination-nav__link, .theme-code-block, .alert) {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 12px;
+  box-shadow: var(--stellar-shadow);
+}
+
+html.dir-mod-stellar .pagination-nav__link {
+  background: var(--ifm-background-surface-color);
+}
+
+html.dir-mod-stellar :is(.card, .pagination-nav__link):hover {
+  border-color: var(--ifm-color-primary);
+}
+
+html.dir-mod-stellar .alert {
+  --ifm-alert-color: var(--ifm-color-content);
+  --ifm-alert-background-color: var(--ifm-color-emphasis-100);
+  --ifm-alert-border-color: var(--ifm-color-emphasis-300);
+  border-inline-start: 3px solid var(--ifm-alert-border-color);
+}
+
+html.dir-mod-stellar .alert--info {
+  --ifm-alert-background-color: var(--stellar-info);
+  --ifm-alert-border-color: var(--stellar-orbit);
+}
+
+html.dir-mod-stellar .alert--success {
+  --ifm-alert-background-color: var(--stellar-success);
+  --ifm-alert-border-color: var(--stellar-success-edge);
+}
+
+html.dir-mod-stellar .alert--warning {
+  --ifm-alert-background-color: var(--stellar-warning);
+  --ifm-alert-border-color: var(--stellar-warning-edge);
+}
+
+html.dir-mod-stellar .alert--danger {
+  --ifm-alert-background-color: var(--stellar-danger);
+  --ifm-alert-border-color: var(--stellar-danger-edge);
+}
