@@ -21,7 +21,7 @@ Place the Stellar JAR in the instance’s `mods` directory. For multiplayer, ins
 
 | Profile ID | Contents |
 | --- | --- |
-| `stellar:solar` | The default Solar System with the Sun, eight planets, and moons |
+| `stellar:solar` | The default Solar System with the Sun, eight planets, Pluto, moons, and a background of 5,046 stars from Stellarium |
 | `stellar:triple` | Three stars interacting through gravity, observed from a planet |
 | `stellar:black_hole` | A black hole with an animated accretion disk and gravitational lensing |
 | `stellar:ring` | A central body and 48 satellites using the Barnes–Hut solver |

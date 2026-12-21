@@ -61,6 +61,7 @@ A loot condition uses the vanilla `"condition"` dispatch key: `{"condition": "mx
 | `mxt:has_spirit_root` | The entity has that spirit root | `spirit_root` |
 | `mxt:has_element` | One of the elements named by the entity's **enabled** spirit roots is listed in `elements` | `elements` |
 | `mxt:has_physique` | The entity has that physique | `physique` |
+| `mxt:creature_profile` | Matches the assigned creature profile | — |
 | `mxt:technique` | The entity has learned the listed techniques | — |
 
 The one field every condition has:
@@ -99,6 +100,15 @@ It reads the grant ledger the body carries, not the definitions in the current p
   ]
 }
 ```
+
+### `mxt:creature_profile` {#mxt-creature-profile}
+
+Matches the target entity’s assigned creature profile. The required `profiles` array accepts profile IDs and `#` tags, and any match passes. Entities without a profile and empty arrays never match. `entity` defaults to `this`, the entity whose drops are being generated in an entity loot table.
+
+```json
+{ "condition": "mxt:creature_profile", "profiles": ["example:spirit_wolf", "#example:forest_beasts"] }
+```
+
 
 ## Loot Functions {#loot-functions}
 

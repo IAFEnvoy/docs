@@ -1,16 +1,16 @@
 ---
-title: /resource
+title: /mxt resource
 ---
 
-# `/resource`
+# `/mxt resource`
 
 <span id="resource" />
 
-`/resource` covers the **value accounts** (`saturn:resource`): reading or rewriting one of your own values, and seeing what the [resource bars](../../../../library/saturn/data/resource.md) that value declares would currently compute. **Writing needs the `gamemaster` permission; reading does not.**
+`/mxt resource` covers the **value accounts** (`saturn:resource`): reading or rewriting one of your own values, and seeing what the [resource bars](../../../../library/saturn/data/resource.md) that value declares would currently compute. **Writing needs the `gamemaster` permission; reading does not.**
 
 <div className="cmd-tree">
 
-- `/resource ...`
+- `/mxt resource ...`
 
   With no arguments, lists **every resource bar**.
 
@@ -35,9 +35,9 @@ title: /resource
 A resource bar is **declared in a definition** (the value's own `bars` array); it says where the bar is drawn, what it looks like, which context supplies its numbers and when it is drawn at all. This command prints everything it computes at that moment:
 
 ```
-/resource
-/resource example:qi bar
-/resource example:qi bar 0
+/mxt resource
+/mxt resource example:qi bar
+/mxt resource example:qi bar 0
 ```
 
 Each bar is one line: the value's ID and its index in `bars`, the display name the context gives it, the context ID, the current value, the minimum, the maximum, the **untruncated percentage**, the anchor and the order. The maximum is the `maximum` written in the definition, falling back to the one the context computes; the percentage is `(current − minimum) / (maximum − minimum)`, so it may exceed 100 or go negative and the command **does not clamp it** — that is exactly its purpose: checking why a bar draws full or empty.
@@ -50,8 +50,8 @@ This command prints the **values themselves**, not the pixels drawn on screen. T
 
 ## Top-level alias {#top-level-alias}
 
-`/resource` is controlled by the server configuration's **Command Aliases** tab (entry name `resource`, on by default); switching it off leaves `/mxt resource` working.
+Saturn provides the top-level `/resource` command. Use `/mxt resource` for MXT resource bar diagnostics.
 
 ## Permissions {#permissions}
 
-`/resource <id> set` needs the `gamemaster` permission; the other nodes do not. `set` **rewrites the value outright**: it does not clamp to the bounds and does not ask any condition — it exists so an operator can tune data, and is not a player action.
+`/mxt resource <id> set` needs the `gamemaster` permission; the other nodes do not. `set` **rewrites the value outright**: it does not clamp to the bounds and does not ask any condition — it exists so an operator can tune data, and is not a player action.

@@ -90,11 +90,26 @@ sidebar_position: 2
 
 在天体上设置 `daylight: {}` 即可将其作为发光源。可选 `brightness`（`0` 至 `1`，默认 `1`）控制世界光照和望远镜曝光，`heat`（非负，默认 `1`）控制 API 的相对受热量。可运动光源可设置 `maxDistance` 和 `fadeStart`，单位为米。光照从 `fadeStart` 平滑衰减，到 `maxDistance` 归零。`fadeStart` 默认为 `maxDistance` 的 `80%`。
 
-`background` 省略时没有装饰背景。`seed` 是服务端同步给客户端的整数种子，默认 `0`。`processors` 按配置顺序使用全名 ID。最多 8 层，合计最多 32000 个生成点。
+`background` 省略时没有装饰背景。`seed` 是服务端同步给客户端的整数种子，默认 `0`。`processors` 按配置顺序使用全名 ID。最多 8 层。静态处理器合计最多生成 32,000 个点，星表图层另有自己的上限。
 
 | 背景类型 | 参数及默认值 |
 | --- | --- |
 | `stellar:random_stars` | `count: 4000`，`brightness: 1` |
 | `stellar:milky_way` | `count: 9000`，`brightness: 1`，`tiltDeg: 60`，`widthDeg: 7` |
+| `stellar:star_catalog` | `brightness: 1` |
 
 `brightness` 可设为 `0` 至 `2`。如需增加处理器或渲染类型，参见[开发 API](./api.md)。
+
+### 星表背景 {#star-catalog}
+
+内置太阳系默认启用 `stellar:star_catalog`。在自定义星系中，可如下配置：
+
+```json
+{
+  "background": {
+    "processors": [{ "type": "stellar:star_catalog", "brightness": 1 }]
+  }
+}
+```
+
+服务端同步处理器配置，客户端从 `config/stellar/stars/` 读取文件。`seed` 不影响星表中的恒星位置。处理器支持 Stellarium Hipparcos/Gaia DR3 二进制星表的记录类型 `0`、`1`、`2`，主版本 `0`，历元 `JD 2457389`。它按视星等选取最多 32,000 条最亮记录，以星表历元的方向和色指数绘制。图层只绘制恒星点，也可以和其他背景处理器组合。添加文件的步骤见[星表恒星](./usage.md#star-catalog)。

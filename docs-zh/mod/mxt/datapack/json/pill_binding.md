@@ -18,6 +18,7 @@ hide_table_of_contents: true
 | `priority` | Int | `0` | 多份同类定义匹配同一件物品时的先后：数值大者先；相同则按注册表顺序。 |
 | `max_uses` | Integer | 无 | 可选正整数。省略表示不限次数。按**该定义本身**计次，换载体物品、把载体分成几堆都绕不过去。 |
 | `cooldown` | `NumberProvider` | `0` | 冷却，单位 tick。常量必须有限且 ≥ `0`。用主世界 `gameTime`，离线也会到期。 |
+| `feed_downed` | Boolean | `false` | 允许手持该绑定的丹药，右键喂给 PlayerRevive 中倒地且仍可救起的玩家。 |
 
 `data/example/mxt/pill_binding/qi_pill.json`：
 
@@ -45,3 +46,9 @@ give @s mxt:pill[mxt:pill={pill:"example:warming_pill"}]
 本体物品 `mxt:pill` 只提供原版食用、名字和 Tooltip，药效仍只走一次。**能不能吃由被绑的物品自己答**：原版开始一次食用只看栈上的 `minecraft:consumable`，所以被绑定物品**自带**它就按那个物品自己的时长与姿势吃（食物在饱食度满时原版照样吃不下，这时会给服丹者一句提示）；**没有**它就由框架在右键那一刻替这一叠补上、动作结束时收回，绑定之后可以吃，物品上也留不下任何东西。自带用途的物品不吃这条：可换装、盾牌与动能武器由原版自己的分支应答右键，那一路优先；同时被长按声明认领的物品按长按读，不按丹药吃。载体的标题取组件指名的那份丹药的**生成名**（`pill.mxt.<命名空间>.<路径>`，定义里没有 `name` 字段）；没有组件时（药效由绑定指名）标题仍是本体物品自己的键 `item.mxt.pill`，那份丹药的名字显示在 Tooltip 第一行。
 
 `items` 是共用匹配器：可以写物品 id、`#标签` 或混合数组，数组里每一项也可以是带 `type` 的匹配器条目（`mxt:item`、`mxt:tag`、`mxt:wildcard`、`mxt:regex`、`mxt:technique`、`mxt:spirit_storage`、`mxt:herb_tag` 与 `mxt:quality`）。匹配器只引用已经注册的物品。多个定义同时匹配一件物品时，**每个注册表只取命中它的、`priority` 最大的那一条**（字段默认 `0`；`artifact`、`item`/`weapon`/`pill`/`tool`/`blueprint`/`technique` 六种 binding、`spirit_herb`、`item_aura`、`currency`，共十张表都接受它）；只有 `priority` 相同的两条定义才回落到注册表顺序，所以「匹配优先级」由数据包自己写死、与文件名无关（与 `aura_zone`、`element_reaction` 的 `priority` 同一个方向）。**这与匹配条目是哪一种无关**：一条定义只要命中就按它自己声明的那个数参与排序，点名物品并不会让它更靠前。详见 [`ItemMatcher`](../types/shared_data_types.md#itemmatcher)。
+
+## 向倒地玩家喂丹 {#feed-downed}
+
+安装 PlayerRevive 后，在绑定上设 `"feed_downed": true`。救援者用主手丹药右键点击倒地玩家。品级、服用条件、使用次数和丹药绑定冷却按被喂的玩家检查。成功时从救援者主手消耗一颗（创造模式不耗），药效、次数、绑定冷却和丹毒记在被喂者身上。PlayerRevive 的仅队友限制仍适用。
+
+若这颗丹药应当救起玩家，请将丹药定义的 `on_consume` 设为 `{ "type": "mxt:revive_player" }`，或将该动作加到动作列表。`feed_downed` 只启用喂丹交互。喂丹即时结算，服用条件不满足时保留物品和丹药状态。

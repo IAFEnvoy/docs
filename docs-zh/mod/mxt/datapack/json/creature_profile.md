@@ -44,7 +44,7 @@ hide_table_of_contents: true
 
 **契约结束会清掉该链的记录**（主动解除与灵宠死亡两条路都算）：记录没了它退回入口等级，由等级授予的能力同时被撤销。契约还在时等级跟着生物走，收进灵兽袋再放出来还在；`/contract info` 读得出它现在在哪一级。
 
-**额外掉落不由档案管**：内丹以外的东西请写原版战利品表（实体战利品表本身，或挂在它上面的战利品修饰器）。要按修士状态分池，就用本体注册的战利品条件 `mxt:realm`、`mxt:has_ability`、`mxt:has_curse`、`mxt:has_spirit_root`、`mxt:has_element`、`mxt:has_physique`、`mxt:technique`，见[战利品与进度条件](../loot-and-criteria.md)。
+内丹以外的掉落由原版战利品表或战利品修饰器配置。使用 [`mxt:creature_profile`](../loot-and-criteria.md#mxt-creature-profile) 战利品条件，可以让同一种生物按实际获得的档案进入不同的掉落池。
 
 ```json
 // data/example/mxt/creature_profile/spirit_wolf.json

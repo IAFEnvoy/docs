@@ -75,6 +75,7 @@ Furnaces, forge tables, drawing tables and their workflows are provided by three
 | Artifacts | Items become artifacts via `artifact`: `items` claims them, `spirit_capacity` sets a per-aura ceiling, and `abilities` names what carrying it grants. An artifact declares itself a flying mount (speed, seats, fuel, looks) that a technique-granted flying skill takes from either hand; storage is another ability type. |
 | Economy | Items can be defined as currency with a value, supporting exchange and change; players can trade directly with each other, or use trade stations and cheques to settle transactions. |
 | Curios Slots | Players have Curios slots for a back weapon, a belt item and four artifacts, rendered on the character and swappable with the main hand by keybind. |
+| [Energy Shields](./datapack/json/energy_shield.md) | Fixed and player-following spheres filter entry and exit independently, intercept projectiles and show cracks as durability falls. |
 | Friend and Foe Identification | Every player keeps a list of the players they treat as their own, for the session or saved with the world; other mods or scripts can answer the same question through a TriState event asked by player id. |
 
 ## Links {#links}

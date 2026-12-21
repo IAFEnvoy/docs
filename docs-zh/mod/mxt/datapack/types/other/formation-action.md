@@ -311,3 +311,13 @@ FTB Chunks 已安装且其全局保护未停用时，视为存在生效的领地
 ```
 
 阵法拆除时，先对跟踪的实体执行一次 `entity_action` 并撤销授予，再执行 `block_action`。方块行为无法访问跟踪的实体，因此实体清理先于方块清理。
+
+### `mxt:shield` {#mxt-shield}
+
+阵法激活时在阵心展开固定护盾，由阵法的首位所有者持有。护盾半径取自 `shield` 引用的[能量护盾](../../json/energy_shield.md)定义。阵法每次维护成功且分到指定灵气时，`repair` 公式用 `absorbed_aura` 读取本期实际分到的量。可通过 `maintenance_costs` 额外设置固定维护费用。所有者支付和储备支出不计入该值。计算结果四舍五入为整数，最多补到最大耐久。
+
+```json
+{ "type": "mxt:shield", "shield": "example:dome", "aura": "example:spirit_power", "repair": "absorbed_aura * 0.2" }
+```
+
+维护节拍为护盾续期，撤阵时关闭护盾。护盾破碎后，重新激活阵法才能再展开。

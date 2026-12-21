@@ -334,3 +334,19 @@ This is the natural way to bind a passive `mxt:modifier` to gear. `slots` takes 
 <span id="reincarnation-generation" />
 
 See [Reincarnation's entity conditions](../../../../reincarnation/datapack.md#conditions) for the lifespan and life-number predicates.
+
+### `mxt:creature_profile` {#mxt-creature-profile}
+
+Matches the target entity’s assigned creature profile. The required `profiles` array accepts profile IDs and `#` tags, and any match passes. Entities without a profile and empty arrays never match.
+
+```json
+{ "type": "mxt:creature_profile", "profiles": ["example:spirit_wolf", "#example:forest_beasts"] }
+```
+
+### `mxt:player_downed` {#mxt-player-downed}
+
+Passes for a server-side player who is still downed and can be revived through PlayerRevive. Returns `false` when PlayerRevive is absent.
+
+```json
+{ "type": "mxt:player_downed" }
+```

@@ -1,14 +1,55 @@
 ---
 title: Cultivator NPCs
-description: Inspect cultivators, ask to learn techniques, and spawn or configure NPCs with commands.
 ---
 
-## Inspect and Talk
+Install NPCOverhaul alongside MiXianTu and provide an actor and behavior in a data pack. Use NPCOverhaul to configure appearance, spawning, dialogue, and combat behavior. An operator can summon a configured actor with `/npc summon <actor ID>`.
 
-With Jade installed, look at a cultivator to see its profile, identity, cultivation paths, and visible realm stages. You can toggle **Cultivator Information** in Jade's plugin settings. Wanderer and mountain guard are identities. Sword cultivation, talisman cultivation, and alchemy are cultivation paths. A cultivator can pursue two paths.
+Use `initial_samples` to draw identity and cultivation paths. Use `on_initialize` with a `saturn:entity` action whose `subject` is `npc` to grant a spirit root or [teach a technique](../datapack/types/action/entity_action_types.md#mxt-learn-technique). Behavior tasks can start and stop cultivation and [attempt breakthroughs](../datapack/types/action/entity_action_types.md#mxt-attempt-breakthrough) periodically.
 
-Right-click with an empty main hand to talk to a cultivator. The greeting appears in chat. When your favor meets the profile's threshold, you can click **Ask to learn** for a technique the cultivator knows and can teach. Stay within interaction range and keep the cultivator in sight. You must also meet the technique's learning conditions.
+For ledger actors, use `persistent_attachments` to include `mxt:spirit_identity`, `mxt:cultivation`, `mxt:technique`, `saturn:resource_holder`, and `saturn:ability_holder` as needed. Use `jade_tooltip` for sampled identity and cultivation paths. With Jade installed, MiXianTu displays the entity’s visible realm stages from its cultivation data.
 
-Operators can spawn cultivators, bind profiles, and set schedule points with commands. [`/mxt npc`](./commands/npc.md)
+## Data pack example {#actor-example}
 
-Profiles define identities, weighted cultivation paths, random starting pools, schedules, and teachable techniques. [Cultivator profile reference](../datapack/json/npc_profile.md)
+Place this definition in `data/example/npco/actor/wandering_cultivator.json`. It draws one identity and one cultivation path, with a 5% chance of drawing a second path from the remaining candidates.
+
+```json
+{
+  "schema_version": 1,
+  "name": "Wandering Cultivator",
+  "storage": "ledger",
+  "initial_samples": [
+    {
+      "variable": "example:identity",
+      "candidates": [
+        {
+          "value": "Wanderer"
+        }
+      ]
+    },
+    {
+      "variable": "example:direction",
+      "candidates": [
+        {
+          "value": "Sword cultivation"
+        },
+        {
+          "value": "Talisman cultivation"
+        }
+      ],
+      "extra": [
+        {
+          "variable": "example:second_direction",
+          "chance": 0.05
+        }
+      ]
+    }
+  ],
+  "jade_tooltip": [
+    "Identity: {example:identity}",
+    "Cultivation path: {example:direction}",
+    "Second path: {example:second_direction}"
+  ]
+}
+```
+
+To enable autonomous cultivation, reference an NPCOverhaul behavior with the actor’s `behavior` field. Call `mxt:cultivate` on task entry and `mxt:stop_cultivating` on exit. Use `periodic.actions` to call `mxt:attempt_breakthrough`. Wrap each call in `saturn:entity` with `npc` as the subject.

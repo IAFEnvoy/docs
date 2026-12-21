@@ -52,6 +52,8 @@ The rules shared by every definition are on [Datapack Conventions](./conventions
 
 Workstation process definitions, recipes and bindings are documented under [Alchemy Workstations](../addons/alchemy/index.md), [Forging Workstations](../addons/forging/index.md) and [Talisman Workstations](../addons/talisman/index.md).
 
+Cultivators are configured through NPCOverhaul actor and behavior JSON. See the [cultivator data pack example](../player-guide/cultivators.md#actor-example).
+
 ## Module Pages {#module-pages}
 
 - [resource: Resources and Resource Bars](../../../library/saturn/data/resource.md)

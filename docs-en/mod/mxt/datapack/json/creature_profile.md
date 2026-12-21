@@ -44,7 +44,7 @@ The entry level's own `configuration` is what the creature is **born with**: gra
 
 **Ending the contract clears this chain's record** (both releasing it and the beast dying count): with the record gone the beast falls back to its entry level and the abilities the levels granted are revoked with it. While the contract holds, the level travels with the creature, so it survives a trip into the Spirit Beast Bag and back out; `/contract info` reads out the level it is on.
 
-**Extra drops are not managed by the profile**: anything other than the inner core belongs in a vanilla loot table (the entity's own loot table, or a loot modifier attached to it). To split pools by a cultivator's state, use the loot conditions the mod registers - `mxt:realm`, `mxt:has_ability`, `mxt:has_curse`, `mxt:has_spirit_root`, `mxt:has_element`, `mxt:has_physique`, `mxt:technique` - see [Loot and Criteria](../loot-and-criteria.md).
+Configure drops other than the inner core in vanilla loot tables or loot modifiers. Use the [`mxt:creature_profile`](../loot-and-criteria.md#mxt-creature-profile) loot condition to give mobs of the same type different drops based on their assigned profiles.
 
 ```json
 // data/example/mxt/creature_profile/spirit_wolf.json

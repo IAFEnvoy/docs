@@ -30,6 +30,7 @@ The table below lists the shared datapack registries provided by MiXianTu and Sa
 | `cultivation` | `mxt/cultivation` | One cultivation routine: which ambient aura it absorbs, what it does every tick and on a tick that settles, and what it costs and yields. |
 | `spirit_herb` | `mxt/spirit_herb` | Spirit herb metadata for existing items. |
 | `medicinal_property` | `mxt/medicinal_property` | Medicinal identities: the identity of one medicinal effect. |
+| [`energy_shield`](./energy_shield.md) | `mxt/energy_shield` | Spherical energy shields, entry and exit rules, attacks and blast protection, and break actions. |
 | `formation` | `mxt/formation` | Formation lifecycle and aura overrides. |
 | `formation_shape` | `mxt/formation_shape` | The figure a formation draws: circles and polylines, and the paint, density and growth window each stroke carries. |
 | `tribulation` | `mxt/tribulation` | A tribulation: its start gate, timeline beats, and what happens on success or failure. |

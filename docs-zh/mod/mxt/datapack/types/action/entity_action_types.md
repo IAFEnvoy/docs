@@ -233,7 +233,7 @@ description: 模组注册的全部内置实体行为类型，以及每种类型�
 | `guard_width` | 浮点数 | `0.52` | 护手宽度，范围 `0.01`–`32`。 |
 | `scale` | 浮点数 | `1` | 整体缩放，范围 `0.01`–`32`。 |
 | `lifetime` | 整数 | `80` | 存活时间，单位为 tick，范围 `1`–`72000`。 |
-| `collide_action` | 实体行为 | 无 | 撞到实心方块时执行的行为。写了它剑气才会在撞到后消失；不写则直接穿过方块。 |
+| `collide_action` | 实体行为 | 无 | 撞到实心方块或被[能量护盾](../../json/energy_shield.md)拦截时在命中点执行。不写时可穿过方块，被护盾拦截仍会消失。 |
 
 ```json
 {
@@ -385,6 +385,46 @@ description: 模组注册的全部内置实体行为类型，以及每种类型�
 
 字段与用法见[转生实体行为](../../../../reincarnation/datapack.md#actions)。
 
+### `mxt:open_shield` {#mxt-open-shield}
+
+`shield` 必填，引用[能量护盾](../../json/energy_shield.md)。固定盾以行为位置为中心，跟随盾要求执行者为玩家。
+
+```json
+{
+  "type": "mxt:open_shield",
+  "shield": "example:dome"
+}
+```
+
+### `mxt:repair_shield` {#mxt-repair-shield}
+
+修复指定 `shield` 的一个现有实例。行动者必须是护盾所有者，或由所有者的好友关系认可。行动位置在多个符合条件的受损护盾内时，选择球心最近的一个。`amount` 支持数字提供式，四舍五入到整数，最多补至最大耐久。可选 `costs` 由行动者支付。护盾完好、已破裂、已过期、无限耐久、无权修复或资源不足时，动作不产生修复。没有可修护盾时不会扣除行为的 `costs`。修复保留原位置与到期时间。
+
+```json
+{
+  "type": "mxt:repair_shield",
+  "shield": "example:dome",
+  "amount": 2,
+  "costs": [{ "type": "saturn:resource", "resource": "example:qi", "amount": 3 }]
+}
+```
+
+### `mxt:learn_technique` {#mxt-learn-technique}
+
+让目标活体实体尝试学习 `technique` 指定的已注册功法。学习条件与功法互斥规则照常生效，未通过时不学习。
+
+```json
+{ "type": "mxt:learn_technique", "technique": "example:sword_manual" }
+```
+
+### `mxt:attempt_breakthrough` {#mxt-attempt-breakthrough}
+
+让目标活体实体尝试在 `aura` 指定的已注册灵气上突破。突破要求、消耗和成功动作照常生效。
+
+```json
+{ "type": "mxt:attempt_breakthrough", "aura": "example:qi" }
+```
+
 ### `mxt:cultivate` {#mxt-cultivate}
 
 让目标**开始运功**。
@@ -415,3 +455,11 @@ description: 模组注册的全部内置实体行为类型，以及每种类型�
 :::info 嵌套值
 `mxt:if_else` 接受一个[实体条件](../condition/entity_condition_types.md)；`mxt:passenger_action` 与 `mxt:riding_action` 接受实体行为、[双实体行为](./bientity_action_types.md)和[双实体条件](../condition/bientity_condition_types.md)；`mxt:explode` 用[方块条件](../condition/block_condition_types.md)筛选受保护的方块。
 :::
+
+### `mxt:revive_player` {#mxt-revive-player}
+
+在服务端救起仍处于 PlayerRevive 倒地状态的目标玩家，使用 PlayerRevive 的复活结算。普通活体、已死亡的玩家以及未安装 PlayerRevive 时均无效果。
+
+```json
+{ "type": "mxt:revive_player" }
+```

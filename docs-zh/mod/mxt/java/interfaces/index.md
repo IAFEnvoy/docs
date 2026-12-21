@@ -8,12 +8,13 @@ title: 接口
 
 这些接口供 Java 附属实现扩展能力，或调用框架服务。实现对象包括生物、物品、方块实体与轮盘条目；调用场景包括读取状态与执行操作。可由数据包表达的规则应优先使用数据包。
 
-按用途分成六组，一页一个接口：
+按用途分成七组，一页一个接口：
 
 | 分组 | 接口 | 在哪 |
 | --- | --- | --- |
 | 灵气存取 | [AuraHandler](./aura/aura-handler.md)、[ItemAuraAccess](./aura/item-aura-access.md)、[UseItemAuraAccess](./aura/use-item-aura-access.md) | `com.iafenvoy.mxt.api` |
 | 生物契约 | [Contractable](./creature/contractable.md)、[ContractOperations](./creature/contract-operations.md)、[CaptureListener](./creature/capture-listener.md)、[Perchable](./creature/perchable.md) | `com.iafenvoy.mxt.api` |
+| 弹射物 | [ShieldProjectile](./projectile/shield-projectile.md) | `com.iafenvoy.mxt.api` |
 | 轮盘与按键 | [WheelMenuEntry](./wheel/wheel-menu-entry.md)、[WheelSource](./wheel/wheel-source.md)、[WheelEntryKind](./wheel/wheel-entry-kind.md)、[Togglable](./wheel/togglable.md) | 前三个在 `api`，`Togglable` 在 `data/ability` |
 | 定义与消耗 | [Cost](./definition/cost.md)、[TooltipAppender](./definition/tooltip-appender.md) | `api`、`data/cost`、NeoForge |
 | 通用供热 | [AlchemyHeatSource](./alchemy/alchemy-heat-source.md) | `com.iafenvoy.mxt.api` |

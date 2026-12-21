@@ -334,3 +334,19 @@ description: 模组注册的全部内置实体条件类型，以及每种类型�
 <span id="reincarnation-generation" />
 
 寿元与世数判定详见[转生实体条件](../../../../reincarnation/datapack.md#conditions)。
+
+### `mxt:creature_profile` {#mxt-creature-profile}
+
+匹配目标实体当前持有的生物档案。`profiles` 为必填数组，可混用档案 ID 与 `#` 标签，匹配任一项即通过。实体没有档案或数组为空时不通过。
+
+```json
+{ "type": "mxt:creature_profile", "profiles": ["example:spirit_wolf", "#example:forest_beasts"] }
+```
+
+### `mxt:player_downed` {#mxt-player-downed}
+
+目标是仍可被 PlayerRevive 救起的服务端玩家时通过。未安装 PlayerRevive 时返回 `false`。
+
+```json
+{ "type": "mxt:player_downed" }
+```

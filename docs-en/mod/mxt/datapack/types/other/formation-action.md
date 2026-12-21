@@ -311,3 +311,13 @@ This is the **upkeep period** setting (20 ticks) and does not throttle itself; f
 ```
 
 When a formation is dismantled, **every entity it was tracking runs first** (its `entity_action` and the release of what it was granted), and only then does `block_action` run — a block action cannot see entities, so that is the only order available.
+
+### `mxt:shield` {#mxt-shield}
+
+Activation raises a fixed shield at the formation center, owned by the primary owner. The `shield` [definition](../../json/energy_shield.md) sets its radius. The module draws aura on the upkeep beat. Use `maintenance_costs` to add a fixed upkeep charge. After successful upkeep with a positive allocation of the configured `aura`, the `repair` formula receives that allocation as `absorbed_aura`. Payments from stored aura and the owner account do not contribute to that value. The result rounds to whole durability points and is capped at maximum durability.
+
+```json
+{ "type": "mxt:shield", "shield": "example:dome", "aura": "example:spirit_power", "repair": "absorbed_aura * 0.2" }
+```
+
+Upkeep renews the shield and deactivation closes it. Reactivate the formation to raise a broken shield again.

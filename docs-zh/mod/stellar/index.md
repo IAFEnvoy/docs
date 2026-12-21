@@ -21,7 +21,7 @@ Stellar（模组 ID `stellar`）用模拟宇宙替换 Minecraft 的天空。默�
 
 | 配置 ID | 内容 |
 | --- | --- |
-| `stellar:solar` | 默认太阳系，包含太阳、八颗行星和卫星 |
+| `stellar:solar` | 默认太阳系，包含太阳、八颗行星、冥王星和卫星，背景绘制 Stellarium 星表中的 5,046 颗恒星 |
 | `stellar:triple` | 从行星上观测互相施加引力的三颗恒星 |
 | `stellar:black_hole` | 带动态吸积盘和引力透镜的黑洞 |
 | `stellar:ring` | 中心天体和 48 颗卫星，采用 Barnes–Hut 求解器 |

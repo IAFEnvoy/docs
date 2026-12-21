@@ -101,7 +101,7 @@ Everything [Define an Ability](./add-an-ability.md) taught still applies: this a
 - `lifetime` is in ticks, `80` (four seconds) by default, range `1`–`72000`.
 - When it runs out the aura **disappears**: no explosion, no trace, no action runs. It is just gone.
 - The aura **has no gravity**, and the velocity it was spawned with is all the velocity it ever has: unless something else accelerates it, it flies in a straight line.
-- With no `collide_action`, `lifetime` is the aura's only ending — it passes through blocks until the time runs out.
+- Without `collide_action`, the aura passes through blocks but can still be intercepted by an [energy shield](../datapack/json/energy_shield.md). If configured, the action runs at the shield impact point too.
 
 ## Step 4 — What It Does on Impact {#step-4-—-what-it-does-on-impact}
 
@@ -158,7 +158,7 @@ This file rather than a new granting route, because in [Define an Ability](./add
 1. Learn the technique first: `/give @s kubejs:azure_manual[mxt:technique="example:azure_breath"]` and right-click it, then `/saturn ability list` should show `example:sword_aura`.
 2. Put the ability in one of the wheel's main cells, hold `R` to point at it and press `V` (the wheel use key by default): `8` `example:qi` is spent and the aura flies along your look direction. Fired into open air it should vanish on its own after 40 ticks, leaving nothing behind.
 3. Fire it at a wall: the aura runs `mxt:explode` on the block it hits, an explosion appears there, and the aura disappears at the same moment. Add `"interaction": "none"` and try again — the explosion becomes looks only, touching neither blocks nor entities.
-4. Delete the whole `collide_action` block, reopen the world and fire at the wall again: the aura passes through and flies until its `lifetime` runs out. That is what "no `collide_action` means no collision" looks like.
+4. Delete the whole `collide_action` block, reopen the world and fire at the wall again: the aura passes through and flies until its `lifetime` runs out. Keep shields out of the test path.
 5. Change `blade_color` to `#40C778D9`, reopen the world and look again: the blade is now translucent. `blade_color` and `aura_color` change the inner and outer layers separately, and `radial_flame` set to `true` turns the flames outward instead of upward.
 6. Write `speed` as `0` and reopen the world: it is not a finite positive number, so that cast spawns nothing at all (the command still reports a successful cast — do not read that as "an aura was spawned").
 
@@ -167,7 +167,7 @@ This file rather than a new granting route, because in [Define an Ability](./add
 | Symptom | Cause |
 | --- | --- |
 | Pressing it does nothing | `speed` is not a finite positive number, or the ability is of a type that does not run actions at all (`mxt:modifier` / `mxt:mount` / `mxt:storage` and friends do not read `entity_action`). |
-| The aura flies through a block it should have hit | There is no `collide_action`. Without one it passes through everything until `lifetime` runs out. |
+| The aura flies through a block it should have hit | There is no `collide_action`. Without one it passes through solid blocks. |
 | The aura flies through a creature | The collision checks solid blocks only, not entities and not fluids. To hit somebody, give the impact action an area of its own. |
 | The aura vanished at the wall and nothing happened | A `collide_action` is written but that action does nothing (an `mxt:no_op`, say), or the caster is no longer there (logged off, chunks unloaded) — the latter skips the action while the aura still disappears. |
 | The explosion hurts you | The impact action's acting entity is the one who launched the aura and its position is the impact point, so firing into a wall at arm's length puts him inside the blast. If you do not want that, use an impact action that cannot hurt the caster back. |

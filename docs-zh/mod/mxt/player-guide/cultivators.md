@@ -1,14 +1,55 @@
 ---
 title: 修士 NPC
-description: 查看修士的身份和修行方向、请教功法，以及用命令生成和配置修士。
 ---
 
-## 查看与交谈
+同时安装 NPCOverhaul 和 MiXianTu，并在数据包中提供 actor 与行为定义。外观、生成、对话和战斗行为由 NPCOverhaul 配置。管理员可以用 `/npc summon <actor ID>` 召唤配置好的修士。
 
-装有 Jade 时，瞄准修士可查看档案、身份、修行方向和可见境界。「修士信息」可以在 Jade 插件设置中单独关闭。游方散修、守山修士属于身份，剑修、符修、丹师属于修行方向。同一修士可以兼修两个方向。
+通过 `initial_samples` 抽取身份和修行方向。`on_initialize` 中可用 `saturn:entity` 动作授予灵根或[学习功法](../datapack/types/action/entity_action_types.md#mxt-learn-technique)，执行主体选 `npc`。行为任务可以启停修炼，也可以定期[尝试突破](../datapack/types/action/entity_action_types.md#mxt-attempt-breakthrough)。
 
-用空主手右键与修士交谈。修士会在聊天中给出问候。达到档案的好感门槛后，可以点击「向对方请教」学习修士已掌握、并允许传授的功法。请教时需留在交互距离内并能看见对方，玩家自身也要满足功法的学习条件。
+账本模式下，按需在 `persistent_attachments` 中列出 `mxt:spirit_identity`、`mxt:cultivation`、`mxt:technique`、`saturn:resource_holder` 和 `saturn:ability_holder`。用 `jade_tooltip` 展示抽出的身份与修行方向。安装 Jade 后，MiXianTu 从实体的修炼数据读取可显示的境界。
 
-管理员可用命令生成、绑定修士并设置日程点位。 [`/mxt npc`](./commands/npc.md)
+## 数据包示例 {#actor-example}
 
-档案可配置身份、修行方向的权重、初始修行随机池、日程和传授清单。 [修士档案参考](../datapack/json/npc_profile.md)
+将下面的定义放在 `data/example/npco/actor/wandering_cultivator.json`。身份固定从示例分组抽取一个，修行方向从两项中抽取一个，并有 5% 概率从剩余候选抽取第二个。
+
+```json
+{
+  "schema_version": 1,
+  "name": "游方修士",
+  "storage": "ledger",
+  "initial_samples": [
+    {
+      "variable": "example:identity",
+      "candidates": [
+        {
+          "value": "游方散修"
+        }
+      ]
+    },
+    {
+      "variable": "example:direction",
+      "candidates": [
+        {
+          "value": "剑修"
+        },
+        {
+          "value": "符修"
+        }
+      ],
+      "extra": [
+        {
+          "variable": "example:second_direction",
+          "chance": 0.05
+        }
+      ]
+    }
+  ],
+  "jade_tooltip": [
+    "身份: {example:identity}",
+    "修行方向: {example:direction}",
+    "第二方向: {example:second_direction}"
+  ]
+}
+```
+
+要加入自主修行，在 actor 中通过 `behavior` 引用 NPCOverhaul 行为定义。任务的 `on_enter` 和 `on_exit` 分别调用 `mxt:cultivate` 和 `mxt:stop_cultivating`。`periodic.actions` 可调用 `mxt:attempt_breakthrough`。这些动作均使用 `saturn:entity`，主体为 `npc`。

@@ -61,6 +61,7 @@ description: MiXianTu 提供的战利品函数、战利品条件与进度准则�
 | `mxt:has_spirit_root` | 该实体拥有该灵根 | `spirit_root` |
 | `mxt:has_element` | 该实体**启用**的灵根命名的元素中有一个出现在 `elements` 里 | `elements` |
 | `mxt:has_physique` | 该实体拥有该体质 | `physique` |
+| `mxt:creature_profile` | 匹配指定生物档案 | — |
 | `mxt:technique` | 该实体学过所列出的功法 | — |
 
 每个条件都有的那个字段：
@@ -99,6 +100,15 @@ description: MiXianTu 提供的战利品函数、战利品条件与进度准则�
   ]
 }
 ```
+
+### `mxt:creature_profile` {#mxt-creature-profile}
+
+匹配目标实体当前持有的生物档案。`profiles` 为必填数组，可混用档案 ID 与 `#` 标签，匹配任一项即通过。实体没有档案或数组为空时不通过。 `entity` 默认为 `this`，在实体掉落表中指掉落来源实体。
+
+```json
+{ "condition": "mxt:creature_profile", "profiles": ["example:spirit_wolf", "#example:forest_beasts"] }
+```
+
 
 ## 战利品函数 {#战利品函数}
 

@@ -29,6 +29,7 @@ hide_table_of_contents: true
 | `cultivation` | `mxt/cultivation` | 一次运功法门：吸收哪些环境灵气、每 tick 做什么、结算成功那一拍做什么、代价与收获。 |
 | `spirit_herb` | `mxt/spirit_herb` | 已有物品的灵植元数据。 |
 | `medicinal_property` | `mxt/medicinal_property` | 药性身份：一种药用效果的身份。 |
+| [`energy_shield`](./energy_shield.md) | `mxt/energy_shield` | 球形能量护盾的半径、进出权限、攻击与爆炸拦截及破盾行为。 |
 | `formation` | `mxt/formation` | 阵法生命周期和灵气覆写。 |
 | `formation_shape` | `mxt/formation_shape` | 阵法画出来的图形：折线与圆两种笔画，以及每笔自己的颜色、疏密与生长窗口。 |
 | `tribulation` | `mxt/tribulation` | 天劫：启动门槛、时间线节拍与成败行为。 |

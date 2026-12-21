@@ -1,16 +1,16 @@
 ---
-title: /resource
+title: /mxt resource
 ---
 
-# `/resource`
+# `/mxt resource`
 
 <span id="resource" />
 
-`/resource` 管的是**数值账户**（`saturn:resource`）：读或改写自己身上某一份数值，以及看那份数值声明的[资源条](../../../../library/saturn/data/resource.md)现在会算出什么。**写入需要 gamemaster 权限，查询不需要。**
+`/mxt resource` 管的是**数值账户**（`saturn:resource`）：读或改写自己身上某一份数值，以及看那份数值声明的[资源条](../../../../library/saturn/data/resource.md)现在会算出什么。**写入需要 gamemaster 权限，查询不需要。**
 
 <div className="cmd-tree">
 
-- `/resource ...`
+- `/mxt resource ...`
 
   不填参数时列出**全部资源条**的原始值。
 
@@ -35,9 +35,9 @@ title: /resource
 资源条是**定义里声明**的东西（数值自己的 `bars` 数组），它描述这条在哪里画、画成什么样、按什么上下文取数、什么时候才画。这条命令把它当时算出的东西全打出来：
 
 ```
-/resource
-/resource example:qi bar
-/resource example:qi bar 0
+/mxt resource
+/mxt resource example:qi bar
+/mxt resource example:qi bar 0
 ```
 
 每条打一整行：数值 ID 与它在 `bars` 里的下标、上下文给它的显示名、上下文 ID、当前值、下限、上限、**未截断的百分比**、锚点与顺序。上限取"定义里写的 `maximum`，没写才用上下文算出来的"；百分比是 `(当前值 − 下限) / (上限 − 下限)`，所以它可以超过 100 或为负，命令**不做钳制**——这正是它的用途：核对一条条为什么画成满的或空的。
@@ -50,8 +50,8 @@ title: /resource
 
 ## 顶层别名 {#顶层别名}
 
-`/resource` 由服务端配置的**「命令别名」标签页**控制（条目名 `resource`，默认开启）；关闭后 `/mxt resource` 照旧可用。
+顶层 `/resource` 由 Saturn 提供。MXT 的资源条诊断使用 `/mxt resource`。
 
 ## 权限 {#权限}
 
-`/resource <id> set` 需要 gamemaster 权限，其余节点不需要。`set` 是**直接改写**：不经过上下限钳制，也不问条件——它写给管理员调数据用，不是玩家行为。
+`/mxt resource <id> set` 需要 gamemaster 权限，其余节点不需要。`set` 是**直接改写**：不经过上下限钳制，也不问条件——它写给管理员调数据用，不是玩家行为。

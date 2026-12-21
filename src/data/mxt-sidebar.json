@@ -146,11 +146,6 @@
             "en": "/lightning"
           },
           {
-            "page": "player-guide/commands/npc",
-            "zh": "/mxt npc",
-            "en": "/mxt npc"
-          },
-          {
             "page": "player-guide/commands/physique",
             "zh": "/physique",
             "en": "/physique"
@@ -524,16 +519,6 @@
             "en": "Registry Overview"
           },
           {
-            "page": "datapack/json/information_row",
-            "zh": "information_row（信息行）",
-            "en": "Information Rows (information_row)"
-          },
-          {
-            "page": "datapack/json/information_group",
-            "zh": "information_group（信息分组）",
-            "en": "Information Groups (information_group)"
-          },
-          {
             "text": {
               "zh": "合成表",
               "en": "Recipes"
@@ -545,11 +530,6 @@
                 "en": "spirit_crafting"
               }
             ]
-          },
-          {
-            "page": "datapack/json/ability_affinity",
-            "zh": "ability_affinity（技能元素亲和）",
-            "en": "ability_affinity"
           },
           {
             "page": "datapack/json/ability",
@@ -567,6 +547,11 @@
                 "en": "Mount Renderers (mount_render_type)"
               }
             ]
+          },
+          {
+            "page": "datapack/json/ability_affinity",
+            "zh": "ability_affinity（技能元素亲和）",
+            "en": "ability_affinity"
           },
           {
             "page": "datapack/json/artifact",
@@ -606,11 +591,6 @@
             "en": "creature_profile"
           },
           {
-            "page": "datapack/json/npc_profile",
-            "zh": "npc_profile（修士档案）",
-            "en": "npc_profile"
-          },
-          {
             "page": "datapack/json/cultivation",
             "zh": "cultivation（修炼方式）",
             "en": "cultivation"
@@ -648,6 +628,11 @@
             "en": "Element Reactions"
           },
           {
+            "page": "datapack/json/energy_shield",
+            "zh": "energy_shield（能量护盾）",
+            "en": "energy_shield"
+          },
+          {
             "page": "datapack/json/formation",
             "zh": "formation（阵法）",
             "en": "formation",
@@ -675,6 +660,16 @@
             "page": "datapack/json/heat_source",
             "zh": "heat_source（供热方块）",
             "en": "heat_source"
+          },
+          {
+            "page": "datapack/json/information_group",
+            "zh": "information_group（信息分组）",
+            "en": "Information Groups (information_group)"
+          },
+          {
+            "page": "datapack/json/information_row",
+            "zh": "information_row（信息行）",
+            "en": "Information Rows (information_row)"
           },
           {
             "page": "datapack/json/item_aura",
@@ -717,23 +712,6 @@
             "en": "quality"
           },
           {
-            "page": "datapack/json/secret_realm",
-            "zh": "secret_realm（秘境）",
-            "en": "secret_realm",
-            "items": [
-              {
-                "page": "datapack/types/other/secret-realm-generation",
-                "zh": "secret_realm_generation_type（秘境生成方式）",
-                "en": "Secret Realm Generations (secret_realm_generation_type)"
-              }
-            ]
-          },
-          {
-            "page": "datapack/json/rift",
-            "zh": "rift（裂隙预设）",
-            "en": "Rift Presets (rift)"
-          },
-          {
             "page": "datapack/json/realm_stage",
             "zh": "realm_stage（境界阶段）",
             "en": "realm_stage"
@@ -752,6 +730,23 @@
                 "page": "datapack/types/other/resource-value-provider",
                 "zh": "resource_value_provider_type（资源数值来源）",
                 "en": "Resource Value Providers (resource_value_provider_type)"
+              }
+            ]
+          },
+          {
+            "page": "datapack/json/rift",
+            "zh": "rift（裂隙预设）",
+            "en": "Rift Presets (rift)"
+          },
+          {
+            "page": "datapack/json/secret_realm",
+            "zh": "secret_realm（秘境）",
+            "en": "secret_realm",
+            "items": [
+              {
+                "page": "datapack/types/other/secret-realm-generation",
+                "zh": "secret_realm_generation_type（秘境生成方式）",
+                "en": "Secret Realm Generations (secret_realm_generation_type)"
               }
             ]
           },
@@ -1015,6 +1010,19 @@
                 "page": "java/interfaces/creature/perchable",
                 "zh": "Perchable",
                 "en": "Perchable"
+              }
+            ]
+          },
+          {
+            "text": {
+              "zh": "弹射物",
+              "en": "Projectiles"
+            },
+            "items": [
+              {
+                "page": "java/interfaces/projectile/shield-projectile",
+                "zh": "ShieldProjectile",
+                "en": "ShieldProjectile"
               }
             ]
           },

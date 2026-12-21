@@ -233,7 +233,7 @@ Spawns a sword aura at the activation's launch position. Its tip follows the act
 | `guard_width` | Float | `0.52` | Guard width, `0.01`–`32`. |
 | `scale` | Float | `1` | Overall scale, `0.01`–`32`. |
 | `lifetime` | Integer | `80` | Lifetime in ticks, `1`–`72000`. |
-| `collide_action` | Entity action | none | The action run when the aura hits a solid block. Writing it is what makes the sword disappear on impact; without it the sword passes through blocks. |
+| `collide_action` | Entity action | none | Runs when the aura hits a solid block or is intercepted by an [energy shield](../../json/energy_shield.md). Without it, the aura passes through blocks but still disappears when a shield intercepts it. |
 
 ```json
 {
@@ -385,6 +385,46 @@ See [Reincarnation's entity actions](../../../../reincarnation/datapack.md#actio
 
 See [Reincarnation's entity actions](../../../../reincarnation/datapack.md#actions) for fields and usage.
 
+### `mxt:open_shield` {#mxt-open-shield}
+
+Set `shield` to an [energy shield](../../json/energy_shield.md) ID. Fixed shields use the action position. Following shields require a player actor.
+
+```json
+{
+  "type": "mxt:open_shield",
+  "shield": "example:dome"
+}
+```
+
+### `mxt:repair_shield` {#mxt-repair-shield}
+
+Repairs one existing instance of the specified `shield`. The acting entity must be the shield owner or recognized as a friend by the owner. If the action position lies inside multiple eligible damaged shields, it selects the one with the nearest center. `amount` accepts a number provider, rounds to a whole number, and is capped by the missing durability. The actor pays the optional `costs`. Full, broken, expired, and indestructible shields cannot be repaired. An ineligible target or failed payment leaves durability unchanged. The action charges no costs when it finds no eligible shield. Repair preserves the position and expiration time.
+
+```json
+{
+  "type": "mxt:repair_shield",
+  "shield": "example:dome",
+  "amount": 2,
+  "costs": [{ "type": "saturn:resource", "resource": "example:qi", "amount": 3 }]
+}
+```
+
+### `mxt:learn_technique` {#mxt-learn-technique}
+
+Attempts to learn the registered `technique` on the target living entity. The technique's learning condition and exclusivity rules apply. A refused attempt has no effect.
+
+```json
+{ "type": "mxt:learn_technique", "technique": "example:sword_manual" }
+```
+
+### `mxt:attempt_breakthrough` {#mxt-attempt-breakthrough}
+
+Attempts a breakthrough for the registered `aura` on the target living entity. The usual progression requirements, costs, and success actions apply.
+
+```json
+{ "type": "mxt:attempt_breakthrough", "aura": "example:qi" }
+```
+
 ### `mxt:cultivate` {#mxt-cultivate}
 
 Makes the target **start cultivating**.
@@ -415,3 +455,11 @@ It is the same path the player's own key uses to stop (including returning a flo
 :::info Nested Values
 `mxt:if_else` takes an [entity condition](../condition/entity_condition_types.md); `mxt:passenger_action` and `mxt:riding_action` take an entity action, a [bi-entity action](./bientity_action_types.md) and a [bi-entity condition](../condition/bientity_condition_types.md); `mxt:explode` filters protected blocks with a [block condition](../condition/block_condition_types.md).
 :::
+
+### `mxt:revive_player` {#mxt-revive-player}
+
+Revives a downed player on the server through PlayerRevive. Has no effect on other entities, dead players, or when PlayerRevive is absent.
+
+```json
+{ "type": "mxt:revive_player" }
+```

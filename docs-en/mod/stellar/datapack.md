@@ -90,11 +90,26 @@ Each `dimensions` key is a dimension ID. Dimensions that reference the same syst
 
 Add `daylight: {}` to make a body a light source. Optional `brightness` (`0` to `1`, default `1`) controls world lighting and telescope exposure. `heat` (nonnegative, default `1`) controls the API’s relative heat contribution. Moving light sources can set `maxDistance` and `fadeStart` in meters. Light fades smoothly from `fadeStart` and reaches zero at `maxDistance`. `fadeStart` defaults to `80%` of `maxDistance`.
 
-Omit `background` for no decorative sky. `seed` is the integer seed synchronized by the server, with a default of `0`. The `processors` array uses fully qualified type IDs in layer order, with at most 8 layers and 32,000 generated points in total.
+Omit `background` for no decorative sky. `seed` is the integer seed synchronized by the server, with a default of `0`. The `processors` array uses fully qualified type IDs in layer order, with at most 8 layers. Static processors can generate up to 32,000 points in total. The catalog layer has its own limit.
 
 | Background type | Parameters and defaults |
 | --- | --- |
 | `stellar:random_stars` | `count: 4000`, `brightness: 1` |
 | `stellar:milky_way` | `count: 9000`, `brightness: 1`, `tiltDeg: 60`, `widthDeg: 7` |
+| `stellar:star_catalog` | `brightness: 1` |
 
 `brightness` accepts values from `0` to `2`. To add a processor or renderer type, see the [developer API](./api.md).
+
+### Star catalog background {#star-catalog}
+
+The built-in Solar System uses `stellar:star_catalog` by default. To enable it in a custom system, use the following background configuration.
+
+```json
+{
+  "background": {
+    "processors": [{ "type": "stellar:star_catalog", "brightness": 1 }]
+  }
+}
+```
+
+The server synchronizes the processor settings, and the client reads the files in `config/stellar/stars/`. The `seed` does not affect catalog star positions. The processor supports Stellarium Hipparcos/Gaia DR3 binary catalog record types `0`, `1`, and `2`, with major version `0` and epoch `JD 2457389`. It keeps up to the 32,000 brightest records by apparent magnitude and draws their directions at the catalog epoch using their color indices. The layer draws stellar points and can be combined with other background processors. See [Catalog stars](./usage.md#star-catalog) for installation steps.

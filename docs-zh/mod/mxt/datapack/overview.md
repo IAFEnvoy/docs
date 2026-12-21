@@ -52,6 +52,8 @@ data/example/mxt/artifact/charm/ward_jade_talisman.json
 
 工作站工艺定义、配方与绑定见[炼丹工作站附属](../addons/alchemy/index.md)、[锻器工作站附属](../addons/forging/index.md)和[画符工作站附属](../addons/talisman/index.md)。
 
+修士通过 NPCOverhaul 的 actor 与行为 JSON 配置。见[修士 NPC 数据包示例](../player-guide/cultivators.md#actor-example)。
+
 ## 模块页面 {#模块页面}
 
 - [resource：资源与资源条](../../../library/saturn/data/resource.md)
