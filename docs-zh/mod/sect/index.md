@@ -10,7 +10,7 @@ Sect 添加了灵域（`sect:cultivation`）。大陆之间隔着海洋，山脉
 
 ## 安装并进入灵域
 
-1. 使用 **Minecraft 26.1.2** 和 **NeoForge 26.1.2.129 或更新版本**。本文对应 **Sect 1.0-beta.2**，模组 JAR 随附群青（Ultramarine）。联机时，服务端与每位玩家的客户端都要安装 Sect。
+1. 使用 **Minecraft 26.1.2** 和 **NeoForge 26.1.2.129 或更新版本**。客户端与服务端都要安装 **Sect 1.0.1** 和对应的 [Saturn 1.6.1](../../library/saturn/install.md)。Sect 已内置群青（Ultramarine），未内置 Saturn。
 2. 创建世界时开启**生成结构**。专用服务器使用 `generate-structures=true`。
 3. 用具备原版 `/tp` 权限的玩家执行下方命令。联机时，管理员可用 `/sect tp sect:cultivation <玩家>` 将指定玩家送入灵域。
 

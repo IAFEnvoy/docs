@@ -8,15 +8,20 @@ Use `SectApi` to find a player's domain, the name of its continent and the sects
 
 ## Setup
 
-This page covers the **Sect 1.0-beta.4** build with the extended geography API, tested with Minecraft 26.1.2, NeoForge 26.1.2.130 and Java 25. Older builds, including earlier JARs with the same version, may only expose `continentAt`, `plateAt` and continent-wide `sects`. Check that the JAR includes `DomainId`, then place it in your project's `libs/` directory:
+This page covers **Sect 1.0.1** and **Saturn 1.6.1**, tested on Minecraft 26.1.2, NeoForge 26.1.2.129 and Java 25. Put the Sect JAR in `libs/` and resolve Saturn through CurseMaven:
 
 ```groovy title="build.gradle"
+repositories {
+  maven { url = "https://cursemaven.com" }
+}
+
 dependencies {
-  implementation files('libs/sect-1.0-beta.4.jar')
+  implementation files('libs/sect-1.0.1.jar')
+  implementation "curse.maven:saturn-lib-1767455:10542352"
 }
 ```
 
-Declare `sect` as a runtime dependency in your mod metadata. Do not bundle a second copy. The entry point is `com.iafenvoy.mxt.sect.api.SectApi`. Import `ContinentId` and `AtlasName` from `com.iafenvoy.mxt.sect.atlas` and the other query models from `com.iafenvoy.mxt.sect.api`.
+Use `com.iafenvoy.mxt.sect.api.SectApi`. Declare runtime dependencies on `sect` and `saturn` without bundling them. Import `ContinentId` from `com.iafenvoy.mxt.sect.atlas`, `LocalizedName` from [Saturn](../../library/saturn/data/naming.md) (`com.iafenvoy.saturn.data.naming`), and other query models from `com.iafenvoy.mxt.sect.api`.
 
 ## Find sects in a player's domain
 
@@ -70,15 +75,15 @@ The table omits the first argument, `ServerLevel level`. Supply block coordinate
 | `locationAt(x, z) / locationAt(pos)` | `Optional<LocationInfo>` | Sample the exact terrain column, water and ownership. |
 | `locationAtAsync(x, z)` | `CompletableFuture<Optional<LocationInfo>>` | Sample a distant or unfamiliar location in the background. |
 | `continent(id)` | `Optional<ContinentInfo>` | Read the name, center, domain count, reach and scale. |
-| `continentName(id)` | `Optional<AtlasName>` | Get the continent name. |
+| `continentName(id)` | `Optional<LocalizedName>` | Get the continent name. |
 | `domains(continent)` | `CompletableFuture<List<DomainInfo>>` | List all domains in chart index order. |
 | `domain(domainId)` | `CompletableFuture<Optional<DomainInfo>>` | Read the name, theme, representative center and equivalent radius. |
-| `domainName(domainId)` | `CompletableFuture<Optional<AtlasName>>` | Get the domain name using the full sequence of themes. |
+| `domainName(domainId)` | `CompletableFuture<Optional<LocalizedName>>` | Get the domain name using the full sequence of themes. |
 | `sects(continent)` | `CompletableFuture<List<SectInfo>>` | Get a snapshot of primary sects on the continent. |
 | `sects(domainId)` | `CompletableFuture<List<SectInfo>>` | Filter by current position, excluding sects outside domains. |
 | `sect(continent, sectId)` | `CompletableFuture<Optional<SectInfo>>` | Resolve a sect within one continent. |
-| `sectName(continent, sectId)` | `CompletableFuture<Optional<AtlasName>>` | Resolve the current sect name. |
-| `countyName(root) / villageName(root)` | `Optional<AtlasName>` | Name a county or village by start chunk without verifying its existence. |
+| `sectName(continent, sectId)` | `CompletableFuture<Optional<LocalizedName>>` | Resolve the current sect name. |
+| `countyName(root) / villageName(root)` | `Optional<LocalizedName>` | Name a county or village by start chunk without verifying its existence. |
 | `invalidate()` | `void` | Discard runtime query state for this level. |
 
 ## Coordinates and ownership
@@ -100,7 +105,7 @@ var json = DomainId.CODEC.encodeStart(JsonOps.INSTANCE, domainId).getOrThrow();
 var restored = DomainId.CODEC.parse(JsonOps.INSTANCE, json).getOrThrow();
 ```
 
-Persist a sect with both `ContinentId.CODEC` and `SectInfo.Id.CODEC`. The latter stores the structure ID and start chunk, not the dimension. Resolve a corrected position with `sect(level, continent, sectId)`. Revalidate references after changes to the seed, generator settings or layout algorithm. Display names with an explicit locale such as `AtlasName.localized("en_us")`. Never use display names or enum ordinals as save keys.
+Persist a sect with both `ContinentId.CODEC` and `SectInfo.Id.CODEC`. The latter stores the structure ID and start chunk, not the dimension. Resolve a corrected position with `sect(level, continent, sectId)`. Revalidate references after changes to the seed, generator settings or layout algorithm. Display names with an explicit locale such as `name.localized("en_us")`. Never use display names or enum ordinals as save keys.
 
 ## Sect status and rollback
 
@@ -109,3 +114,13 @@ Persist a sect with both `ContinentId.CODEC` and `SectInfo.Id.CODEC`. The latter
 In-flight requests for the same target can share work within a level. Lists are immutable snapshots. Refresh them as needed rather than requesting a whole continent every tick. The first query may reserve chart names in saved data. Replacing the resource manager refreshes name caches. Unloading a level or stopping the server clears query services.
 
 For in-place rollback, pause caller tasks and call `SectApi.invalidate(level)` on the server thread for the old level. After the rollback tool restores and rebinds chunks, players and `SavedDataStorage`, call it again for the current level. Discard old snapshots and queued callbacks, then query again. Invalidation does not restore files or replace vanilla in-memory saved data. Restart the server if only files were restored. Sect does not automatically listen for Rewind rollbacks.
+
+
+## Site display names {#site-name}
+
+`SectInfo.name()` and `SectApi.sectName` return the original name. Use `SectApi.siteDisplayName(level, info)` to respect an external name override. It falls back to the original name. Check `SectApi.isAbandoned(level, SectSiteId.of(info))` rather than inferring abandonment from a name.
+
+```java
+LocalizedName name = SectApi.siteDisplayName(level, info);
+String label = name.localized(player.clientInformation().language());
+```

@@ -7,10 +7,22 @@ sidebar_position: 1
 
 ## 0. Dependencies and Installation
 
-- NeoForge 26.1.2 (`neo_version=26.1.2.99`), Java 25.
+- See [version and Java requirements](../index.md). The [name pool and snapshot API](../data/naming.md) works on both Saturn 1.6.1 builds.
 - exp4j (formula evaluation) is `jarJar`-ed into Saturn's own jar, so dependents do not need to declare it.
 - KubeJS is **`compileOnly`**: classes in `compat.kubejs` are only loaded when KubeJS is installed, and not having it installed does not affect startup.
 - Mods that depend on Saturn do not need to declare an optional dependency in `neoforge.mods.toml`; Saturn is a hard dependency.
+
+For Minecraft 26.1.2, add Saturn 1.6.1 through CurseMaven. For 1.21.1, use the file ID of the matching build instead.
+
+```groovy title="build.gradle"
+repositories {
+  maven { url = "https://cursemaven.com" }
+}
+
+dependencies {
+  implementation "curse.maven:saturn-lib-1767455:10542352"
+}
+```
 
 ---
 
@@ -61,7 +73,7 @@ One class per code registry (SaturnEntityActions, SaturnEntityConditions, Saturn
 
 ### 2.2 Data Pack Registries (`SaturnDatapackRegistries`)
 
-`saturn:resource`, `saturn:ability`, `saturn:trigger`, `saturn:incomplete`, `saturn:information_group` and `saturn:information_row` are registered by Saturn, and you only write JSON. For information row/Group directories, parameters and expression examples, see [data-driven information rows](../guides/information.md).
+`saturn:name_pool`, `saturn:resource`, `saturn:ability`, `saturn:trigger`, `saturn:incomplete`, `saturn:information_group` and `saturn:information_row` are registered by Saturn, and you only write JSON. For information row/Group directories, parameters and expression examples, see [data-driven information rows](../guides/information.md).
 
 - `saturn:incomplete` (`data/item/IncompleteMarker`): marks items that are not finished yet. The file holds a single `items` containing entries of `ItemMatcher` (item, tag, wildcard, regex, `ingredient`, and you can also use `type` to go through your own `item_matcher_entry_type`); any single match counts as a match, so overlaps need no ordering — every matching declaration draws the same corner marker. An empty `items` errors at load time: that can only be a file written halfway.
 - The marker is drawn by `render/item/IncompleteMarkerRenderer` with the texture `assets/saturn/textures/gui/incomplete.png`; on the client it registers one `IItemDecorator` per item, so the marker applies to the "stack" rather than the "item class", and tags and matchers that need to read stack data work as well.

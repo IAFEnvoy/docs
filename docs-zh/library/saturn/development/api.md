@@ -7,10 +7,22 @@ sidebar_position: 1
 
 ## 0. 依赖与安装
 
-- NeoForge 26.1.2（`neo_version=26.1.2.99`），Java 25。
+- [版本与 Java 要求](../index.md)。[命名词池与快照 API](../data/naming.md) 适用于 Saturn 1.6.1 的两个版本。
 - exp4j（公式求值）已 `jarJar` 进 Saturn 自己的 jar，依赖方不必声明。
 - KubeJS 是 **`compileOnly`**：`compat.kubejs` 的类只在装了 KubeJS 时被加载，没装不影响启动。
 - 依赖 Saturn 的模组不需要在 `neoforge.mods.toml` 里声明可选依赖；Saturn 是硬依赖。
+
+Minecraft 26.1.2 项目通过 CurseMaven 引入 Saturn 1.6.1。1.21.1 请改用对应构建的文件 ID。
+
+```groovy title="build.gradle"
+repositories {
+  maven { url = "https://cursemaven.com" }
+}
+
+dependencies {
+  implementation "curse.maven:saturn-lib-1767455:10542352"
+}
+```
 
 ---
 
@@ -61,7 +73,7 @@ public static final DeferredRegister<MapCodec<? extends EntityAction>> ACTIONS =
 
 ### 2.2 数据包注册表（`SaturnDatapackRegistries`）
 
-`saturn:resource`、`saturn:ability`、`saturn:trigger`、`saturn:incomplete`、`saturn:information_group`、`saturn:information_row` 由 Saturn 注册，你只写 JSON。信息行/Group 的目录、参数与表达式示例见 [数据驱动信息行](../guides/information.md)。
+`saturn:name_pool`、`saturn:resource`、`saturn:ability`、`saturn:trigger`、`saturn:incomplete`、`saturn:information_group`、`saturn:information_row` 由 Saturn 注册，你只写 JSON。信息行/Group 的目录、参数与表达式示例见 [数据驱动信息行](../guides/information.md)。
 
 - `saturn:incomplete`（`data/item/IncompleteMarker`）：把还没做完的物品标出来。文件里只有一个 `items`，装的是 `ItemMatcher` 的条目（物品、标签、通配、正则、`ingredient`，还能用 `type` 走自己的 `item_matcher_entry_type`）；任何一条命中就算命中，因此重叠不用排序——所有命中的声明画的是同一个角标。空 `items` 在加载期报错：那只能是写到一半的文件。
 - 角标由 `render/item/IncompleteMarkerRenderer` 画，贴图 `assets/saturn/textures/gui/incomplete.png`；它在客户端为每个物品注册一个 `IItemDecorator`，所以标记作用于“堆叠”而不是“物品类”，标签与需要读堆叠数据的匹配也能生效。

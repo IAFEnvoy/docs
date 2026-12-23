@@ -13,6 +13,7 @@ sidebar_position: 0
 | [未完成物品标记](./incomplete.md) | `saturn:incomplete` | `data/<namespace>/saturn/incomplete/` |
 | [信息行](./information-row.md) | `saturn:information_row` | `data/<namespace>/saturn/information_row/` |
 | [信息分组](./information-group.md) | `saturn:information_group` | `data/<namespace>/saturn/information_group/` |
+| [命名词池](./naming.md) | `saturn:name_pool` | `data/<namespace>/saturn/name_pool/` |
 
 定义按原生动态注册表生命周期在世界加载时读取；修改后重开世界或重启服务端。字段中的动作、条件、公式、取值器等是[类型对象](../types/index.md)，不是这些目录下的独立类型文件。
 

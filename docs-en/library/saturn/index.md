@@ -7,14 +7,12 @@ Saturn is a NeoForge development library for data-driven mods. Modpack authors c
 
 ## Supported versions
 
-| Item | Version used in this documentation |
-| --- | --- |
-| Minecraft | 26.1.2 |
-| NeoForge | 26.1.2.99 |
-| Java | 25 |
-| Saturn | 1.3.1 |
+| Minecraft | Minimum NeoForge | Java | Saturn |
+| --- | --- | --- | --- |
+| 26.1.2 | 26.1.2.99 | 25 | 1.6.1 |
+| 1.21.1 | 21.1.268 | 21 | 1.6.1 |
 
-This documentation describes the current API and data formats, organized by feature rather than release. System uses the published dependency `curse.maven:saturn-lib-1767455:9606807`.
+Use the JAR built for your Minecraft version. Both builds share the [name pool](./data/naming.md) JSON format. Java examples use the 26.1.2 class names unless noted.
 
 ## Start here
 

@@ -10,7 +10,7 @@ Sect adds the Cultivation Realm (`sect:cultivation`), a dimension of continents,
 
 ## Install and enter the realm
 
-1. Use **Minecraft 26.1.2** with **NeoForge 26.1.2.129 or later**. This guide covers **Sect 1.0-beta.2**. The Sect JAR bundles Ultramarine. For multiplayer, install Sect on the server and on each client.
+1. Use **Minecraft 26.1.2** with **NeoForge 26.1.2.129 or later**. Install **Sect 1.0.1** and the matching [Saturn 1.6.1](../../library/saturn/install.md) on both the server and every client. Sect bundles Ultramarine, but not Saturn.
 2. Enable **Generate Structures** when creating the world. On a dedicated server, use `generate-structures=true`.
 3. With the same permission as vanilla `/tp`, run the command below. On a server, an operator can send a player with `/sect tp sect:cultivation <player>`.
 

@@ -3,9 +3,9 @@ title: "安装与基础约定"
 sidebar_position: 1
 ---
 
-安装与 Minecraft 26.1.2 匹配的 NeoForge 和 Saturn JAR。依赖 Saturn 的玩法模组通常需要客户端与服务端同时安装。Saturn 的 exp4j 公式库已经包含在 JAR 内，不必另装；KubeJS 可选。
+按[版本表](./index.md)选择匹配的 NeoForge 和 Saturn 1.6.1 JAR，不要混用两个 Minecraft 版本的文件。依赖 Saturn 的玩法模组通常需要客户端与服务端同时安装。Saturn 的 exp4j 公式库已经包含在 JAR 内，不必另装；KubeJS 可选。
 
-客户端可选安装 ApricityUI 1.2.9 或更新版本。安装后，Saturn 的轮盘、轮盘配置和信息界面会自动切换到 ApricityUI。信息界面使用 Ore UI 主题。
+客户端可选安装 ApricityUI：Minecraft 26.1.2 需要 1.2.9 或更新版本，1.21.1 需要 1.2.9.1 或更新版本。安装后，Saturn 的轮盘、轮盘配置和信息界面会自动切换到 ApricityUI。信息界面使用 Ore UI 主题。
 
 安装 Jupiter 后，可在「模组 → Saturn → 配置」中调整轮盘、资源条和本地指令别名。界面会保存到 `config/saturn-client.toml` 和 `config/saturn-common.toml`。本地指令别名重新进入世界后生效。独立服务端的指令别名需编辑服务端的 `config/saturn-common.toml`，重启后生效。[Jupiter 文档](../jupiter/index.md)
 
@@ -26,6 +26,6 @@ Saturn 有两种注册表：
 
 ## 数据包与资源包
 
-数据定义放入世界数据包，图标、GUI 贴图和翻译放入客户端资源包。语言文件示例路径为 `assets/example/lang/zh_cn.json`。原生动态注册表条目在加载世界时构建，修改资源、技能、规则、信息行或分组后需要重开世界或重启服务端；不要把 `/reload` 当作任意动态注册表的热更新。
+数据定义放入世界数据包，图标、GUI 贴图和翻译放入客户端资源包。语言文件示例路径为 `assets/example/lang/zh_cn.json`。[命名词池](./data/naming.md)的译文是例外，放在服务端数据包的 `data/<namespace>/name_lang/`。原生动态注册表条目在加载世界时构建，修改资源、技能、规则、信息行或分组后需要重开世界或重启服务端；不要把 `/reload` 当作任意动态注册表的热更新。
 
 类型页中的 JSON 是字段值示例。若引用 `example:mana`、`example:heal` 等 ID，需要先创建对应定义。实体条件与原版 advancement 谓词的 JSON 格式不同，应按字段表填写。

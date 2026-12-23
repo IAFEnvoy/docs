@@ -8,15 +8,20 @@ sidebar_position: 5
 
 ## 接入
 
-本文对应含地理查询扩展的 **Sect 1.0-beta.4** 构建，验证环境为 Minecraft 26.1.2、NeoForge 26.1.2.130、Java 25。旧版或同版本早期 JAR 可能只有 `continentAt`、`plateAt` 和按大陆查询的 `sects`。确认依赖包含 `DomainId` 后，将 JAR 放入开发项目的 `libs/`：
+本文对应 **Sect 1.0.1** 与 **Saturn 1.6.1**，验证环境为 Minecraft 26.1.2、NeoForge 26.1.2.129、Java 25。将 Sect JAR 放入开发项目的 `libs/`，Saturn 通过 CurseMaven 引入：
 
 ```groovy title="build.gradle"
+repositories {
+  maven { url = "https://cursemaven.com" }
+}
+
 dependencies {
-  implementation files('libs/sect-1.0-beta.4.jar')
+  implementation files('libs/sect-1.0.1.jar')
+  implementation "curse.maven:saturn-lib-1767455:10542352"
 }
 ```
 
-在模组元数据中声明 `sect` 运行依赖，不要将它重复打包。入口是 `com.iafenvoy.mxt.sect.api.SectApi`。`ContinentId` 和 `AtlasName` 位于 `com.iafenvoy.mxt.sect.atlas`，其余查询模型位于 `com.iafenvoy.mxt.sect.api`。
+入口是 `com.iafenvoy.mxt.sect.api.SectApi`。在模组元数据中声明 `sect` 和 `saturn` 运行依赖，不要重复打包。`ContinentId` 位于 `com.iafenvoy.mxt.sect.atlas`，`LocalizedName` 来自 [Saturn 命名系统](../../library/saturn/data/naming.md)的 `com.iafenvoy.saturn.data.naming` 包，其余查询模型位于 `com.iafenvoy.mxt.sect.api`。
 
 ## 查询玩家所在界域的宗门
 
@@ -70,15 +75,15 @@ public final class PlayerGeography {
 | `locationAt(x, z) / locationAt(pos)` | `Optional<LocationInfo>` | 精确地形列，包含地貌、水域和各级归属。 |
 | `locationAtAsync(x, z)` | `CompletableFuture<Optional<LocationInfo>>` | 后台采样，适合首次查询远处位置。 |
 | `continent(id)` | `Optional<ContinentInfo>` | 名称、中心、界域数量、范围和比例。 |
-| `continentName(id)` | `Optional<AtlasName>` | 大陆名称。 |
+| `continentName(id)` | `Optional<LocalizedName>` | 大陆名称。 |
 | `domains(continent)` | `CompletableFuture<List<DomainInfo>>` | 按舆图编号列出整陆界域。 |
 | `domain(domainId)` | `CompletableFuture<Optional<DomainInfo>>` | 界域名称、主题、代表中心和等面积半径。 |
-| `domainName(domainId)` | `CompletableFuture<Optional<AtlasName>>` | 按完整主题序列解析界域名。 |
+| `domainName(domainId)` | `CompletableFuture<Optional<LocalizedName>>` | 按完整主题序列解析界域名。 |
 | `sects(continent)` | `CompletableFuture<List<SectInfo>>` | 整陆主宗门快照。 |
 | `sects(domainId)` | `CompletableFuture<List<SectInfo>>` | 按宗门当前位置筛选，不含无界域条目。 |
 | `sect(continent, sectId)` | `CompletableFuture<Optional<SectInfo>>` | 在指定大陆重新查询宗门。 |
-| `sectName(continent, sectId)` | `CompletableFuture<Optional<AtlasName>>` | 重新查询宗门名称。 |
-| `countyName(root) / villageName(root)` | `Optional<AtlasName>` | 由已知结构起点生成县城或村庄名，不验证是否存在。 |
+| `sectName(continent, sectId)` | `CompletableFuture<Optional<LocalizedName>>` | 重新查询宗门名称。 |
+| `countyName(root) / villageName(root)` | `Optional<LocalizedName>` | 由已知结构起点生成县城或村庄名，不验证是否存在。 |
 | `invalidate()` | `void` | 清理该世界的运行时查询服务。 |
 
 ## 坐标与归属
@@ -100,7 +105,7 @@ var json = DomainId.CODEC.encodeStart(JsonOps.INSTANCE, domainId).getOrThrow();
 var restored = DomainId.CODEC.parse(JsonOps.INSTANCE, json).getOrThrow();
 ```
 
-保存宗门时分别使用 `ContinentId.CODEC` 和 `SectInfo.Id.CODEC`。后者由结构 ID 和起点区块组成，不含维度。位置修正后用 `sect(level, continent, sectId)` 重查。种子、生成设置或布局算法改变后需要重新验证引用。用 `AtlasName.localized("zh_cn")` 等显式语言代码显示名称，不要用名称或枚举序号作为存档键。
+保存宗门时分别使用 `ContinentId.CODEC` 和 `SectInfo.Id.CODEC`。后者由结构 ID 和起点区块组成，不含维度。位置修正后用 `sect(level, continent, sectId)` 重查。种子、生成设置或布局算法改变后需要重新验证引用。用 `name.localized("zh_cn")` 等显式语言代码显示名称，不要用名称或枚举序号作为存档键。
 
 ## 宗门状态与回档
 
@@ -109,3 +114,13 @@ var restored = DomainId.CODEC.parse(JsonOps.INSTANCE, json).getOrThrow();
 同一世界内，相同目标的在途查询可共享后台工作。返回列表是不可变快照，不随探索更新。按需重新查询，不要每刻读取整陆名册。首次查询可能写入舆图名称预留记录。资源管理器更替后名称缓存会重建，世界卸载或停服时自动清理查询服务。
 
 原地回档时，先暂停调用方任务，在主线程对旧世界调用 `SectApi.invalidate(level)`。回档方恢复并重新绑定区块、玩家和 `SavedDataStorage` 后，对当前世界再次调用，再丢弃旧快照和排队回调，重新查询。该方法不恢复磁盘数据，也不替换原版内存存档。若只替换了磁盘文件，请重启服务端。Sect 不会自动监听 Rewind 回档。
+
+
+## 山门显示名 {#site-name}
+
+`SectInfo.name()` 和 `SectApi.sectName` 返回原名。若外部模组为山门指定了新名称，使用 `SectApi.siteDisplayName(level, info)` 读取当前显示名。没有覆盖时返回原名。废弃状态应通过 `SectApi.isAbandoned(level, SectSiteId.of(info))` 判断，不能从名字推断。
+
+```java
+LocalizedName name = SectApi.siteDisplayName(level, info);
+String label = name.localized(player.clientInformation().language());
+```

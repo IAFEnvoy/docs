@@ -33,7 +33,25 @@ If you replace a biome and want sects to generate there, check that the biome be
 
 ### Naming data packs {#naming-data-packs}
 
-- Extend atlas names through the `sect:atlas_name_pool` registry and its tags. Supply translations in `data/<namespace>/atlas_lang/<language>.json`. Enable new word pools before the dimension saves its naming rules for the first time. [Naming data pack example](https://github.com/IAFEnvoy/Sect-Structure/blob/master/research/cultivation-realm-worldgen.md#舆图命名)
+Sect 1.0.1 uses [Saturn name pools](../../library/saturn/data/naming.md). To add “Tower” as a possible sect suffix without copying the built-in pool, put these four files in one data pack:
+
+```json title="data/example/saturn/name_pool/towers.json"
+{"slots": {"suffix": [{"term": "example:tower", "weight": 2}]}}
+```
+
+```json title="data/sect/tags/saturn/name_pool/sects.json"
+{"values": ["example:towers"]}
+```
+
+```json title="data/example/name_lang/en_us.json"
+{"terms": {"example:tower": "Tower"}}
+```
+
+```json title="data/example/name_lang/zh_cn.json"
+{"terms": {"example:tower": "楼"}}
+```
+
+The tag belongs to `sect`; the contribution and its terms use your namespace. Other tags include `#sect:continent`, `#sect:counties`, `#sect:villages` and `#sect:domains/temperate`. Reopen the world or restart the server after adding a pool. Reserved sect names keep their terms and qualifiers, but editing translations can change the displayed text.
 
 ### County road materials {#county-road-materials}
 

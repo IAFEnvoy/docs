@@ -33,7 +33,25 @@ sidebar_position: 3
 
 ### 命名数据包 {#naming-data-packs}
 
-- 通过 `sect:atlas_name_pool` 注册表及其标签添加地名词条，在 `data/<命名空间>/atlas_lang/<语言代码>.json` 提供译文。在维度首次保存命名规则之前启用新增词库。[命名数据包示例](https://github.com/IAFEnvoy/Sect-Structure/blob/master/research/cultivation-realm-worldgen.md#舆图命名)
+Sect 1.0.1 使用 [Saturn 命名词池](../../library/saturn/data/naming.md)。例如，给宗门增加一个后缀“楼”，无需复制整份内置词池。将以下四个文件放入同一个数据包：
+
+```json title="data/example/saturn/name_pool/towers.json"
+{"slots": {"suffix": [{"term": "example:tower", "weight": 2}]}}
+```
+
+```json title="data/sect/tags/saturn/name_pool/sects.json"
+{"values": ["example:towers"]}
+```
+
+```json title="data/example/name_lang/en_us.json"
+{"terms": {"example:tower": "Tower"}}
+```
+
+```json title="data/example/name_lang/zh_cn.json"
+{"terms": {"example:tower": "楼"}}
+```
+
+标签文件放在 `sect` 命名空间，词池和词条放在自己的命名空间。其他内置标签包括 `#sect:continent`、`#sect:counties`、`#sect:villages` 和 `#sect:domains/temperate` 等。新增词池后重开世界或重启服务端。已预留的宗门名保留原词条和编号；修改译文仍会改变显示文本。
 
 ### 县道材料 {#county-road-materials}
 
