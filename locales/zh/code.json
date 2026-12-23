@@ -31,5 +31,10 @@
   "systemCardEditor.toggleFullscreen": {"message": "切换全屏"},
   "systemCardEditor.open": {"message": "独立打开编辑器 ↗"},
   "systemCardEditor.frameTitle": {"message": "系统卡片 JSON 编辑器"},
-  "systemCardEditor.fullscreenFailed": {"message": "浏览器未允许全屏，可使用“独立打开编辑器”。"}
+  "systemCardEditor.fullscreenFailed": {"message": "浏览器未允许全屏，可使用“独立打开编辑器”。"},
+  "causalityViewer.title": {"message": "天衍因果图"},
+  "causalityViewer.toggleFullscreen": {"message": "切换全屏"},
+  "causalityViewer.open": {"message": "在新标签页打开查看器 ↗"},
+  "causalityViewer.frameTitle": {"message": "天衍因果图查看器"},
+  "causalityViewer.fullscreenFailed": {"message": "浏览器未允许全屏，可在新标签页打开查看器。"}
 }

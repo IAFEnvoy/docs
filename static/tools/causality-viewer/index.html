@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>天衍 · 因果图谱 · Causality</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.55 system-ui,'Microsoft YaHei',sans-serif;color:#213441;background:#f4f6f8;--ink:#172f40;--green:#087e74;--line:#d9e1e6}button,input,select,.pick{font:inherit;cursor:pointer;background:white;border:1px solid var(--line);border-radius:7px;padding:7px 12px;color:inherit}button:hover,.pick:hover{border-color:#138579;background:#e8f6f3;color:#12695f}button:disabled{opacity:.45;cursor:default}header,nav,footer,.tools,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:var(--ink);color:white;padding:15px 22px;gap:18px}header strong{font-size:19px;letter-spacing:2px}header small{color:#92cfc6;font:12px monospace;letter-spacing:1px}#meta{flex:1;word-break:break-all;color:#d4e0ea}.pick{color:white;background:#087e74;border-color:transparent}nav,footer{padding:12px 20px;background:white;border-bottom:1px solid var(--line)}input{cursor:text;width:min(320px,100%)}.push{margin-left:auto}#welcome{margin:12vh auto;width:min(650px,90vw);padding:64px 20px;text-align:center;border:2px dashed #b6c9ce;border-radius:18px;background:#fff}h1{font-size:24px}p,small,#page{color:#637483}#error{color:#a6362d;background:#ffebdd;padding:12px;overflow-wrap:anywhere}main{display:grid;grid-template-columns:minmax(0,1fr) 328px;min-height:420px;height:calc(100vh - 196px)}#viewport{overflow:auto;scrollbar-gutter:stable;position:relative;background:radial-gradient(#cad5db 1px,transparent 1px) 0 0/18px 18px;cursor:grab;touch-action:none}#viewport:active{cursor:grabbing}aside{background:white;border-left:1px solid var(--line);overflow:auto;padding:16px 19px;overflow-wrap:anywhere}aside h2{font-size:17px;margin:6px 0}aside h3{font-size:13px;margin:18px 0 6px;color:#5a6c79}aside button{display:block;width:100%;margin:5px 0;text-align:left;overflow-wrap:anywhere}pre{font:12px/1.7 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f5f7;padding:10px;border-radius:8px}svg{display:block;user-select:none}g.node{cursor:pointer}g.node:hover rect,g.node:focus rect{stroke:#008a79;stroke-width:2}svg text{font:13px system-ui,sans-serif;fill:#213441}.mono{font:12px monospace;fill:#627585}.name{font-weight:650}.legend{display:inline-block;width:22px;border-top:2px solid;margin:0 5px 3px 10px}footer{border-top:1px solid var(--line);font-size:13px}.drag #welcome,.drag #viewport{outline:3px solid #14958a} [hidden]{display:none!important}@media(max-width:800px){main{display:block;height:auto}#viewport{height:55vh}aside{border-top:1px solid var(--line)}header > small{display:none}}
+.display,.limit{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.display button{padding:3px 0;border:0;background:none;color:#627585}
+.display button[aria-pressed=true]{color:var(--green);font-weight:650}
+#mode{appearance:none;width:44px;height:23px;border:none;padding:3px;margin:0;cursor:pointer;border-radius:15px;background:var(--green)}
+#mode::-webkit-slider-thumb{appearance:none;width:17px;height:17px;border-radius:50%;background:white}
+#mode::-moz-range-thumb{width:17px;height:17px;border:none;border-radius:50%;background:white}
+#limit{width:89px;padding:7px 6px}#q{width:min(235px,100%)}
+g.node:hover .dot,g.node:focus .dot{stroke:#172f40;stroke-width:3}
+aside .lead{background:#edf7f5;color:#195951;padding:11px 13px;border-radius:8px;line-height:1.8;margin:10px 0}
+aside p{margin:5px 0;white-space:pre-wrap}aside button small,aside button strong{display:block}aside button strong{font-weight:600}aside details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;color:var(--green)}
+@media(min-width:1100px){main{grid-template-columns:minmax(0,1fr) clamp(350px,29vw,460px)}}
+#ui-language{color:var(--ink);background:white}
+</style>
+<header><strong>天衍 · 因果图谱</strong><small>CAUSALITY / 01</small><span id="meta">离线查看器</span><select id="ui-language" aria-label="界面语言"><option value="en">English</option><option value="zh-CN">简体中文</option></select><label class="pick" for="file" tabindex="0" role="button">打开 JSON 文件</label><input hidden id="file" type="file" accept=".json,application/json"></header>
+<div id="error" role="alert" hidden></div>
+<section id="welcome"><svg width="156" height="76" style="margin:auto" viewBox="0 0 156 76"><path d="M20 38L78 12L136 38L78 64Z" fill="none" stroke="#87aaa8" stroke-width="2"/><g fill="#087e74"><circle cx="20" cy="38" r="9"/><circle cx="78" cy="12" r="7"/><circle cx="78" cy="64" r="7"/><circle cx="136" cy="38" r="9"/></g></svg><h1>将事件图 JSON 拖到这里</h1><p>在游戏或服务端控制台执行 <code>/causality export</code><br>选择同一目录下的事件图文件，查看触发链和事实来源。</p><small>文件只在本机读取，不上传。导出内容可能包含未公开剧情和玩家标识。</small></section>
+<section id="app" hidden>
+<nav><input type="search" id="q" placeholder="搜索名称、@对象号、#事件号"><select id="language" aria-label="历史名称语言" title="只切换冻结名称，不翻译剧情原文和调试日志" hidden></select><select id="kind" aria-label="节点类别"><option value="">全部节点</option><option value="past">前史</option><option value="live">开局后</option><option value="pending">待办预约</option></select><select id="scope" aria-label="因果范围"><option value="all">完整图谱</option><option value="up">追溯前因</option><option value="down">查看后果</option><option value="near">直接关联</option></select><select id="level" aria-label="记录等级"><option value="0">全部记录</option><option value="1">摘要及以上</option><option value="2">普通及以上</option><option value="3">重大及以上</option><option value="4">传奇</option></select><div class="display" role="group" aria-label="事件显示方式">
+<button id="cards" aria-pressed="true" title="卡片 · 自适应">卡片</button>
+<input type="range" id="mode" min="0" max="1" step="1" value="0" aria-label="事件显示方式" aria-valuetext="卡片 · 自适应">
+<button id="dots" aria-pressed="false" title="点 · 等比例">点</button></div>
+<label class="limit" title="每页最多渲染的节点数，回车或移出输入框生效">每页上限<input id="limit" type="number" min="1" max="10000" step="1" value="750" list="limits">节点</label>
+<datalist id="limits"><option value="100"><option value="250"><option value="500"><option value="750"><option value="1000"><option value="1500"><option value="3000"></datalist>
+<button id="reset">重置</button><button id="evidence">预约与来源</button><div class="push tools"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div></nav>
+<main><div id="viewport"><svg id="axis" height="68" style="position:sticky;top:0;z-index:1;background:#f4f7f9;box-shadow:0 1px #d9e1e6"></svg><svg id="graph" xmlns="http://www.w3.org/2000/svg"></svg></div><aside id="detail"></aside></main>
+<footer><span><i class="legend" style="color:#087e74"></i>触发</span><span><i class="legend" style="color:#7462bd;border-top-style:dashed"></i>读取事实</span><span><i class="legend" style="color:#bd7722;border-top-style:dashed"></i>预约</span><span><i class="legend" style="color:#3975a3"></i>对象</span><span><i class="legend" style="color:#b2557c"></i>实例</span><span><i class="legend" style="color:#777b2c"></i>关系</span><span id="stats"></span><div class="push tools"><button id="minus" aria-label="缩小">−</button><button id="zoom" aria-label="重置缩放">100%</button><button id="plus" aria-label="放大">＋</button></div></footer>
+</section>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), graph=$('graph'),view=$('viewport'),panel=$('detail');
+
+// Viewer chrome is independent of the exported name, date and chronicle variants.
+const english = {
+ "天衍 · 因果图谱 · Causality": "Causality · Event Graph",
+ "天衍 · 因果图谱": "Causality · Event Graph",
+ "离线查看器": "Local viewer",
+ "打开 JSON 文件": "Open JSON file",
+ "将事件图 JSON 拖到这里": "Drop an event graph JSON file here",
+ "在游戏或服务端控制台执行": "In-game or in the server console, run",
+ "选择同一目录下的事件图文件，查看触发链和事实来源。": "Open the exported graph file to follow triggers and fact sources.",
+ "文件只在本机读取，不上传。导出内容可能包含未公开剧情和玩家标识。": "Files are read locally and never uploaded. Exports may contain hidden story content and player identifiers.",
+ "搜索名称、@对象号、#事件号": "Search names, @object IDs, or #event IDs",
+ "历史名称语言": "Historical name language",
+ "只切换冻结名称，不翻译剧情原文和调试日志": "Switches exported name and date variants, not story text or debug logs",
+ "全部节点": "All nodes",
+ "前史": "Prehistory",
+ "开局后": "After start",
+ "待办预约": "Pending",
+ "完整图谱": "Full graph",
+ "追溯前因": "Upstream",
+ "查看后果": "Downstream",
+ "直接关联": "Direct links",
+ "记录等级": "Record level",
+ "全部记录": "All records",
+ "摘要及以上": "Summary and above",
+ "普通及以上": "Normal and above",
+ "重大及以上": "Major and above",
+ "传奇": "Legendary",
+ "事件显示方式": "Event display mode",
+ "卡片 · 自适应": "Cards · adaptive layout",
+ "点 · 等比例": "Dots · proportional timeline",
+ "卡片": "Cards",
+ "点": "Dots",
+ "每页最多渲染的节点数，回车或移出输入框生效": "Maximum rendered nodes per page; press Enter or leave the field to apply",
+ "每页上限": "Page limit",
+ "节点": "Nodes",
+ "重置": "Reset",
+ "预约与来源": "Schedules and sources",
+ "上一页": "Previous",
+ "下一页": "Next",
+ "触发": "Trigger",
+ "读取事实": "Fact read",
+ "预约": "Schedule",
+ "对象": "Object",
+ "实例": "Instance",
+ "关系": "Relationship",
+ "事实": "Fact",
+ "对象来源": "Object source",
+ "实例来源": "Instance source",
+ "关系来源": "Relationship source",
+ "预约生命周期": "Schedule lifecycle",
+ "失败预约": "Failed schedules",
+ "事件实例": "Event instances",
+ "创建": "Created",
+ "替换": "Replaced",
+ "取消": "Cancelled",
+ "执行": "Executed",
+ "失败": "Failed",
+ "重试": "Retried",
+ "丢弃": "Discarded",
+ "对象退役后跳过": "Skipped after retirement",
+ "无匹配规则": "No matching rule",
+ "更新": "Updated",
+ "退役": "Retired",
+ "阶段变更": "Stage change",
+ "继承": "Inherited",
+ "关系结束": "Relationship ended",
+ "来源事件": "Source event",
+ "前任预约来源": "Previous schedule source",
+ "预约来源": "Schedule source",
+ "创建事件": "Creation event",
+ "最近变更": "Last change",
+ "退役事件": "Retirement event",
+ "建立事件": "Opening event",
+ "结束事件": "Closing event",
+ "参与对象": "Participants",
+ "内部": "Internal",
+ "摘要": "Summary",
+ "普通": "Normal",
+ "重大": "Major",
+ "旧文件未记录历法": "No calendar date in this export",
+ "不是支持的 Causality 事件图（格式版本 1）": "Expected a Causality event graph (format version 1)",
+ "来源记录格式异常：": "Invalid source records: ",
+ "来源记录标识异常：": "Invalid source record ID: ",
+ "节点格式或序号异常": "Invalid node format or ID",
+ "事件来源记录格式异常": "Invalid event provenance",
+ "事件来源引用无效：#": "Invalid event source reference: #",
+ "来源连线格式异常": "Invalid source links",
+ "来源连线引用无效": "Invalid source link reference",
+ "关系引用无效：#": "Invalid link reference: #",
+ "名称 · 存档原文": "Names · as exported",
+ "名称 · ": "Names · ",
+ "无法打开：": "Could not open: ",
+ "未知": "unknown",
+ "前因与事实来源": "Causes and fact sources",
+ "后续影响": "Consequences",
+ "导出中没有上游记录。": "There are no upstream records in this export.",
+ "截至导出时，没有记录到后续关联。": "No downstream links were recorded at export time.",
+ "前": "earlier",
+ "后": "later",
+ "同一刻": "Same tick",
+ "触发了本事件": "Triggered this event",
+ "由本事件触发": "Triggered by this event",
+ "设置了这项预约": "Created this schedule",
+ "设置的待办预约": "Pending schedule created here",
+ "从此处读取事实": "Facts read from here",
+ "读取了本事件写入的事实": "Read facts written by this event",
+ "没有匹配的事件。试试重置筛选条件。": "No matching events. Try resetting the filters.",
+ "账本暂无记录。": "The event ledger is empty.",
+ "到期时间 · ": "Due · ",
+ "地点": "Location",
+ "署名": "Credit",
+ "史料原文": "Chronicle text",
+ "史家记载 · ": "Account by ",
+ "事实与效果": "Facts and effects",
+ "规则与原始标识": "Rules and raw identifiers",
+ "事件规则": "Event rule",
+ "章节": "Chapter",
+ "大陆 ID": "Continent ID",
+ "界域 ID": "Region ID",
+ "输入信号": "Input signal",
+ "作用域": "Scope",
+ "玩家": "Player",
+ "预约键": "Schedule key",
+ "维度": "Dimension",
+ "：无对应事件": ": no corresponding event",
+ "名称": "Name",
+ "关系类型": "Relationship type",
+ "对象类型": "Object type",
+ "到期信号": "Due signal",
+ "到期 Tick": "Due tick",
+ "发生 Tick": "Event tick",
+ "出生 Tick": "Birth tick",
+ "退役 Tick": "Retirement tick",
+ "区域": "Region",
+ "父对象": "Parent object",
+ "站点": "Site",
+ "系列": "Series",
+ "届次": "Edition",
+ "举办对象": "Host",
+ "阶段": "Stage",
+ "关系起点": "Relationship origin",
+ "关系终点": "Relationship target",
+ "关系起始 Tick": "Relationship start tick",
+ "关系结束 Tick": "Relationship end tick",
+ "强度": "Strength",
+ "双向": "Mutual",
+ "失败原因": "Failure reason",
+ "重试次数": "Retries",
+ "已被替代": "Superseded",
+ "参与结果": "Results",
+ "已领取对象": "Claimants",
+ "属性": "Stats",
+ "对象关系": "Object relationships",
+ "属性更新 Tick": "Stats update tick",
+ "原预约来源": "Original schedule source",
+ "完整来源记录": "Full source record",
+ "预约生命周期与失败记录": "Schedule lifecycle and failures",
+ "对象、实例与关系来源": "Object, instance and relationship sources",
+ "预约与来源记录": "Schedules and source records",
+ "记录附属于事件，不增加事件节点。无新事件的失败、重试与取消仍可在此查询。": "These records do not add graph nodes. Failures, retries and cancellations can appear here even when they produce no event.",
+ "搜索预约键、对象、实例、关系": "Search schedule keys, objects, instances or relationships",
+ "搜索来源记录": "Search source records",
+ "没有来源记录；旧版导出文件可继续查看事件图。": "No source records. You can still view the graph from an older export.",
+ "改元 · ": "Era change · ",
+ "未记录历法": "No calendar date",
+ "按 Tick 等比例 · 同刻纵排": "Proportional to ticks · stacked at equal times",
+ "卡片自适应 · 非等比": "Adaptive cards · not to scale",
+ "界面语言": "Interface language",
+ "缩小": "Zoom out",
+ "放大": "Zoom in",
+ "重置缩放": "Reset zoom",
+ "节点类别": "Node category",
+ "因果范围": "Causal scope"
+};
+const messages = {
+ "meta": [
+  "{world} / {profile} · {stamp} · {nodes} 节点，{links} 条关系",
+  "{world} / {profile} · {stamp} · {nodes} nodes, {links} links"
+ ],
+ "phase": [
+  "{period}{kind}",
+  "{period} · {kind}"
+ ],
+ "event": [
+  "事件",
+  "Event"
+ ],
+ "pendingOverview": [
+  "预约尚未执行，到期信号为 {signal}。",
+  "Scheduled but not yet executed. Due signal: {signal}."
+ ],
+ "estimate": [
+  "历法日期为估算值。",
+  " The calendar date is an estimate."
+ ],
+ "causedBy": [
+  "由 #{id} 触发",
+  "triggered by #{id}"
+ ],
+ "noCause": [
+  "未记录直接触发来源",
+  "no direct trigger recorded"
+ ],
+ "overview": [
+  "{signal}{subject}{reason}。",
+  "{signal}{subject}: {reason}."
+ ],
+ "signalReceived": [
+  "收到信号 {signal}，",
+  "Signal {signal} received. "
+ ],
+ "chapterSubject": [
+  "本章",
+  "Chapter"
+ ],
+ "eventSubject": [
+  "本事件",
+  "Event"
+ ],
+ "groupCount": [
+  "{label} · {count} 个节点",
+  "{label} · {count} nodes"
+ ],
+ "more": [
+  "继续显示（剩余 {count}）",
+  "Show more ({count} remaining)"
+ ],
+ "missingEvent": [
+  "{label} · #{id}（事件不在此导出中）",
+  "{label} · #{id} (not in this export)"
+ ],
+ "parentSource": [
+  "父对象 {name} 的来源",
+  "Source of parent object {name}"
+ ],
+ "objectSource": [
+  "{name} 的来源",
+  "Source of {name}"
+ ],
+ "items": [
+  "{count} 项",
+  "{count} items"
+ ],
+ "linkSummary": [
+  "{up} 条上游关系 · {down} 条下游关系",
+  "{up} upstream links · {down} downstream links"
+ ],
+ "stats": [
+  "{mode} · 本页 {count} 条连线",
+  "{mode} · {count} links on this page"
+ ]
+};
+const languageCode=code=>/^zh(?:-|$)/i.test(code||'')?'zh-CN':'en';
+const requested=new URLSearchParams(location.search).get('lang');
+let stored;try{stored=localStorage.getItem('causality.viewer.language')}catch{}
+let locale=languageCode(requested||stored||navigator.language),nameLanguages=[],openError=null;
+const t=key=>locale==='en'&&Object.hasOwn(english,key)?english[key]:key;
+const msg=(key,args={})=>messages[key][locale==='en'?1:0].replace(/\{(\w+)\}/g,(_,name)=>args[name]);
+const punctuation=()=>locale==='en'?': ':'：';
+// Capture only authored markup, before any imported data can enter the DOM.
+const staticText=[],staticAttrs=[];
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+while(walker.nextNode()){
+ const node=walker.currentNode,key=node.data.trim();
+ if(Object.hasOwn(english,key))staticText.push([node,key,node.data]);
+}
+for(const node of document.querySelectorAll('[title],[aria-label],[placeholder]'))
+ for(const attr of ['title','aria-label','placeholder']){
+  const key=node.getAttribute(attr);if(Object.hasOwn(english,key))staticAttrs.push([node,attr,key]);
+ }
+function updateNameOptions(value){
+ const select=$('language');select.replaceChildren(new Option(t('名称 · 存档原文'),''));
+ for(const code of nameLanguages)select.add(new Option(t('名称 · ')+code,code));
+ select.value=value;select.hidden=select.length===1;
+}
+function applyLanguage(){
+ document.documentElement.lang=locale;document.title=t('天衍 · 因果图谱 · Causality');$('ui-language').value=locale;
+ for(const [node,key,original] of staticText)node.data=original.replace(key,()=>t(key));
+ for(const [node,attr,key] of staticAttrs)node.setAttribute(attr,t(key));
+ $('mode').setAttribute('aria-valuetext',t(dots()?'点 · 等比例':'卡片 · 自适应'));
+ if(data){updateNameOptions($('language').value);localize();const wasCatalog=catalogOpen;render(false);if(wasCatalog)evidenceCatalog();}
+ else $('meta').textContent=t('离线查看器');
+ if(openError)showOpenError(openError);
+}
+$('ui-language').onchange=()=>{
+ locale=$('ui-language').value;
+ if(!requested)try{localStorage.setItem('causality.viewer.language',locale)}catch{}
+ applyLanguage();
+};
+document.querySelector('.pick').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}};
+const colors={trigger:'#087e74',fact:'#7462bd',timer:'#bd7722',object:'#3975a3',instance:'#b2557c',relation:'#777b2c'}, labels={trigger:'触发',fact:'事实',timer:'预约',object:'对象来源',instance:'实例来源',relation:'关系来源'};
+const evidenceNames={timers:'预约生命周期',failures:'失败预约',objects:'对象',instances:'事件实例',relations:'关系'};
+const actionNames={schedule:'创建',replace:'替换',cancel:'取消',execute:'执行',fail:'失败',retry:'重试',discard:'丢弃',retired:'对象退役后跳过',unmatched:'无匹配规则',update:'更新',retire:'退役',transition:'阶段变更',inherit:'继承',close:'关系结束'};
+const roleNames={source:'来源事件',previous:'前任预约来源',parent:'预约来源',origin:'创建事件',version:'最近变更',endEvent:'退役事件',updated:'最近变更',openedBy:'建立事件',closedBy:'结束事件',participant:'参与对象'};
+let evidenceIndex=new Map(),timerIndex=new Map(),failureIndex=new Map();
+const levels=['none','summary','normal','major','legendary'],levelNames=['内部','摘要','普通','重大','传奇'];
+let size=$('limit').valueAsNumber;let data,byId,filtered=[],selected,page=0,scale=1,width=0,height=0,drag=null;
+const dots=()=>$('mode').value==='1';
+function stamp(n){return `Tick ${n.tick} · ${n.date||t('旧文件未记录历法')}`}
+function localize(){
+ const code=$('language').value;
+ data.date=data.dates?.[code]||data.originalDate;
+ for(const n of data.nodes){
+  const original=n.original,v=n.variants?.[code]||{};
+  n.date=n.dates?.[code]||original.date;n.title=String(v.title||original.title);
+  n.views=original.views&&Object.fromEntries(Object.entries(original.views).map(([k,text])=>[k,v[k]??text]));
+  n.participants=String(original.participants||'').split(' · ').map(part=>{
+   const id=/^@(\d+) /.exec(part)?.[1],name=data.names?.[id]?.[code];return name?`@${id} ${name}`:part;
+  }).join(' · ');
+  n.search=[stamp(n),n.title,n.rule,n.continent,n.domain,n.continentName,n.domainName,n.theme,n.zone,n.participants,n.signal,n.owner,n.credit,n.actor,n.effects,n.timer,n.text,n.chapter,n.incoming.map(e=>e.key),JSON.stringify(n.views),...(n.provenance||[]).map(ref=>JSON.stringify(evidenceIndex.get(ref.type)?.get(ref.id)))].join(' ').toLowerCase();
+ }
+ const d=data;
+ $('meta').textContent=msg('meta',{world:d.world,profile:d.profile,stamp:stamp(d),nodes:d.nodes.length,links:d.linkCount});
+}
+$('language').onchange=()=>{localize();filter(true)};
+function load(raw){
+ const d=JSON.parse(raw);if(d?.format!=='causality:graph/1'||!Array.isArray(d.nodes))throw new GraphError('不是支持的 Causality 事件图（格式版本 1）');
+ const index=new Map();let linkCount=0;
+ const records=d.provenance||{},lookup=new Map(),timers=new Map(),failures=new Map();
+ for(const type of Object.keys(evidenceNames)){
+  const rows=records[type]||[];if(!Array.isArray(rows))throw new GraphError('来源记录格式异常：', type);
+  const map=new Map();for(const row of rows){if(!row||typeof row.id!=='string'||map.has(row.id))throw new GraphError('来源记录标识异常：', type);map.set(row.id,row)}lookup.set(type,map);
+ }
+ for(const [type,map] of lookup)if(type==='timers'||type==='failures')for(const row of map.values()){
+  const target=type==='timers'?timers:failures,key=String(row.key||'');
+  if(!target.has(key))target.set(key,[]);target.get(key).push(row);
+ }
+ for(const n of d.nodes){
+  if(!n||typeof n.id!=='string'||!/^T?\d+$/.test(n.id)||index.has(n.id)||!['chapter','event','pending'].includes(n.kind)||!Number.isFinite(n.tick)||!Array.isArray(n.incoming))throw new GraphError('节点格式或序号异常');
+  if(n.provenance!==undefined&&!Array.isArray(n.provenance))throw new GraphError('事件来源记录格式异常');
+  for(const ref of n.provenance||[])if(!lookup.get(ref.type)?.has(ref.id))throw new GraphError('事件来源引用无效：#', n.id);
+  n.out=[];n.title=String(n.title||n.rule||n.chapter||n.signal||n.id);n.rank=levels.indexOf(n.level||'normal');n.original={title:n.title,date:n.date,participants:n.participants,views:n.views};index.set(n.id,n);
+ }
+ if(d.causalLinks!==undefined&&!Array.isArray(d.causalLinks))throw new GraphError('来源连线格式异常');
+ for(const e of d.causalLinks||[]){
+  if(!index.has(e.from)||!index.has(e.to)||!['timer','object','instance','relation'].includes(e.type)||e.from===e.to)throw new GraphError('来源连线引用无效');
+  index.get(e.to).incoming.push({...e,supplemental:true});
+ }
+ for(const n of d.nodes)for(const e of n.incoming){
+  if(!index.has(e.from)||!Object.hasOwn(colors,e.type)) throw new GraphError('关系引用无效：#', n.id);
+  e.to=n.id;index.get(e.from).out.push(e);linkCount++;
+ }
+ d.nodes.sort((a,b)=>a.tick-b.tick || Number(a.kind==='pending')-Number(b.kind==='pending') || Number(a.id.replace('T',''))-Number(b.id.replace('T','')));
+ evidenceIndex=lookup;timerIndex=timers;failureIndex=failures;data=d;byId=index;selected=d.nodes.find(n=>n.tick>=0)?.id??d.nodes[0]?.id;scale=1;
+ d.originalDate=d.date;d.linkCount=linkCount;
+ const languages=new Set(),collect=map=>Object.keys(map||{}).forEach(code=>languages.add(code));
+ Object.values(d.names||{}).forEach(collect);collect(d.dates);for(const n of d.nodes){collect(n.variants);collect(n.dates)}
+ nameLanguages=[...languages].filter(code=>/^[a-z0-9_]{2,16}$/.test(code)).sort();
+ updateNameOptions('');localize();
+ $('welcome').hidden=true;$('app').hidden=false;$('error').hidden=true;reset(true);
+}
+class GraphError extends Error {
+ constructor(key,detail=''){super(key);this.key=key;this.detail=detail;}
+}
+function showOpenError(err){
+ $('error').textContent=t('无法打开：')+(err instanceof GraphError?t(err.key)+err.detail:err.message);
+ $('error').hidden=false;
+}
+async function openFile(f){
+ if(!f)return;
+ try{load(await f.text());openError=null;}catch(err){openError=err;showOpenError(err);}
+}
+$('file').onchange=e=>{openFile(e.target.files[0]);e.target.value=''};
+window.ondragover=e=>{e.preventDefault();document.body.classList.add('drag')};window.ondragleave=()=>document.body.classList.remove('drag');window.ondrop=e=>{e.preventDefault();document.body.classList.remove('drag');openFile(e.dataTransfer.files[0])};
+function related(id,scope){const found=new Set([id]),stack=[id];while(stack.length){const n=byId.get(stack.pop());if(!n)continue;for(const e of scope==='up'?n.incoming:scope==='down'?n.out:[...n.incoming,...n.out]){const other=e.from===n.id?e.to:e.from;if(!found.has(other)){found.add(other);if(scope!=='near')stack.push(other)}}}return found}
+function filter(focus=false){
+ const q=$('q').value.trim().toLowerCase(),k=$('kind').value,s=$('scope').value,allowed=s==='all'?null:related(selected,s);
+ filtered=data.nodes.filter(n=>n.rank>=Number($('level').value)&&(!allowed||allowed.has(n.id))&&(!k||(n.kind==='pending'?'pending':n.tick<0?'past':'live')===k)&&(!q||(q.startsWith('#')?n.id.toLowerCase()===q.slice(1):/^@\d+$/.test(q)?String(n.participants||'').split(' · ').some(p=>p.startsWith(q+' ')):n.search.includes(q))));
+ if(filtered.length&&!filtered.some(n=>n.id===selected))selected=filtered[0].id;
+ page=focus?Math.max(0,Math.floor(filtered.findIndex(n=>n.id===selected)/size)):0;render(true);
+}
+function reset(focus=false){$('q').value='';$('level').value='0';$('kind').value='';$('scope').value='all';filter(focus)}
+function jump(id){selected=id;reset(true)}
+function elem(tag,text,parent=panel){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+function phase(n){return n.kind==='pending'?t('待办预约'):msg('phase',{period:t(n.tick<0?'前史':'开局后'),kind:n.kind==='chapter'?t('章节'):msg('event')})}
+function overview(n){
+ if(n.kind==='pending')return msg('pendingOverview',{signal:n.signal||t('未知')})+(String(n.date).startsWith('≈')?msg('estimate'):'');
+ const source=n.incoming.find(e=>e.type==='trigger');
+ return msg('overview',{subject:msg(n.kind==='chapter'?'chapterSubject':'eventSubject'),
+  signal:n.kind!=='chapter'&&n.signal?msg('signalReceived',{signal:n.signal}):'',
+  reason:source?msg('causedBy',{id:source.from}):msg('noCause')});
+}
+function excerpt(n){return String(n.text||Object.values(n.views||{})[0]||n.participants||n.credit||overview(n))}
+function clip(text,max){let result='',width=0;for(const c of text){width+=c.codePointAt(0)>255?2:1;if(width>max)return result+'…';result+=c}return result}
+function relations(n,inbound){
+ const groups=new Map();
+ for(const e of inbound?n.incoming:n.out){
+  const id=inbound?e.from:e.to;
+  if(!groups.has(id))groups.set(id,new Map());
+  const types=groups.get(id);if(!types.has(e.type))types.set(e.type,new Set());if(e.key)types.get(e.type).add((e.action?(actionNames[e.action]||e.action)+' · ':'')+e.key);
+ }
+ elem('h3',msg('groupCount',{label:t(inbound?'前因与事实来源':'后续影响'),count:groups.size}));
+ if(!groups.size){elem('small',inbound?t('导出中没有上游记录。'):t('截至导出时，没有记录到后续关联。'));return}
+ const list=elem('div',''),entries=[...groups];let cursor=0;
+ function more(){
+  const stop=Math.min(entries.length,cursor+40);
+  for(;cursor<stop;cursor++){
+   const [id,types]=entries[cursor],dest=byId.get(id),delta=Math.abs(dest.tick-n.tick);
+   const button=elem('button','',list);button.style.borderLeft='3px solid '+colors[types.keys().next().value];button.onclick=()=>jump(id);
+   elem('strong',`#${id} ${dest.title}`,button);
+   elem('small',`${dest.date||'Tick '+dest.tick} · ${delta?delta.toLocaleString(locale)+' Tick '+(dest.tick<n.tick?t('前'):t('后')):t('同一刻')}`,button);
+   for(const [type,keys] of types){
+    const description={trigger:inbound?'触发了本事件':'由本事件触发',timer:inbound?'设置了这项预约':'设置的待办预约',fact:inbound?'从此处读取事实':'读取了本事件写入的事实'};
+    elem('div',(t(description[type]||labels[type]))+(keys.size?punctuation()+[...keys].join(locale==='en'?', ':'、'):''),button);
+   }
+  }
+  if(cursor<entries.length){const b=elem('button',msg('more',{count:entries.length-cursor}),list);b.onclick=()=>{b.remove();more()}}
+ }more();
+}
+function details(){
+ panel.replaceChildren();panel.scrollTop=0;const n=filtered.length?byId.get(selected):null;
+ if(!n){elem('p',data.nodes.length?t('没有匹配的事件。试试重置筛选条件。'):t('账本暂无记录。'));return}
+ elem('small',`#${n.id} · ${phase(n)}${n.level?' · '+t(levelNames[n.rank]):''}`);
+ elem('h2',n.title);elem('small',(n.kind==='pending'?t('到期时间 · '):'')+stamp(n));
+ elem('p',overview(n)).className='lead';
+ const place=[n.continentName||n.continent,n.domainName||n.domain,n.theme,n.zone].filter(Boolean).join(' / ');
+ for(const [label,value] of [['地点',place],['参与对象',n.participants],['署名',n.credit],['史料原文',n.text]])if(value){elem('h3',t(label));elem('p',value)}
+ for(const [author,text] of Object.entries(n.views||{})){elem('h3',t('史家记载 · ')+author);elem('p',text)}
+ if(n.effects){elem('h3',t('事实与效果'));elem('pre',String(n.effects).replaceAll('; ',';\n'))}
+ provenanceDetails(n);relations(n,true);relations(n,false);
+ const raw=elem('details','');elem('summary',t('规则与原始标识'),raw);
+ for(const [key,label] of Object.entries({rule:'事件规则',chapter:'章节',continent:'大陆 ID',domain:'界域 ID',signal:'输入信号',owner:'作用域',actor:'玩家',timer:'预约键',dimension:'维度'}))if(n[key]){elem('h3',t(label),raw);elem('pre',n[key],raw)}
+}
+function eventLink(id,label,parent){
+ if(!id||String(id)==='0'){elem('small',label+t('：无对应事件'),parent);return}
+ const n=byId.get(String(id));
+ if(n){const b=elem('button',`${label} · #${id} ${n.title}`,parent);b.onclick=()=>jump(String(id))}
+ else elem('small',msg('missingEvent',{label,id}),parent);
+}
+function evidenceRecord(type,row,parent){
+ const box=elem('details','',parent);
+ const action=t(actionNames[row.action])||row.action||'';
+ elem('summary',`${t(evidenceNames[type])} · ${action||row.name||row.series||row.kind||row.id} · ${row.key||row.id}${row.tick!==undefined?' · Tick '+row.tick:''}`,box);
+ const fields={name:'名称',kind:'关系类型',type:'对象类型',signal:'到期信号',due:'到期 Tick',tick:'发生 Tick',born:'出生 Tick',death:'退役 Tick',region:'区域',parent:'父对象',site:'站点',series:'系列',edition:'届次',host:'举办对象',scope:'作用域',stage:'阶段',from:'关系起点',to:'关系终点',start:'关系起始 Tick',end:'关系结束 Tick',strength:'强度',mutual:'双向',reason:'失败原因',retries:'重试次数',stale:'已被替代',results:'参与结果',claims:'已领取对象',stats:'属性',relations:'对象关系',updated:'属性更新 Tick'};
+ for(const [key,label] of Object.entries(fields)){
+  if(row[key]===undefined||(key==='parent'&&type!=='objects')||(key==='updated'&&type!=='objects'))continue;
+  elem('p',`${t(label)}${punctuation()}${typeof row[key]==='object'?JSON.stringify(row[key]):row[key]}`,box);
+ }
+ const refs={timers:['source','previous'],failures:[],objects:['origin','version','endEvent'],instances:['source','updated'],relations:['openedBy','closedBy']}[type];
+ for(const key of refs)if(row[key]!==undefined)eventLink(row[key],t(roleNames[key]),box);
+ if(type==='failures'){
+  eventLink(row.original?.parent,t('原预约来源'),box);
+  if(row.original)elem('pre',JSON.stringify(row.original,null,2),box);
+ }
+ if(type==='objects'&&row.parent){
+  const owner=evidenceIndex.get('objects')?.get(row.parent);
+  if(owner)eventLink(owner.origin,msg('parentSource',{name:owner.name||owner.id}),box);
+ }
+ for(const key of type==='relations'?['from','to']:type==='instances'?['host']:[]){
+  const obj=evidenceIndex.get('objects')?.get(row[key]);if(obj)eventLink(obj.origin,msg('objectSource',{name:obj.name||obj.id}),box);
+ }
+ const raw=elem('details','',box);elem('summary',t('完整来源记录'),raw);elem('pre',JSON.stringify(row,null,2),raw);
+ return box;
+}
+function pagedEvidence(rows,parent){
+ let cursor=0;
+ function more(){const stop=Math.min(cursor+30,rows.length);for(;cursor<stop;cursor++)evidenceRecord(rows[cursor][0],rows[cursor][1],parent);
+  if(cursor<rows.length){const b=elem('button',msg('more',{count:rows.length-cursor}),parent);b.onclick=()=>{b.remove();more()}}}
+ more();
+}
+function provenanceDetails(n){
+ const refs=n.provenance||[],keys=new Set(n.timer?[n.timer]:[]),unique=new Map();
+ for(const ref of refs){const row=evidenceIndex.get(ref.type)?.get(ref.id);if(!row)continue;
+  if(ref.type==='timers'||ref.type==='failures')keys.add(row.key);else unique.set(ref.type+':'+ref.id,[ref.type,row]);}
+ if(keys.size){elem('h3',t('预约生命周期与失败记录'));
+  for(const key of keys){elem('p',key);const list=elem('div','');
+   pagedEvidence([...(timerIndex.get(key)||[]).map(r=>['timers',r]),...(failureIndex.get(key)||[]).map(r=>['failures',r])],list);}}
+ if(unique.size){elem('h3',t('对象、实例与关系来源'));pagedEvidence([...unique.values()],elem('div',''))}
+}
+let catalogOpen=false;
+function evidenceCatalog(){
+ if(!data)return;catalogOpen=true;panel.replaceChildren();panel.scrollTop=0;
+ elem('h2',t('预约与来源记录'));elem('p',t('记录附属于事件，不增加事件节点。无新事件的失败、重试与取消仍可在此查询。'));
+ const search=elem('input','');search.type='search';search.placeholder=t('搜索预约键、对象、实例、关系');search.setAttribute('aria-label',t('搜索来源记录'));
+ const list=elem('div','');
+ function refresh(){list.replaceChildren();const q=search.value.toLowerCase();let count=0;
+  for(const [type,map] of evidenceIndex){const rows=[...map.values()].filter(r=>!q||JSON.stringify(r).toLowerCase().includes(q));if(!rows.length)continue;
+   count+=rows.length;elem('h3',t(evidenceNames[type])+' · '+rows.length,list);pagedEvidence(rows.map(r=>[type,r]),list);}
+  if(!count)elem('p',t('没有来源记录；旧版导出文件可继续查看事件图。'),list);}
+ search.oninput=refresh;refresh();
+}
+$('evidence').onclick=evidenceCatalog;
+function svg(tag,attrs,parent=graph,text=''){const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);if(text)el.textContent=text;parent.append(el);return el}
+function zoom(s){
+ if(dots()) {scale=Math.max(1,Math.min(1024,s));render(true)}
+ else {scale=Math.max(.35,Math.min(2,s));resize(scale)}
+}
+function resize(factor){
+ $('axis').setAttribute('width',width*factor);$('axis').setAttribute('height',68*factor);
+ graph.setAttribute('width',width*factor);graph.setAttribute('height',height*factor);
+ $('zoom').textContent=Math.round(scale*100)+'%';
+}
+function render(center){
+ const nodes=filtered.slice(page*size,(page+1)*size);if(nodes.length&&!nodes.some(n=>n.id===selected))selected=nodes[0].id;
+ $('prev').disabled=page===0;$('next').disabled=(page+1)*size>=filtered.length;$('page').textContent=`${filtered.length?page+1:0} / ${Math.ceil(filtered.length/size)} · ${msg('items',{count:filtered.length})}`;
+ graph.replaceChildren();const defs=svg('defs',{});for(const [id,color] of Object.entries(colors)){const m=svg('marker',{id,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:6,markerHeight:6,orient:'auto'},defs);svg('path',{d:'M0 0L10 5L0 10Z',fill:color},m)}
+ // Proportional mode resolves collisions vertically only; card mode reserves a readable column.
+ const point=dots(),columns=new Map(),coords=new Map(),axis=$('axis'),lanes=[];
+ axis.replaceChildren();let visible=0;height=160;
+ const first=nodes[0]?.tick??0,span=(nodes.at(-1)?.tick??first)-first;
+ for(const n of nodes){
+  if(!columns.has(n.tick))columns.set(n.tick,{count:0,date:n.date});
+  const col=columns.get(n.tick);
+  if(n.date!==col.date)col.transition=true;
+  col.date=n.date;
+ }
+ const available=Math.max(280,view.clientWidth);
+ width=point?220+(available-220)*(span?scale:1):Math.max(available,columns.size*280);
+ let index=0;
+ for(const [tick,col] of columns){
+  col.x=point?(span?110+(tick-first)/span*(width-220):width/2):width*((index++)+.5)/columns.size;
+ }
+ for(const n of nodes){
+  const col=columns.get(n.tick);let row=col.count++;
+  if(point){while(lanes[row]!==undefined && col.x-lanes[row]<34)row++;lanes[row]=col.x}
+  const x=col.x-(point?0:112),y=point?34+row*38:22+row*134;
+  coords.set(n.id,{x,y,row});height=Math.max(height,y+(point?40:124));
+ }
+ axis.setAttribute('viewBox',`0 0 ${width} 68`);
+ graph.setAttribute('viewBox',`0 0 ${width} ${height}`);resize(point?1:scale);
+ if(nodes.length)svg('path',{d:`M12 54 H${width-15} m-6 -4 l6 4 -6 4`,fill:'none',stroke:'#7896a3','stroke-width':1.5},axis);
+ const focus=byId.get(selected)?.tick,anchor=columns.get(focus)?.x;let last=-Infinity;
+ for(const [tick,col] of columns){
+  const x=col.x,color=tick<0?'#7462bd':tick>data.tick?'#bd7722':'#087e74';
+  if(!point||tick===focus||(x-last>=205 && Math.abs(x-anchor)>=205)){
+   svg('text',{x,y:19,'text-anchor':'middle',class:'name'},axis,(col.transition?t('改元 · '):'')+((tick===focus?byId.get(selected).date:col.date)||t('旧文件未记录历法')));
+   svg('text',{x,y:39,'text-anchor':'middle',class:'mono'},axis,`Tick ${tick} · ${msg('items',{count:col.count})}`);last=x;
+  }
+  svg('circle',{cx:x,cy:54,r:tick===focus?6:3,fill:color},axis);
+  svg('path',{d:`M${x} 0 V${height}`,stroke:color,opacity:.2,'stroke-dasharray':'4 5'});
+ }
+ for(const n of nodes){
+  const b=coords.get(n.id);
+  for(const e of n.incoming){
+   const a=coords.get(e.from);if(!a)continue;visible++;
+   const hot=e.from===selected||e.to===selected,fact=e.type==='fact';
+   let d;
+   if(point){
+    const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;
+    const bend=(fact?-1:1)*Math.min(65,len*.25),cx=(a.x+b.x)/2-dy/len*bend,cy=(a.y+b.y)/2+dx/len*bend;
+    const dist=Math.hypot(b.x-cx,b.y-cy)||1;
+    d=`M${a.x} ${a.y} Q${cx} ${Math.max(3,Math.min(height-3,cy))} ${b.x+(cx-b.x)*10/dist} ${b.y+(cy-b.y)*10/dist}`;
+   }else if(a.x===b.x && b.row===a.row+1){
+    const x=a.x+(fact?132:92);d=`M${x} ${a.y+100} V${b.y}`;
+   }else if(a.x===b.x){
+    const x=a.x+224,offset=fact?30:17;
+    d=`M${x} ${a.y+50} h${offset} V${b.y+50} H${x}`;
+   }else{
+    const x=a.x+224,y=a.y+(fact?54:32),z=b.y+(fact?54:32);
+    if(b.x-a.x<=width/columns.size+1)d=`M${x} ${y} C${x+32} ${y} ${b.x-32} ${z} ${b.x} ${z}`;
+    else {const lane=a.y+100+(fact?22:11);d=`M${x} ${y} h14 V${lane} H${b.x-14} V${z} H${b.x}`}
+   }
+   const path=svg('path',{d,fill:'none',stroke:colors[e.type],'stroke-linejoin':'round','stroke-width':hot?2.5:1.5,opacity:hot?1:point ? .23 : .5,'stroke-dasharray':fact?'4 4':e.type==='timer'?'9 4':'none','marker-end':`url(#${e.type})`});
+   svg('title',{},path,`#${e.from} → #${e.to} · ${t(labels[e.type])}${e.key?punctuation()+e.key:''}`);
+  }
+ }
+ for(const n of nodes){const {x,y}=coords.get(n.id),hot=n.id===selected,c=n.kind==='pending'?'#bd7722':n.tick<0?'#7462bd':'#087e74';const g=svg('g',{transform:`translate(${x} ${y})`,class:'node',tabindex:0,role:'button','aria-label':n.title+' '+stamp(n)});
+ if(point){
+  svg('circle',{r:hot?11:9,fill:hot?'#fff':c,stroke:hot?c:'white','stroke-width':hot?3:2,class:'dot'},g);
+  if(hot)svg('circle',{r:5,fill:c},g);
+ }else{
+ svg('rect',{width:224,height:100,rx:9,fill:hot?'#e3f6f2':'#fff',stroke:hot?c:'#c3d1d8','stroke-width':hot?2.5:1},g);svg('circle',{cx:15,cy:17,r:4,fill:c},g);
+ const short=(s,len)=>s.length>len?s.slice(0,len-1)+'…':s;
+ svg('text',{x:26,y:21,class:'mono'},g,short(`#${n.id}  ·  Tick ${n.tick}`,27));svg('text',{x:13,y:45,class:'name'},g,clip(n.title.split('#').at(-1),25));svg('text',{x:13,y:67,class:'mono'},g,clip(excerpt(n),28));svg('text',{x:13,y:87,class:'mono'},g,clip((n.level?t(levelNames[n.rank]):phase(n))+' · '+(n.date||t('未记录历法')),29));
+ }
+ svg('title',{},g,`#${n.id} ${n.title} · ${phase(n)}\n${stamp(n)}\n${clip(excerpt(n),160)}\n${msg('linkSummary',{up:n.incoming.length,down:n.out.length})}`);
+ const choose=()=>{selected=n.id;if($('scope').value==='all')render(false);else filter(true)};g.onclick=choose;g.onkeydown=e=>{if(e.key==='Enter')choose()};}
+ $('stats').textContent=msg('stats',{mode:t(point?'按 Tick 等比例 · 同刻纵排':'卡片自适应 · 非等比'),count:visible});
+ catalogOpen=false;details();if(center){const p=coords.get(selected),factor=point?1:scale;
+  view.scrollLeft=p?(p.x+(point?0:112))*factor-view.clientWidth/2:0;
+  view.scrollTop=p?(p.y+(point?68:118))*factor-view.clientHeight/2:0;
+ }
+}
+function mode(value){
+ $('mode').value=value;
+ $('mode').setAttribute('aria-valuetext',dots()?t('点 · 等比例'):t('卡片 · 自适应'));
+ $('cards').setAttribute('aria-pressed',!dots());$('dots').setAttribute('aria-pressed',dots());
+ scale=1;if(data)render(true);
+}
+$('mode').oninput=()=>mode($('mode').value);
+$('cards').onclick=()=>mode(0);$('dots').onclick=()=>mode(1);
+function setLimit(){
+ const input=$('limit'),old=size;
+ if(input.validity.valid && Number.isInteger(input.valueAsNumber))size=input.valueAsNumber;
+ input.value=size;
+ if(data && old!==size)filter(true);
+}
+$('limit').onchange=setLimit;
+$('limit').onkeydown=e=>{if(e.key==='Enter')setLimit()};
+window.addEventListener('resize',()=>{if(data)render(true)});
+$('level').onchange=()=>filter(true);$('q').oninput=()=>filter();$('scope').onchange=()=>filter(true);$('kind').onchange=()=>filter();$('reset').onclick=()=>reset(true);$('prev').onclick=()=>{page--;render(true)};$('next').onclick=()=>{page++;render(true)};
+$('minus').onclick=()=>zoom(dots()?scale/2:scale-.15);$('plus').onclick=()=>zoom(dots()?scale*2:scale+.15);$('zoom').onclick=()=>zoom(1);
+view.onpointerdown=e=>{if(e.target.closest('.node'))return;drag=[e.clientX,e.clientY,view.scrollLeft,view.scrollTop];view.setPointerCapture(e.pointerId)};view.onpointermove=e=>{if(drag){view.scrollLeft=drag[2]+drag[0]-e.clientX;view.scrollTop=drag[3]+drag[1]-e.clientY}};view.onlostpointercapture=()=>drag=null;
+applyLanguage();
+</script></html>
