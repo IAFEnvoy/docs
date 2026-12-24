@@ -141,6 +141,7 @@ const config = {
             position: 'left',
             label: 'Mods',
             items: [
+              { to: '/docs/mod/apricity-screens', label: 'Apricity Screens', icon: 'img/navbar/apricity-screens.webp' },
               { to: '/docs/mod/carpet-neoforge', label: 'Carpet (NeoForge)', icon: 'img/navbar/carpet-neoforge.webp' },
               { to: '/docs/mod/causality', label: 'Causality', icon: 'img/navbar/causality.webp' },
               { to: '/docs/mod/dragon-mounts-reforged', label: 'Dragon Mounts: Reforged', icon: 'img/navbar/dragon-mounts-reforged.webp' },
