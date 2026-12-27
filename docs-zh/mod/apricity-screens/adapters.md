@@ -49,3 +49,7 @@ ScreenAdapters.register(Identifier.parse("example:energy"), MachineScreen.class,
 ```
 
 需要扩展 `data-bind` 时，使用 `ScreenBindings.text(id, provider)`。提供器接收 `Screen` 并返回字符串，读取特定菜单前应先检查类型。
+
+## 自绘非容器界面
+
+模组需要自行绘制控件时，可调用 `ScreenAdapters.registerFull(id, screenClass, accepts, renderer)`。在 `replace` 规则里显式填写该 `adapter` ID，并启用 `full_override: true`。自动匹配不会选中这种渲染器。若判定函数拒绝当前界面，路由会跳过该规则。控件由渲染器负责绘制。

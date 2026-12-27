@@ -47,3 +47,5 @@ Enable the folder pack and return to the title screen. Open **Options** and go b
 Prefer translation keys. `#0` means the first widget, `image` an image button and `edit` a text field. Numbered matches take precedence. Use [F8](./debug.md) to distinguish widgets sharing a key. Do not repeat an action key in HTML.
 
 Use self-contained HTML and inline CSS. Scripts, external stylesheet links, iframes, `@import` and `aui-mouse-events` are rejected. Rules and pages are each limited to 512 KiB. Server packs are skipped. Use trusted local packs only.
+
+[Share a panorama across menus](./panorama.md). Remove the solid body background from `title.html` so the scenery shows through.

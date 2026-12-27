@@ -49,3 +49,7 @@ Only containers support meters. The final five arguments give the default GUI po
 ```
 
 Use `ScreenBindings.text(id, provider)` for additional `data-bind` values. The provider receives a `Screen` and returns a string. Check its type before reading a specific menu.
+
+## Custom non-container screens
+
+Use `ScreenAdapters.registerFull(id, screenClass, accepts, renderer)` when a mod draws its own widgets. Set `adapter` to that ID and use `replace` with `full_override: true`. Automatic selection skips these renderers. If the predicate rejects the screen, the router skips the rule. The renderer owns the widget pass.

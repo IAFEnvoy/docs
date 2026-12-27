@@ -47,3 +47,5 @@ body {margin:0; width:100vw; height:100vh; color:#effdf9; background-color:#1128
 优先使用翻译键。`#0` 表示第一个控件，`image` 匹配图片按钮，`edit` 匹配输入框。编号优先于其他键。如果多个控件使用同一个键，请用 [F8](./debug.md) 查看编号。不要在 HTML 中重复声明相同的动作键。
 
 使用自包含的 HTML 和内联 CSS。加载器拒绝脚本、外链样式表、内嵌框架、`@import` 和 `aui-mouse-events`。每份规则或页面上限为 512 KiB。加载器跳过服务器资源包，请只使用可信的本地资源包。
+
+[让多个菜单共用天空盒背景](./panorama.md)。删去 `title.html` 中 `body` 的纯色背景，即可露出下层景色。

@@ -4,7 +4,7 @@ description: Choose which rule applies when themes overlap.
 sidebar_position: 3
 ---
 
-Place rules in `assets/<namespace>/apricity_screens/rules/*.json`. Each screen uses **one rule**. Higher priority wins, then higher pack precedence, then ascending rule ID. Ineligible rules are skipped. A layout failure restores the native screen.
+Place rules in `assets/<namespace>/apricity_screens/rules/*.json`. Each screen selects one primary rule. A replacement can also load a [shared panorama](./panorama.md). Higher priority wins, then higher pack precedence, then ascending rule ID. Ineligible rules are skipped. A layout failure restores the native screen.
 
 |Field|Type / default|Purpose|
 |---|---|---|
@@ -15,9 +15,13 @@ Place rules in `assets/<namespace>/apricity_screens/rules/*.json`. Each screen u
 |`enabled`|Boolean, `true`|Set to `false` to skip|
 |`full_override`|Boolean, `false`|Only `replace` accepts `true`|
 |`adapter`|String, `auto`|[Adapter selection](./adapters.md)|
+|`shared_panorama`|Boolean, `false`|Draw the matching panorama behind a replacement|
+|`language_variants`|Map, `{}`|Map game language codes to page variants|
+|`palette`|Optional resource ID|[Client color provider](./panorama.md#styles)|
 
 ## Rendering modes
 
+- `panorama` replaces the vanilla cubemap and gradient. Only this mode accepts `target: "*"`.
 - `background`: after the native background, before controls.
 - `decorate`: foreground decoration on the original screen.
 - `overlay`: after normal screen rendering. This does not replace startup or resource reload screens.
@@ -32,4 +36,4 @@ Prefix each name with `minecraft:`. For example, `minecraft:storage` matches bot
 - `furnace`, `blast_furnace`, `smoker`, `anvil`, `brewing_stand`, `enchanting_table`
 - `container` — all `AbstractContainerScreen` instances. Avoid one fixed grid for every menu.
 
-Chests and barrels share a screen class. A renamed barrel may lose the `container.barrel` translation key and match `chest`. Confirmation, disconnection and alert screens are excluded.
+Chests and barrels share a screen class. A renamed barrel may lose the `container.barrel` translation key and match `chest`. Confirmation, disconnection and alert screens accept only panorama rules.

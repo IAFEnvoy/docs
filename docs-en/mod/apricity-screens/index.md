@@ -10,7 +10,7 @@ Apricity Screens lets client resource packs move Minecraft buttons, panels and i
 
 ## Requirements
 
-This guide covers Apricity Screens **1.0-beta.1** for Minecraft **26.1.2**. On the client, use NeoForge **26.1.2.130** or a later compatible build and ApricityUI **1.3.3-fix.1** or later. Themes do not change server inventory data.
+This guide covers Apricity Screens **1.0-beta.2** for Minecraft **26.1.2**. On the client, use NeoForge **26.1.2.130** or a later compatible build and ApricityUI **1.3.3-fix.1** or later. Themes do not change server inventory data.
 
 ## Try the example
 
@@ -26,6 +26,7 @@ Only these two screens change. The main menu and creative inventory stay the sam
 
 ## Next steps
 
+- [Share a panorama across menus](./panorama.md)
 - [Create a title theme](./theme.md) or check [rules and targets](./rules.md).
 - [Lay out slots and gauges](./containers.md) or [adapt another mod](./adapters.md).
 - [Inspect a screen and restore native controls](./debug.md).

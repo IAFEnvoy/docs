@@ -10,7 +10,7 @@ Apricity Screens 允许客户端资源包调整按钮、面板和物品槽位。
 
 ## 适用版本
 
-本文对应 Minecraft **26.1.2** 上的 Apricity Screens **1.0-beta.1**。客户端需要 NeoForge **26.1.2.130** 或更高的兼容版本，以及 ApricityUI **1.3.3-fix.1** 或更高版本。主题不会修改服务端的物品栏数据。
+本文对应 Minecraft **26.1.2** 上的 Apricity Screens **1.0-beta.2**。客户端需要 NeoForge **26.1.2.130** 或更高的兼容版本，以及 ApricityUI **1.3.3-fix.1** 或更高版本。主题不会修改服务端的物品栏数据。
 
 ## 试用示例
 
@@ -26,6 +26,7 @@ Apricity Screens 允许客户端资源包调整按钮、面板和物品槽位。
 
 ## 接下来做什么
 
+- [让多个菜单共用天空盒背景](./panorama.md)
 - [制作主菜单主题](./theme.md)，或查阅[规则与界面目标](./rules.md)。
 - [调整槽位与进度条](./containers.md)，或[适配其他模组](./adapters.md)。
 - [检查当前界面或恢复原版布局](./debug.md)。
