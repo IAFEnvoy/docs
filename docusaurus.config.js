@@ -148,6 +148,7 @@ const config = {
               { to: '/docs/mod/ice-and-fire-ce', label: 'Ice And Fire CE', icon: 'img/navbar/ice-and-fire-ce.webp' },
               { to: '/docs/mod/mxt', label: 'MiXianTu', icon: 'img/navbar/mxt.webp' },
               { to: '/docs/mod/mite', label: 'MITE: Reforged', icon: 'img/navbar/mite.webp' },
+              { to: '/docs/mod/npco', label: 'NPCOverhaul', icon: 'img/navbar/npco.webp' },
               { to: '/docs/mod/origins', label: 'Origins (NeoForge)', icon: 'img/navbar/origins.webp' },
               { to: '/docs/mod/origins-js', label: 'Origins JS', icon: 'img/navbar/origins-js.webp' },
               { to: '/docs/mod/pendulum', label: 'Pendulum', icon: 'img/navbar/pendulum.webp' },

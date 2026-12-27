@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="aui-viewport" content="mode=browser,zoom=1.6,min-zoom=0.8,max-zoom=2.6,zoom-step=0.1,user-scalable=true">
+<meta name="aui-mouse-events" content="intercept">
+<title>NPC Studio · 状态机</title>
+<link rel="stylesheet" href="ore/ore.css">
+<style>
+* {box-sizing:border-box}
+body.ore-theme {margin:0;overflow:hidden;background:var(--ore-canvas);color:var(--ore-ink)}
+.ore-theme .button.button-small {width:auto;min-height:34px;cursor:pointer;margin:2px;padding:6px 9px 9px;font-size:15px}
+#top {position:fixed;left:0;right:0;top:0;height:60px;padding:6px 10px;display:flex;align-items:center;overflow-x:auto;white-space:nowrap}
+#top button {flex-shrink:0}
+#brand {flex-shrink:0;color:var(--ore-gold);margin:0 18px 0 5px;font-family:OreDisplay;font-size:19px}
+#name {flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+#board {position:fixed;top:60px;left:0;bottom:48px;right:33%;overflow:auto;background:var(--ore-canvas)}
+#canvas {position:relative;width:2000px;height:1400px}
+#canvas .node {position:absolute;margin:0;text-align:left;padding:10px;overflow:hidden;cursor:move;font-family:OreRegular,sans-serif;font-size:16px}
+#canvas .node:hover {border-color:var(--ore-focus)}
+#canvas .chosen {background:var(--ore-green);border-color:var(--ore-gold)}
+.wire {position:absolute;background:var(--ore-edge-light);pointer-events:none}
+#canvas .edge {position:absolute;margin:0;padding:2px;font-size:13px;white-space:nowrap;overflow:hidden;cursor:pointer;color:var(--ore-ink);background:var(--ore-surface-deep);border:2px solid var(--ore-edge-light)}
+#canvas .edge:hover {border-color:var(--ore-gold)}
+#side {position:fixed;top:60px;bottom:48px;right:0;width:33%;padding:12px;overflow:auto}
+#selection {color:var(--ore-gold);font-size:19px;margin:5px 0 12px}
+#fields {margin:10px 0}
+#fields input {width:100%;margin:2px 0}
+#fields span,.rule-field {display:block;margin:6px 0;font-size:15px}
+#source {width:100%;height:26vh;resize:vertical;font-family:monospace;line-height:1.5}
+#nodeId {width:55%}
+.hint {color:var(--ore-ink-muted);font-size:14px;margin:12px 0;line-height:1.4}
+#view {position:fixed;bottom:0;left:0;height:48px;width:200px;padding:2px 6px;white-space:nowrap}
+#view button {padding:5px 7px 8px}
+#status {position:fixed;bottom:0;left:200px;right:0;height:48px;padding:10px 12px;overflow:auto}
+#offline,#rules,#presets {display:none}
+#rule-tabs {margin:10px 0}
+#rules {margin-top:12px}
+.ore-theme .rule-card {padding:10px;margin:8px 0;background:var(--ore-surface-deep)}
+.rule-title {color:var(--ore-gold);margin:4px 0;font-weight:bold}
+.rule-input {width:100%;margin:2px 0}
+.rule-actions {margin:6px 0}
+#rules button {padding:5px 8px 8px;font-size:14px}
+#rule-caption {font-size:16px;margin:10px 0}
+#picker {display:none;position:fixed;top:12%;left:12%;width:48%;height:70%;padding:16px;z-index:35;overflow:auto}
+#pick-title {color:var(--ore-gold);font-size:18px;margin-right:20px}
+#pick-list button {display:block;width:98%;text-align:left;font-family:OreRegular,sans-serif}
+#pick-query {width:96%;margin:8px 0}
+#pick-count {margin-bottom:8px}
+#fields #field0,#fields #field1 {width:72%}
+#canvas .grouped {border-color:var(--ore-gold);background:var(--ore-green-shadow)}
+.marquee {position:absolute;pointer-events:none;border:2px solid var(--ore-gold);background:rgba(240,185,45,0.16)}
+#confirm {display:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:40;background:rgba(0,0,0,0.68)}
+#confirm-panel {position:absolute;left:25%;width:50%;top:32%;padding:22px;text-align:center}
+#confirm-title {margin-bottom:16px;color:var(--ore-gold);font-size:18px}
+#actor-controls {position:absolute;left:0;top:0;bottom:0;width:55%;padding:14px;overflow:auto}
+#actor-controls input,#actor-source {width:100%;margin:4px 0}
+#actor-source {height:210px}
+#actor-options {display:flex;flex-wrap:wrap}
+#actor-options .option {width:49%;padding-right:6px}
+#actor-options .option input {width:100%}
+#actor-look {width:100%;height:115px;margin:6px 0}
+#actor-visual {display:none}
+#actor-visual input {width:23%}
+#actor-info {position:absolute;left:57%;right:2%;top:14%;max-height:18%;overflow:auto;color:var(--ore-gold)}
+#talk-head {position:absolute;top:0;left:0;right:0;height:64px;padding:8px;display:flex;align-items:center;overflow:auto}
+#talk-board,#talk-edit {position:absolute;top:68px;bottom:0;padding:12px;overflow:auto}
+#talk-board {left:0;width:55%;padding:0}
+#talk-canvas {position:relative;background:var(--ore-canvas)}
+#talk-canvas .talk-card {position:absolute;padding:6px;overflow:hidden}
+#talk-canvas .talk-grip {cursor:move;white-space:nowrap;overflow:hidden;color:var(--ore-gold);height:26px}
+#talk-canvas .talk-caption {white-space:nowrap;overflow:hidden;height:24px}
+#talk-canvas .talk-arrow {position:absolute;color:var(--ore-gold);pointer-events:none}
+#talk-rule-box {display:none}
+#talk-rule-box button,#talk-tools button {font-size:14px;padding:4px 7px}
+#talk-tools {margin:6px 0}
+#talk-rule-caption {color:var(--ore-gold)}
+#talk-edit {right:0;width:45%}
+#talk-edit input,#talk-source {width:100%;margin:4px 0}
+#talk-source {height:180px}
+#talk-board .talk-row {margin-bottom:12px;padding:8px}
+#talk-board button {margin:3px}
+#talk-message {color:var(--ore-gold);margin:5px}
+#store-head {position:absolute;left:0;top:0;right:0;height:64px;display:flex;align-items:center;padding:8px;overflow:auto}
+#store-left,#store-right {position:absolute;top:66px;bottom:0;padding:12px;overflow:auto}
+#store-left {left:0;width:34%}
+#store-right {right:0;width:65%}
+#store-left input,#store-rows button,#store-source {width:100%;margin:4px 0}
+#store-items button {width:48%;margin:2px;overflow:hidden;white-space:nowrap}
+#store-source {height:146px}
+#store-message,#store-title {color:var(--ore-gold);margin:6px}
+#store-fields input {width:70%;margin:3px}
+#store-fields .qty {width:21%}
+#store-rule-box {display:none}
+#debug-head,#site-head {position:absolute;left:0;right:0;top:0;height:64px;padding:8px;display:flex;align-items:center;overflow:auto}
+#schedule-head {position:absolute;left:0;right:0;top:0;height:64px;padding:8px;display:flex;align-items:center;overflow:auto}
+#site-left,#site-right {position:absolute;top:66px;bottom:0;padding:14px;overflow:auto}
+#schedule-left,#schedule-right {position:absolute;top:66px;bottom:0;padding:14px;overflow:auto}
+#site-left {left:0;width:53%}
+#schedule-left {left:0;width:53%}
+#site-right {right:0;width:46%}
+#schedule-right {right:0;width:46%}
+#site-message,#site-title {color:var(--ore-gold);margin:6px}
+#schedule-message,#schedule-title {color:var(--ore-gold);margin:6px}
+#schedule-scale {display:flex;justify-content:space-between;margin:12px 0}
+#schedule-rows button {width:100%;margin-top:8px;overflow:hidden;white-space:nowrap}
+.schedule-track {position:relative;height:16px;background:var(--ore-canvas)}
+.schedule-bar {position:absolute;top:2px;height:12px;background:var(--ore-gold)}
+#site-left input,#site-right input {width:72%;margin:5px 0}
+#schedule-right input {width:72%;margin:5px 0}
+#schedule-times input {width:30%}
+#schedule-source {width:100%;height:180px}
+#schedule-rule-box {display:none}
+#debug-report {position:absolute;left:2%;right:2%;top:72px;bottom:12px;overflow:auto;padding:16px;overflow-wrap:anywhere}
+#debug-panel,#site-panel,#schedule-panel,#store-panel,#talk-panel,#actor-panel,#behavior-panel {display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:var(--ore-canvas);z-index:25}
+#behavior-head {position:absolute;left:0;right:0;top:0;height:64px;padding:8px;display:flex;align-items:center}
+#behavior-title {flex:1;color:var(--ore-gold);margin-left:12px}
+#task-list {position:absolute;top:72px;bottom:64px;left:1%;width:30%;overflow:auto;padding:12px}
+#tasks button {display:block;width:96%;text-align:left;font-family:OreRegular,sans-serif}
+#task-form {position:absolute;top:72px;bottom:64px;right:1%;width:67%;overflow:auto;padding:12px}
+#task-message {position:absolute;bottom:0;left:0;right:0;height:58px;padding:10px;overflow:auto;color:var(--ore-gold)}
+#task-source {height:27vh;font-family:monospace}
+#task-fields .task-field {display:inline-block;width:46%;margin:5px;vertical-align:top}
+#task-fields input {width:98%}
+#task-controls {margin:8px 0}
+#behavior-offline {display:none}
+</style>
+</head>
+<body class="ore-theme">
+<div id="top" class="panel">
+<span id="brand">NPC / STUDIO</span><span id="name">离线 · 状态机</span>
+<button id="ui-minus" class="button button-normal button-small" title="缩小整个界面">A−</button><button id="ui-reset" class="button button-normal button-small" title="恢复默认界面大小">界面 160%</button><button id="ui-plus" class="button button-normal button-small" title="放大整个界面">A＋</button>
+<button id="layout" class="button button-normal button-small">重排</button><button id="undo" class="button button-normal button-small">撤销</button><button id="redo" class="button button-normal button-small">重做</button>
+<button class="button button-normal button-small" id="debug-open">调试</button><button id="site-open" class="button button-secondary button-small">地点</button><button id="schedule-open" class="button button-secondary button-small">日程</button><button id="store-open" class="button button-secondary button-small">商店</button><button id="talk-open" class="button button-secondary button-small">对话</button><button id="actor-open" class="button button-secondary button-small">角色</button><button id="all" class="button button-normal button-small">整图 JSON</button><button id="save" class="button button-primary button-small">保存</button>
+</div>
+<div id="board"><div id="canvas"></div></div>
+<div id="side" class="panel">
+<div id="selection">节点</div>
+<input class="form-input" id="nodeId" placeholder="新节点 ID"><button id="add" class="button button-primary button-small">＋ 节点</button>
+<div><button id="start" class="button button-normal button-small">设为初始</button><button id="link" class="button button-secondary button-small">连接到…</button><button id="delete" class="button button-danger button-small">删除</button></div>
+<div id="rule-tabs">
+<button id="properties" class="button button-normal button-small">属性</button><button id="enter" class="button button-normal button-small">进入动作</button><button id="exit" class="button button-normal button-small">退出动作</button>
+<button id="guard" class="button button-normal button-small">转移条件</button><button id="actions" class="button button-normal button-small">转移动作</button>
+</div>
+<div id="rules">
+<button id="rule-apply" class="button button-primary button-small">应用规则</button><button id="rule-reset" class="button button-normal button-small">放弃修改</button>
+<div id="rule-caption"></div>
+<div id="rule-list"></div>
+<div id="rule-tools"></div>
+<div class="hint">值支持 true、数字或文本。文本值可用双引号指定类型。编辑字段后先应用，再增删、排序或组合。</div>
+</div>
+<div id="attributes">
+<div><button id="apply" class="button button-primary button-small">应用属性</button><button id="cancel" class="button button-normal button-small">放弃修改</button></div>
+<div id="fields">
+<span id="label0">行为</span><input class="form-input" id="field0"><button id="pick0" class="button button-secondary button-small">选择</button>
+<button class="button button-secondary button-small" id="edit-behavior">编辑行为副本</button>
+<span id="label1">父节点</span><input class="form-input" id="field1"><button id="pick1" class="button button-secondary button-small">选择</button>
+<div id="extra"><span id="label2">延时 / tick</span><input class="form-input" id="field2">
+<span id="label3">优先级</span><input class="form-input" id="field3"></div>
+</div>
+<div class="hint">修改表单或 JSON 后应用。拖动节点可调整位置。</div>
+<textarea class="form-textarea" id="source" spellcheck="false"></textarea>
+<div class="hint">节点：behavior · parent · on_enter · on_exit<br>连线：event · after · priority · when · actions</div>
+</div>
+<div id="offline"><div class="hint">导入资源目录（可选）</div><input class="form-input" id="catalog" type="file" accept=".json"><div class="hint">工程 / 状态机</div><button id="project" class="button button-secondary button-small">保存工程（含布局）</button><input class="form-input" id="file" type="file" accept=".json"></div>
+</div>
+<div id="presets">
+<div id="action-presets">
+<span title="记忆">{"type":"remember","key":"example:alert","value":true,"ttl":200}</span>
+<span title="写变量">{"type":"set_variable","scope":"instance","key":"example:flag","value":true}</span>
+<span title="加变量">{"type":"add_variable","scope":"instance","key":"example:count","amount":1}</span>
+<span title="消息">{"type":"message","text":"你好"}</span>
+<span title="声音">{"type":"sound","sound":"minecraft:entity.villager.yes"}</span>
+<span title="对话">{"type":"open_dialogue","dialogue":"example:hello"}</span>
+<span title="Saturn">{"type":"saturn:entity","subject":"npc","action":{"type":"example:action"}}</span>
+<span title="双实体">{"type":"saturn:bientity","actor":"npc","target":"target","action":{"type":"example:action"}}</span>
+</div>
+<div id="condition-presets">
+<span title="记忆">{"type":"memory","key":"example:alert","op":"eq","value":true}</span>
+<span title="变量">{"type":"variable","scope":"instance","key":"example:flag","op":"eq","value":true}</span>
+<span title="天气">{"type":"weather","value":"rain"}</span>
+<span title="时间">{"type":"time","from":0,"to":12000}</span>
+<span title="维度">{"type":"dimension","dimension":"minecraft:overworld"}</span>
+<span title="实体类型">{"type":"entity_type","entity":"minecraft:player"}</span>
+<span title="Saturn">{"type":"saturn:entity","subject":"npc","condition":{"type":"example:condition"}}</span>
+<span title="双实体">{"type":"saturn:bientity","actor":"npc","target":"target","condition":{"type":"example:condition"}}</span>
+</div>
+</div>
+<div id="picker" class="panel">
+<span id="pick-title"></span><button id="pick-close" class="button button-normal button-small">关闭</button>
+<input class="form-input" id="pick-query" placeholder="搜索命名空间或名称">
+<div id="pick-count"></div><div id="pick-list"></div>
+</div>
+<div id="view" class="panel">画布 <button id="minus" class="button button-normal button-small">−</button><button id="canvas-reset" class="button button-normal button-small" title="恢复画布大小">100%</button><button id="plus" class="button button-normal button-small">＋</button></div>
+<div id="status" class="panel">空白拖动框选 · Shift 多选 · 中键平移 · Ctrl+Z / Y 撤销与重做</div>
+<div id="debug-panel"><div class="panel" id="debug-head"><button class="button button-normal button-small" id="debug-back">返回画布</button><button class="button button-normal button-small" id="debug-next">下一实例</button><button class="button button-normal button-small" id="debug-refresh">立即刷新</button><button class="button button-normal button-small" id="debug-pause">暂停刷新</button></div><div id="debug-report" class="panel"></div></div>
+<div id="site-panel">
+<div class="panel" id="site-head"><button class="button button-secondary button-small" id="site-back">返回画布</button><button class="button button-secondary button-small" id="site-save">保存地点</button><button class="button button-secondary button-small" id="site-here">脚下</button><button class="button button-secondary button-small" id="site-aim">准星方块上方</button><button class="button button-primary button-small" id="site-world">世界编辑</button><button class="button button-secondary button-small" id="site-mark">标记并回游戏</button><button class="button button-secondary button-small" id="site-copy">复制 JSON</button></div>
+<div class="panel" id="site-left">
+<div>地点 ID · 小写字母、数字、_ 或 -</div>
+<input class="form-input" id="site-name"><button id="site-add" class="button button-normal button-small">新增</button>
+<div id="site-list"></div>
+<div id="site-title">工程锚点 · npco_studio:local</div>
+<div>维度</div><input class="form-input" id="site-dimension"><div>X</div><input class="form-input" id="site-x"><div>Y</div><input class="form-input" id="site-y"><div>Z</div><input class="form-input" id="site-z"><div>朝向 °</div><input class="form-input" id="site-yaw"><div>半径 · 格</div><input class="form-input" id="site-radius">
+</div>
+<div class="panel" id="site-right">
+<div id="site-message"></div>
+<button class="button button-secondary button-small" id="site-enabled">自动生成 · 关</button><div>点击切换生成方式</div><button class="button button-secondary button-small" id="site-mode">固定点</button>
+<div>人数 · 1–64（固定点始终 1 人）</div><input class="form-input" id="site-count"><div>尝试间隔 · tick</div><input class="form-input" id="site-interval">
+<div id="site-description"></div>
+<div>巡逻路线 · 在任务 route 栏填名称</div>
+<input class="form-input" id="site-route-name"><button class="button button-small button-normal" id="site-route-add">新增路线</button>
+<div id="site-routes"></div>
+<div id="site-route-label">巡逻顺序 · 最多 16 站</div>
+<input class="form-input" id="site-route">
+<div><button id="site-append" class="button button-normal button-small">追加当前站</button><button id="site-undo" class="button button-normal button-small">撤一站</button><button class="button button-small button-normal" id="site-route-delete">删除路线</button><button id="site-delete" class="button button-normal button-small">删除当前点</button></div>
+<div>以逗号分隔地点 ID。主锚点为 local，生成设置只作用于主锚点。</div>
+<div>关闭生成会暂停调度，保留已生成的居民。行为「前往锚点」可选工程锚点。</div>
+</div></div>
+<div id="schedule-panel">
+<div class="panel" id="schedule-head">
+<button class="button button-normal button-small" id="schedule-back">返回画布</button>
+<button class="button button-primary button-small" id="schedule-save">保存日程</button>
+<button class="button button-normal button-small" id="schedule-copy">复制 JSON</button>
+<button class="button button-danger button-small" id="schedule-remove">解除绑定</button>
+</div>
+<div class="panel" id="schedule-left">
+<button class="button button-secondary button-small" id="schedule-add">＋ 时段</button>
+<button class="button button-normal button-small" id="schedule-all">整表 JSON</button>
+<div id="schedule-scale"><span>06:00</span><span>12:00</span><span>18:00</span><span>00:00</span><span>06:00</span></div>
+<div id="schedule-rows"></div>
+<div class="hint">高优先级先执行，同级按列表顺序。状态节点指定的行为优先于日程。</div>
+<div class="hint">前往地点请在行为中添加「前往锚点」任务。</div>
+</div>
+<div class="panel" id="schedule-right">
+<div id="schedule-message"></div><div id="schedule-title"></div>
+<div id="schedule-rule-box">
+<button class="button button-normal button-small" id="schedule-rule-back">返回时段</button>
+<button class="button button-primary button-small" id="schedule-rule-apply">应用规则</button>
+<button class="button button-normal button-small" id="schedule-rule-reset">放弃修改</button>
+<div id="schedule-rule-caption"></div><div id="schedule-rule-list"></div></div>
+<div id="schedule-form">
+<button class="button button-primary button-small" id="schedule-apply">应用</button>
+<button class="button button-normal button-small" id="schedule-reset">重置</button>
+<div id="schedule-fields">
+<div class="hint">起始 tick / 结束 tick / 优先级</div>
+<div id="schedule-times"><input class="form-input" id="schedule-from"><input class="form-input" id="schedule-to"><input class="form-input" id="schedule-priority"></div>
+<div class="hint">0–23999，含首尾。起始大于结束时跨日。</div>
+<input class="form-input" id="schedule-behavior" placeholder="行为 ID"><button class="button button-normal button-small" id="schedule-pick">选择</button>
+<div><button class="button button-secondary button-small" id="schedule-when">条件</button>
+<button class="button button-normal button-small" id="schedule-up">上移</button>
+<button class="button button-normal button-small" id="schedule-down">下移</button>
+<button class="button button-danger button-small" id="schedule-delete">删除</button></div>
+</div>
+<div class="hint">空档行为 · 留空沿用角色</div>
+<input class="form-input" id="schedule-fallback"><button class="button button-normal button-small" id="schedule-pick-fallback">选择</button>
+<div><button class="button button-normal button-small" id="schedule-interrupt">允许打断</button></div>
+<textarea class="form-textarea" id="schedule-source"></textarea>
+</div></div></div>
+<div id="store-panel">
+<div class="panel" id="store-head">
+<button id="store-back" class="button button-normal button-small">返回</button>
+<button id="store-save" class="button button-primary button-small">保存商店</button>
+<button id="store-copy" class="button button-normal button-small">复制 JSON</button>
+<button id="store-remove" class="button button-danger button-small">解除绑定</button>
+</div>
+<div class="panel" id="store-left">
+<div class="hint">商品列表 · ID 对应库存记录</div>
+<input class="form-input" id="store-id" placeholder="新商品 ID">
+<button id="store-add" class="button button-secondary button-small">＋ 商品</button>
+<div id="store-rows"></div>
+<div id="store-inventory"><div class="hint">拖动物品到右侧，仅读取 ID 和数量</div><div id="store-items"></div></div>
+</div>
+<div class="panel" id="store-right">
+<div id="store-message"></div><div id="store-title"></div>
+<div id="store-rule-box"><button id="store-rule-back" class="button button-normal button-small">返回商品</button>
+<button id="store-rule-apply" class="button button-primary button-small">应用规则</button>
+<button id="store-rule-reset" class="button button-normal button-small">放弃修改</button>
+<div id="store-rule-caption"></div><div id="store-rule-list"></div></div>
+<div id="store-form">
+<button id="store-apply" class="button button-primary button-small">应用</button>
+<button id="store-reset" class="button button-normal button-small">重置</button>
+<button id="store-all" class="button button-normal button-small">整店 JSON</button>
+<button id="store-open-rule" class="button button-normal button-small">开店条件</button>
+<div id="store-fields">
+<button id="store-when" class="button button-normal button-small">购买条件</button>
+<button id="store-success" class="button button-normal button-small">成交动作</button>
+<button id="store-delete" class="button button-danger button-small">删除商品</button>
+<div id="store-drop-result"><div class="hint">售出物品</div><input class="form-input" id="store-result" placeholder="物品 ID"><input class="form-input qty" id="store-result-count" placeholder="数量"></div>
+<div id="store-drop-first"><div class="hint">价格 · 第一种支付物品</div><input class="form-input" id="store-first" placeholder="物品 ID"><input class="form-input qty" id="store-first-count" placeholder="数量"></div>
+<div id="store-drop-second"><div class="hint">附加支付 · 留空取消</div><input class="form-input" id="store-second" placeholder="物品 ID"><input class="form-input qty" id="store-second-count" placeholder="数量"></div>
+
+<div class="hint">库存 / 每人限购 / 补货 tick（−1 表示不限库存或限购）</div>
+<input class="form-input qty" id="store-stock"><input class="form-input qty" id="store-limit"><input class="form-input qty" id="store-restock">
+<div class="hint">商品 JSON · 动态 price 优先于第一种支付数量</div></div>
+<textarea class="form-textarea" id="store-source"></textarea>
+</div></div></div>
+<div id="talk-panel">
+<div id="talk-head" class="panel">
+<button class="button button-normal button-small" id="talk-back">返回画布</button>
+<button class="button button-primary button-small" id="talk-save">保存对话</button>
+<button class="button button-normal button-small" id="talk-all">整树 JSON</button>
+<button class="button button-normal button-small" id="talk-copy">复制对话</button>
+<button id="talk-layout" class="button button-normal button-small">重排</button>
+<button id="talk-minus" class="button button-normal button-small">−</button>
+<button id="talk-zoom" class="button button-normal button-small">100%</button>
+<button id="talk-plus" class="button button-normal button-small">＋</button>
+<button class="button button-danger button-small" id="talk-remove">解除绑定</button>
+</div>
+<div id="talk-board"><div id="talk-canvas"></div></div>
+<div id="talk-edit" class="panel">
+<div id="talk-message"></div>
+<div id="talk-title"></div>
+<div id="talk-rule-box">
+<button class="button button-normal button-small" id="talk-rule-back">返回节点</button>
+<button class="button button-primary button-small" id="talk-rule-apply">应用规则</button>
+<button class="button button-normal button-small" id="talk-rule-reset">放弃修改</button>
+<div id="talk-rule-caption"></div><div id="talk-rule-list"></div></div>
+<div id="talk-fields"><div id="talk-tools"></div>
+<button id="talk-apply" class="button button-primary button-small">应用</button>
+<button id="talk-reset" class="button button-normal button-small">放弃修改</button>
+<button id="talk-entry" class="button button-normal button-small">设为开场</button>
+<button id="talk-delete" class="button button-danger button-small">删除节点</button>
+<input id="talk-text" class="form-input" placeholder="覆盖台词（纯文本）">
+<textarea id="talk-source" class="form-textarea" spellcheck="false"></textarea>
+<div class="hint">输入选项文字，点「连接」后选择左侧目标节点</div>
+<input id="talk-label" class="form-input" placeholder="选项文字 / 分支条件 JSON">
+<button id="talk-link" class="button button-secondary button-small">连接</button>
+<input id="talk-id" class="form-input" placeholder="新节点 ID">
+<button class="button button-normal button-small" id="talk-local">使用工程商店</button><input id="talk-shop" class="form-input" placeholder="商店 ID，例如 town:general">
+<div id="talk-presets">
+<button class="button button-normal button-small" id="talk-say" data-node='{"text":"你好。"}'>＋ 台词</button>
+<button class="button button-normal button-small" id="talk-branch" data-node='{"type":"branch","exits":[]}'>＋ 分支</button>
+<button class="button button-normal button-small" id="talk-service" data-node='{"type":"service","service":"shop"}'>＋ 商店</button>
+<button class="button button-normal button-small" id="talk-end" data-node='{"type":"close"}'>＋ 结束</button>
+</div>
+</div></div></div>
+<div id="actor-panel">
+<div id="actor-controls" class="panel">
+<button id="actor-back" class="button button-normal button-small">返回画布</button>
+<button id="actor-check" class="button button-secondary button-small">校验预览</button>
+<button id="actor-export" class="button button-primary button-small">复制 JSON</button>
+<div>
+<button id="actor-read" class="button button-normal button-small">读取工程</button>
+<button id="actor-save" class="button button-primary button-small">保存角色</button>
+<button id="actor-spawn" class="button button-secondary button-small">原地生成</button>
+</div>
+<button id="actor-switch" class="button button-secondary button-small">编辑外观</button>
+<div id="actor-basic">
+<div id="actor-load-row"><input class="form-input" id="actor-id" placeholder="角色 ID，例如 town:guard">
+<button id="actor-load" class="button button-normal button-small">读取角色</button></div>
+<div class="hint">角色 JSON · 未填的表单项保留原值</div>
+<textarea class="form-textarea" id="actor-source" spellcheck="false">{"name":"NPC"}</textarea>
+<div>覆盖名称</div><input class="form-input" id="actor-name">
+<div>外观 ID</div><input class="form-input" id="actor-appearance">
+<div>默认行为 ID</div><input class="form-input" id="actor-behavior">
+<div>数据包状态机 ID</div><input class="form-input" id="actor-machine">
+<div>存档模式 · chunk / ledger</div><input class="form-input" id="actor-storage">
+</div>
+<div id="actor-visual">
+<div class="hint">工程外观 · 选择预设替换配置，留空沿用角色</div>
+<button class="button button-normal button-small" id="actor-skin" data-look='{"renderer":"npco:player_skin","settings":{"source":"viewer","arms":"wide"}}'>玩家</button>
+<button class="button button-normal button-small" id="actor-sheep" data-look='{"renderer":"npco:entity_renderer","settings":{"entity_type":"minecraft:sheep","visual_nbt":{"Color":3}}}'>羊</button>
+<button class="button button-normal button-small" id="actor-villager" data-look='{"renderer":"npco:entity_renderer","settings":{"entity_type":"minecraft:villager"}}'>村民</button>
+<button class="button button-normal button-small" id="actor-geo" data-look='{"renderer":"npco:geckolib","settings":{"geometry":"example:guide","texture":"example:textures/guide.png"}}'>GeckoLib</button>
+<button class="button button-normal button-small" id="actor-clear" data-look="">沿用角色</button>
+<div class="hint">专属参数 · 留空保留原值</div>
+<div id="actor-options">
+<div class="option" style="display:none" data-kind="skin" data-path="settings.source" data-type="text"><div class="hint">皮肤来源</div><input id="look-source" class="form-input" placeholder="viewer / resource / profile / default"></div>
+<div class="option" style="display:none" data-kind="skin" data-path="settings.arms" data-type="text"><div class="hint">手臂</div><input id="look-arms" class="form-input" placeholder="wide / slim"></div>
+<div class="option" style="display:none" data-kind="skin" data-path="settings.profile" data-type="text"><div class="hint">玩家档案</div><input id="look-profile" class="form-input" placeholder="玩家名"></div>
+<div class="option" style="display:none" data-kind="skin" data-path="settings.texture" data-type="text"><div class="hint">皮肤纹理</div><input id="look-texture" class="form-input" placeholder="town:textures/guard.png"></div>
+<div class="option" style="display:none" data-kind="sheep" data-path="settings.visual_nbt.Color" data-type="int"><div class="hint">羊毛颜色</div><input id="look-color" class="form-input" placeholder="0 – 15"></div>
+<div class="option" style="display:none" data-kind="sheep" data-path="settings.visual_nbt.Sheared" data-type="bool"><div class="hint">已剪毛</div><input id="look-sheared" class="form-input" placeholder="true / false"></div>
+<div class="option" style="display:none" data-kind="sheep villager" data-path="settings.visual_nbt.Baby" data-type="bool"><div class="hint">幼年</div><input id="look-baby" class="form-input" placeholder="true / false"></div>
+<div class="option" style="display:none" data-kind="villager" data-path="settings.visual_nbt.Profession" data-type="text"><div class="hint">职业</div><input id="look-profession" class="form-input" placeholder="minecraft:farmer"></div>
+<div class="option" style="display:none" data-kind="villager" data-path="settings.visual_nbt.Type" data-type="text"><div class="hint">群系</div><input id="look-type" class="form-input" placeholder="minecraft:plains"></div>
+<div class="option" style="display:none" data-kind="villager" data-path="settings.visual_nbt.Level" data-type="int"><div class="hint">交易等级</div><input id="look-level" class="form-input" placeholder="1 – 5"></div>
+<div class="option" style="display:none" data-kind="geo" data-path="settings.geometry" data-type="text"><div class="hint">模型</div><input id="look-geometry" class="form-input" placeholder="town:guide"></div>
+<div class="option" style="display:none" data-kind="geo" data-path="settings.texture" data-type="text"><div class="hint">纹理</div><input id="look-material" class="form-input" placeholder="town:textures/guide.png"></div>
+<div class="option" style="display:none" data-kind="geo" data-path="settings.animations.idle" data-type="text"><div class="hint">动画文件</div><input id="look-animation" class="form-input" placeholder="town:guide"></div>
+<div class="option" style="display:none" data-kind="geo" data-path="animation_map.idle" data-type="text"><div class="hint">待机片段</div><input id="look-idle" class="form-input" placeholder="animation.guide.idle"></div>
+<div class="option" style="display:none" data-kind="geo" data-path="animation_map.walk" data-type="text"><div class="hint">行走片段</div><input id="look-walk" class="form-input" placeholder="animation.guide.walk"></div>
+</div>
+<textarea id="actor-look" class="form-textarea" spellcheck="false"></textarea>
+<div class="hint">覆盖缩放与偏移（方块）</div>
+<input class="form-input" id="actor-scale" placeholder="缩放">
+<input class="form-input" id="actor-x" placeholder="X">
+<input class="form-input" id="actor-y" placeholder="Y">
+<input class="form-input" id="actor-z" placeholder="Z">
+<button class="button button-normal button-small" id="actor-copy-look">复制外观</button>
+</div></div>
+<div id="actor-info"><div id="actor-message">先读取工程或模板，再保存角色。生成时自动绑定当前状态图。</div>
+<div id="actor-camera">
+<button id="actor-turn" class="button button-normal button-small">旋转 45°</button>
+<button id="actor-motion" class="button button-secondary button-small">待机</button>
+<button id="actor-reset" class="button button-normal button-small">复位</button>
+<div class="hint" id="actor-zoom">拖动旋转 · 滚轮缩放 100%</div></div></div>
+</div>
+<div id="behavior-panel">
+<div id="behavior-head" class="panel"><span id="behavior-title"></span>
+<button class="button button-primary button-small" id="behavior-save">保存行为</button>
+<button class="button button-normal button-small" id="behavior-back">返回画布</button></div>
+<div id="task-list" class="panel">
+<button class="button button-secondary button-small" id="behavior-general">行为属性</button>
+<div class="hint">添加任务</div>
+<div id="task-presets">
+<button class="button button-normal button-small" id="preset-stand">站立</button>
+<button class="button button-normal button-small" id="preset-wander">游荡</button>
+<button class="button button-normal button-small" id="preset-guard">驻守</button>
+<button class="button button-normal button-small" id="preset-look">观察</button>
+<button class="button button-normal button-small" id="preset-follow_owner">跟随</button>
+<button class="button button-normal button-small" id="preset-studio_patrol">巡逻路线</button><button class="button button-normal button-small" id="preset-visit">前往锚点</button><button class="button button-normal button-small" id="preset-stay">停留</button>
+<button class="button button-normal button-small" id="preset-sequence">顺序</button><button class="button button-normal button-small" id="preset-parallel">并行</button><button class="button button-normal button-small" id="preset-repeat">重复</button><button class="button button-normal button-small" id="preset-random">随机</button>
+</div>
+<div class="hint">任务列表 · 同优先级按顺序执行</div><div id="tasks"></div>
+<div id="behavior-offline"><div class="hint">导入行为 JSON</div><input id="behavior-file" type="file" accept=".json">
+<button class="button button-normal button-small" id="behavior-export">导出行为 JSON</button></div>
+</div>
+<div id="task-form" class="panel">
+<button class="button button-primary button-small" id="task-apply">应用属性</button>
+<button class="button button-normal button-small" id="task-reset">放弃修改</button>
+<button class="button button-normal button-small" id="task-pick-anchor">选择锚点</button><div id="task-controls">
+<button class="button button-normal button-small" id="task-up">上移</button>
+<button class="button button-normal button-small" id="task-down">下移</button>
+<button class="button button-danger button-small" id="task-delete">删除任务</button></div>
+<div id="task-path"></div><button class="button button-normal button-small" id="task-parent">返回上级</button><div id="task-group"><div id="task-children"></div><div>添加步骤</div><button class="button button-normal button-small" id="step-sequence">顺序</button><button class="button button-normal button-small" id="step-parallel">并行</button><button class="button button-normal button-small" id="step-repeat">重复</button><button class="button button-normal button-small" id="step-random">随机</button><button class="button button-normal button-small" id="step-wait">等待</button><button class="button button-normal button-small" id="step-go_home">回家</button><button class="button button-normal button-small" id="step-go_work">上班</button><button class="button button-normal button-small" id="step-move_to">锚点</button><button class="button button-normal button-small" id="step-sit">坐下</button><button class="button button-normal button-small" id="step-play_animation">动画</button><button class="button button-normal button-small" id="step-visit_poi">地点</button><button class="button button-normal button-small" id="step-sleep">睡眠</button><button class="button button-normal button-small" id="step-action">动作</button><button class="button button-normal button-small" id="step-interact">交互</button><button class="button button-normal button-small" id="step-use_block">使用方块</button></div>
+<div id="task-fields"></div>
+<div class="hint">高级 JSON · 保留任务条件、生命周期动作、周期与扩展字段。表单改动优先。</div>
+<textarea id="task-source" class="form-textarea" spellcheck="false"></textarea>
+</div>
+<div id="task-message" class="panel"></div>
+</div>
+<div id="confirm"><div id="confirm-panel" class="panel">
+<div id="confirm-title">有未保存的更改</div>
+<button id="continue-edit" class="button button-primary button-small">继续编辑</button>
+<button id="discard" class="button button-danger button-small">放弃并关闭</button>
+</div></div>
+<script>
+if (typeof HTMLDocument !== "undefined" && typeof FileReader !== "undefined") {
+    var host = document.createElement("script");
+    host.src = "studio.js";
+    document.body.appendChild(host);
+}
+</script>
+</body>
+</html>

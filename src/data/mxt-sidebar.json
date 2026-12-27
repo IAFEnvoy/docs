@@ -279,6 +279,11 @@
         "en": "Define Aura and Realms",
         "items": [
           {
+            "page": "tutorial/enable-player-flight",
+            "zh": "赋予飞行能力",
+            "en": "Enable Player Flight"
+          },
+          {
             "page": "tutorial/dual-cultivation",
             "zh": "编写双修功法",
             "en": "Write a Dual Cultivation Method"

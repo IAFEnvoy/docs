@@ -151,3 +151,9 @@ These values are refused with a load-time error:
 - `bow`, `trident`, `crossbow`: these scale the pose by how far the item is charged, and a reading has no charge to show, so it would look like drawing a bow that is not there; `crossbow` has a second problem on top of that — the first-person renderer has **no case for it at all**, so first person shows no motion whatsoever.
 
 **The built-in technique book `mxt:technique_book` has its pose pinned**: it always reads with the default `eat`, and nothing a technique writes changes that — the pose belongs to that shared item, not to a technique. `hold_animation` only shows on a manual that **brings an item of its own** (a [technique binding](./technique_binding.md) that replaced it through `carrier_item`, or claimed an item through its `items`, which normally brings its own model); an `mxt:technique_reading` component cannot change the built-in book's pose either.
+
+## Focus groups
+
+The optional `focus` object takes a `group` ID, a switch-time `condition`, and `cooldown_ticks` for the group. Use `switch_costs` to price a selection. The slot changes after payment. A character can learn several techniques in a group and focus one. Use `/mxt technique focus <technique_id>` to select one and `/mxt technique unfocus <group_id>` to clear the slot. Clearing preserves the group’s cooldown.
+
+Resource formulas can read `focus_level` using the resource ID as the group. The value is `0` with no valid selected technique and at least `1` when one is active. It can be used in resource `max` or aura `regen` formulas. A forgotten technique, a missing definition or a changed group stops contributing its focus level.

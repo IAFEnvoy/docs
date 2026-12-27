@@ -1391,3 +1391,7 @@ Repeats an action while its condition matches, with a configurable iteration lim
 </details>
 
 The condition is checked before every iteration. If it is still true after `max_iterations`, the action throws and stops; actions already executed are not rolled back.
+
+## `saturn:safe_dash`
+
+Moves an entity in its look direction. `distance` is a `NumberProvider`, with a limit of 64 blocks per movement. `stop_at_obstacle` defaults to `true` for movement up to an obstruction. Set it to `false` to decline the whole move if obstructed. `require_ground` defaults to `false` and requires collision support at the endpoint when enabled. The checks use the entity’s collision box, loaded chunks and world border. Mounted entities and entities carrying passengers do not move.

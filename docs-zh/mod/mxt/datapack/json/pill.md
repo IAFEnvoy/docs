@@ -66,6 +66,8 @@ hide_table_of_contents: true
 give @s mxt:pill[mxt:pill={pill:"example:warming_pill",toxicity_gain:2}]
 ```
 
+同一种丹药可以用栈上的 `toxicity_gain` 表示不同批次。自行服用与启用了 `feed_downed` 的 PlayerRevive 喂丹都会采用该栈的药效，并沿用命中绑定的用量记录。
+
 组件上没有 `max_uses`、`cooldown`、`conditions`、`priority`，所以它**改不了次数上限、冷却与食用门槛**。
 
 ## 次数与冷却跟着绑定走 {#次数与冷却跟着绑定走}

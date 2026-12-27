@@ -46,3 +46,7 @@ hide_table_of_contents: true
 附着量本身住在实体附件 `mxt:element_attachment` 里：按元素分键、随存档与同步一起走、归零即删键，所以「攒了多少」与「攒够之后做什么」是分开的两件事。攒附着的两条路是 `element.damage_attachment`（被打）与实体行为 `mxt:attach_element`（其它来源，例如泡在岩浆里、服丹、诅咒）；清附着同样用 `mxt:attach_element` 写负数，或让元素自己 `attachment_decay` 每 tick 扣。实体条件 `mxt:element_attachment` 可以只读当前量（同样的 `{min?, max}` 窗口），用来写「攒得越多越糟」这类效果而不需要任何反应成立；写空表会在加载期被拒绝而不是当成「恒真」。
 
 反应**没有自己的事件回调**，要观测就在 `action` 里写行为；玩家侧也没有任何入口——附着与反应完全由内容驱动（伤害类型认领与行为），本模组不提供命令、按键或界面去加附着或手动触发。元素定义侧的 `damage_types`、`damage_attachment` 与 `attachment_decay` 见 [element](./element.md)。
+
+## 来源与消耗比例
+
+`sources` 可以限定触发来源 ID。原生伤害使用伤害类型 ID，直接附着默认是 `mxt:attachment`，`mxt:attach_element` 动作可用 `source` 指定自定义来源。空列表允许所有来源。`consume_fraction` 可替代 `consume`，按当前附着量的 `0` 到 `1` 比例消耗 `amounts` 里的元素。`max_per_trigger` 限制本条反应在同一条反应链中触发的次数，默认 `8`。公式可用从 `0` 开始的 `reaction_depth`。

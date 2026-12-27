@@ -570,3 +570,7 @@ Repeats an action while its condition matches, with a configurable iteration lim
 `actor` is the initiator and `target` the other entity; their order is defined by the caller.
 
 The condition is checked before every iteration. If it is still true after `max_iterations`, the action throws and stops; actions already executed are not rolled back.
+
+## `saturn:safe_pull`
+
+Pulls the target toward the action origin in the same dimension. `distance` is a `NumberProvider`, capped at 64 blocks and at the distance to the origin. `stop_at_obstacle` defaults to `true`, and `require_ground` defaults to `false`. Path checks match `saturn:safe_dash`.

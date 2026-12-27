@@ -83,3 +83,7 @@ Registered only when KubeJS is installed. JSON only selects an existing callback
 ```
 
 </details>
+
+## Cost quotes
+
+`CostPayment.quote()` returns the `CostDisplay` entries for priced transactions. Each cost target provides its own resource, item or script display. Reading the quote neither checks balances nor charges them. Use `test()` separately to check whether the payment can go through.

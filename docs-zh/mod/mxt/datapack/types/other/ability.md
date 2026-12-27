@@ -1,6 +1,6 @@
 ---
 title: ability_type（技能类型）
-description: saturn:ability_type 中十四种技能类型的字段与执行时机。
+description: saturn:ability_type 中技能类型的字段与执行时机。
 hide_table_of_contents: true
 ---
 
@@ -9,7 +9,7 @@ hide_table_of_contents: true
 <span id="ability-type-技能类型" />
 
 :::info 与 Saturn 共享的类型
-`empty`、`active`、`triggered`、`channelled`、`targeted`、`aura`、`interval`、`modifier`、`upkeep` 由 Saturn 注册，本页只写 MXT 自己的四种类型；共享类型见 [Saturn 技能类型](../../../../../library/saturn/types/ability.md)。
+`empty`、`active`、`triggered`、`channelled`、`targeted`、`aura`、`interval`、`modifier`、`upkeep` 由 Saturn 注册，本页介绍 MXT 注册的技能类型；共享类型见 [Saturn 技能类型](../../../../../library/saturn/types/ability.md)。
 :::
 
 技能定义**顶层**的 `type` 取自这张表：
@@ -34,6 +34,7 @@ hide_table_of_contents: true
 | [`mxt:modifier`](../../../../../library/saturn/types/ability.md#saturnmodifier) | 被动属性加成 | 否 |
 | [`mxt:mount`](#mxt-mount) | 声明这件法器是飞行法器 | 否 |
 | [`mxt:flight_control`](#mxt-flight-control) | 按一下起飞 / 落地 | **是** |
+| [`mxt:free_flight`](#free-flight) | 生存模式下用原版跳跃键操作的肉身飞行 | 否 |
 | [`mxt:storage`](#mxt-storage) | 按一下打开自带储物 | **是** |
 | [`mxt:upkeep`](../../../../../library/saturn/types/ability.md#saturnupkeep) | 周期性扣费 | 否 |
 | [`mxt:word`](#mxt-word) | 白名单里的两种效果 | 否 |
@@ -85,6 +86,90 @@ hide_table_of_contents: true
 | `mxt:word` | `mxt:active_state`、`mxt:cooldown`、写了 `charges` 时的 `mxt:charges` |
 
 这六种的字段、写法与读取方式见[技能施放](../../../technical/ability.md)。
+
+## `mxt:free_flight` {#free-flight}
+
+`mxt:free_flight` 是被动能力。持有者在生存模式下从地面双击跳跃起飞或结束飞行，跳跃键上升，潜行键下降。首次起飞前需要接触地面。创造模式、旁观模式及其他来源已提供的创造飞行权限优先。骑乘、鞘翅滑翔、游泳时暂停肉身飞行。多个合格能力取 `priority` 最大的一项，同优先级取 ID 字典序最小的一项。
+
+```json title="data/example/saturn/ability/free_flight.json"
+{
+  "type": "mxt:free_flight",
+  "priority": 10,
+  "horizontal_speed": 6,
+  "vertical_speed": 3,
+  "altitude": { "type": "mxt:surface", "height": 24 },
+  "condition": { "type": "mxt:realm", "realm": "example:flight_training", "comparison": ">=" },
+  "conditions": { "type": "saturn:dimension", "dimension": "minecraft:overworld" },
+  "cost_interval": 20
+}
+```
+
+| 字段 | 默认值 | 说明 |
+| --- | --- | --- |
+| `priority` | `0` | 选择优先级。 |
+| `horizontal_speed` | `6` | 水平速度，单位为格/秒。 |
+| `vertical_speed` | `6` | 默认垂直速度，单位为格/秒。 |
+| `ascent_speed / descent_speed` | `vertical_speed` | 可选的上升和下降速度，单位为格/秒。 |
+| `sprint_multiplier` | `2` | 疾跑时的水平速度倍率。 |
+| `max_horizontal_speed` | `64` | 套用疾跑倍率后的水平速度上限，单位为格/秒。 |
+| `altitude` | `mxt:unlimited` | 下文所列高度策略。 |
+| `soft_limit` | `4` | 最高高度以下的上升减速区间，单位为格。 |
+| `condition / conditions` | `always` | Saturn 实体条件，两者均填写时都需满足。 |
+| `costs / takeoff_costs` | `[]` | 持续飞行结算周期的费用和起飞费用，使用 Saturn Cost 数组。 |
+| `cost_interval` | `20` | 每次持续扣费的游戏刻间隔，范围 1–1200。 |
+| `hover_cost_multiplier / sprint_cost_multiplier` | `1` | 扣费时按悬停或疾跑状态调整持续费用。 |
+| `allow_hover` | `true` | 关闭时，悬停输入会缓慢下降。 |
+| `failure_policy` | `safe_descent` | 支持 `safe_descent`、`immediate` 和 `free_fall`。 |
+| `descent_speed_on_failure` | `3` | 保护性下降速度，单位为格/秒，范围 0.5–12。 |
+
+速度和费用倍率接受 Saturn 数字或公式。可用 `saturn:dimension` 等条件限制飞行区域。每次起飞会先合并结算起飞费和首期持续费，失败时不扣任何费用。之后只结算当前选中的能力，切换到更高优先级时结算新能力的首期费用。安全缓降限制横移并禁止上升，着地后结束，最长持续 90 秒。`immediate` 解除权限并丢弃主动向上的速度，`free_fall` 解除权限并保留动量。
+
+| 高度策略 | 配置 |
+| --- | --- |
+| `mxt:surface` | `height` 是高出天然地形的格数。使用区块生成器的地表高度采样，玩家建筑不改变采样。顶层封闭维度或无可用地形时使用 `fallback`，默认为相对起飞点 24 格。 |
+| `mxt:absolute` | `y` 是最高世界坐标。 |
+| `mxt:takeoff` | `height` 是高出起飞基准的格数。触地更新基准，空中双击切换不会抬高基准。 |
+| `mxt:unlimited` | 无附加高度上限。 |
+
+小境界曾经授予的能力可以继续保留。示例的 `mxt:realm` 条件依据当前境界判断，跌到门槛以下时该能力失效。
+
+当地上限下降时，飞行限制逐步向目标收敛。飞行中的玩家高于上限时会下降，站在高处时不受此限制。将示例境界加入 `example:training` 对应的境界链，达到零基小境界 `0` 时授予该能力。若已有境界，只需把示例的 `minor_stage_abilities` 加到原定义中。
+
+```json title="data/example/mxt/realm_stage/flight_training.json"
+{
+  "aura": "example:training",
+  "breakthrough_exp": 100,
+  "max_experience": 100,
+  "minor_stages": 2,
+  "next_realm": "example:flight_training_next",
+  "minor_stage_abilities": [{ "stage": 0, "ability": ["example:free_flight"] }]
+}
+```
+
+从空白数据包复制时，还要加入以下三个定义。现有小境界进度按下一境的突破需求分段，因此示例境界需要 `next_realm`。
+
+```json title="data/example/saturn/resource/training.json"
+{
+  "min": 0,
+  "max": 100,
+  "default_value": 0
+}
+```
+
+```json title="data/example/mxt/aura/training.json"
+{
+  "resource": "example:training",
+  "first_realm": "example:flight_training"
+}
+```
+
+```json title="data/example/mxt/realm_stage/flight_training_next.json"
+{
+  "aura": "example:training",
+  "breakthrough_exp": 200,
+  "max_experience": 200
+}
+```
 
 ## `mxt:mount` {#mxt-mount}
 
@@ -181,3 +266,7 @@ hide_table_of_contents: true
 `amount` 要求求值有限、非负、不超过单精度浮点上限，否则这次施放以 `PERMISSION_DENIED` 拒掉。`requires_operator` 不满足同样拒。
 
 它不是按键型，由命令或脚本施放。
+
+## 飞行安全策略
+
+`mxt:flight_control` 支持可选的 `takeoff_condition`。起飞前会检查载具空间和已加载区块。`return_reserve` 是按灵气 ID 写的 `NumberProvider` 映射，要求每次耗费后对应灵气在法器中保留指定余量。低于余量时结束飞行并回退本次法器扣除。`safe_drop` 默认为 `0`，正值给燃料不足时的安全下落设置最大搜索距离（方块）。仅在路径无阻挡且有落脚点时调整位置。

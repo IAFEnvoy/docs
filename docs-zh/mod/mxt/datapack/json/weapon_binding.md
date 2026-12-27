@@ -7,7 +7,7 @@ hide_table_of_contents: true
 
 <span id="weapon_binding" />
 
-`weapon_binding` 给**已经注册的物品**一套武器属性与行为：`attributes` 是它贡献的原版属性修正，三个动作分别是右键、命中与持有 tick。它不创建物品，也不替换物品自身的数值。
+`weapon_binding` 给**已经注册的物品**一套武器属性与行为：`attributes` 是它贡献的原版属性修正，支持右键、攻击尝试、持有 tick 与实伤施放。它不创建物品，也不替换物品自身的数值。
 
 ## 文件位置 {#文件位置}
 
@@ -30,11 +30,14 @@ data/<namespace>/mxt/weapon_binding/<条目>.json
 | `items` | 物品条目 | **必填** | 该定义认领哪些物品：单个物品 id、`#物品标签`，或它们的数组；数组里还可以是带 `type` 的匹配器条目，写法见 [`ItemMatcher`](../types/shared_data_types.md#itemmatcher)。 |
 | `attributes` | `AttributeEntry[]` | `[]` | 这把武器贡献的原版属性修正；可选 `value` 会在每 tick 更新物品属性组件。**武器自己的攻击力与攻速也写在这里**（`minecraft:attack_damage` / `minecraft:attack_speed`，`operation` 用 `add_value`）。 |
 | `use_action` | `EntityAction` | `mxt:no_op` | 右键使用行为。 |
-| `attack_action` | `BiEntityAction` | `mxt:no_op` | 命中攻击行为。 |
+| `attack_action` | `BiEntityAction` | `mxt:no_op` | 玩家尝试攻击实体时执行。 |
+| `hit_ability` | Saturn 技能 ID | 省略 | 玩家主手攻击的主要目标为生物且受到实际伤害时，尝试施放一次物品携带的技能。 |
 | `tick_action` | `EntityAction` | `mxt:no_op` | 持有 tick 行为。 |
 | `conditions` | `EntityCondition[]` | `[]` | 使用、攻击和属性应用前的条件；支持内联条件或带描述的条件对象。 |
 | `element` | 元素 id 或 `#元素标签`，可写数组 | `[]` | 这把武器**是什么元素**：条目是一个元素、`#` 标签是一组元素。物品堆上的 `mxt:element` 组件与它取并集。 |
 | `priority` | Int | `0` | 同一件物品被多条定义命中时的先后：数值大者先；**同分回落到注册表顺序**。 |
+
+`hit_ability` 沿用 Saturn 的费用、冷却和技能条件。技能须为即时技能。命中对象进入公式目标上下文，其位置用作施放原点，公式可读 `hit_damage`。空挥、完全格挡和横扫的附带目标不会触发。
 
 **武器自己的攻击力与攻速也写在 `attributes` 里**（`minecraft:attack_damage` / `minecraft:attack_speed`，`operation` 用 `add_value`）：它是**加法叠加**在物品自带的修正之上，**不会替换**物品自身的数值。想「这件武器的基础伤害就是 8」要改物品自己的 `minecraft:attribute_modifiers`（配方组件、`mxt:merge_components` 或 KJS），或者换一个本来就没有攻击修正的底材。每个条目写它属于哪个属性、用哪个原版修正、修正量多少；修正本身按原版属性修正的形状写。
 

@@ -1,26 +1,27 @@
 ---
 title: MxtCultivation：修为与突破
-description: 增加某个资源链的修为进度，或按该链尝试一次突破。
+description: 增加修为，查询突破条件，或沿灵气对应的境界链突破。
 ---
 
 # `MxtCultivation`：修为与突破
 
 <span id="mxtcultivation-修为与突破" />
 
-`MxtCultivation` 用于增加指定资源链的修为进度，或尝试沿该链突破。突破与修炼、事件共用同一服务端流程。
+`MxtCultivation` 支持增加修为、预览突破和实际突破。三个方法都用灵气 ID 定位境界链。
 
 ## 方法 {#方法}
 
 | 方法 | 参数 | 返回值 | 说明 |
 | --- | --- | --- | --- |
-| `add(entity, resource, amount)` | `LivingEntity`、资源 ID、有限非负数 | `boolean` | 向该资源对应的修为进度增加数值。客户端、未知资源、负数或非有限数返回 `false`。 |
-| `tryBreakthrough(entity, resource)` | `LivingEntity`、资源 ID | `CultivationService.BreakthroughResult` | 按对应资源的境界链尝试突破。 |
+| `add(entity, aura, amount)` | `LivingEntity`、灵气 ID、有限非负数 | `boolean` | 向该灵气对应的修为进度增加数值。客户端、未知灵气、负数或非有限数返回 `false`。 |
+| `tryBreakthrough(entity, aura)` | `LivingEntity`、灵气 ID | `Result<Void>` | 尝试沿该灵气对应的境界链突破。 |
+| `previewBreakthrough(entity, aura)` | `LivingEntity`、灵气 ID | `Result<BreakthroughPreview>` | 查询当前境界、下一境、修为、阈值、上限、小境界和资源报价。 |
 
-突破结果的 record 访问器为 `advanced()`、`failure()`、`failedResource()`、`costs()`。它会正常触发 `cultivationBreak`、突破动作、粒子、天劫和关联技能流程。
+查询成功后用 `getData()` 读取快照。快照提供 `currentRealm()`、`nextRealm()`、`progress()`、`requiredProgress()`、`maximumProgress()`、`minorStage()`、`resourceCosts()`、`hasOtherCosts()`、`costs()` 和 `failure()`。小境界从 `0` 起算，不适用的值为 `null`。`failure()` 为空时表示通过当前预检。`costs()` 提供 Saturn 已求值的逐项报价，包括物品与脚本费用的展示。突破事件对费用的修改或否决在实际突破时处理。玩家也可用 `/mxt breakthrough preview <灵气ID>` 查询。
 
 ```js
-const result = MxtCultivation.tryBreakthrough(player, 'mxt:spirit_power')
-if (!result.advanced()) console.warn(`breakthrough refused: ${result.failure()}`)
+const preview = MxtCultivation.previewBreakthrough(player, 'example:qi').getData().orElse(null)
+if (preview != null) console.info(preview.resourceCosts())
 ```
 
 ## 相关 {#相关}

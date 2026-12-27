@@ -1,0 +1,8 @@
+{
+  "label": "制作教程",
+  "position": 4,
+  "link": {
+    "type": "doc",
+    "id": "index"
+  }
+}

@@ -1,6 +1,6 @@
 ---
 title: Ability Types (ability_type)
-description: The fourteen ability types in saturn:ability_type, which fields each one reads and when it runs.
+description: The ability types in saturn:ability_type, which fields each one reads and when it runs.
 hide_table_of_contents: true
 ---
 
@@ -34,6 +34,7 @@ The common fields — the handful every type reads — are on the [ability defin
 | [`mxt:modifier`](../../../../../library/saturn/types/ability.md#saturnmodifier) | Passive attribute bonuses | No |
 | [`mxt:mount`](#mxt-mount) | Declares the artifact a flying mount | No |
 | [`mxt:flight_control`](#mxt-flight-control) | One press to take off, one to land | **Yes** |
+| [`mxt:free_flight`](#free-flight) | Passive Survival flight using the vanilla jump controls | No |
 | [`mxt:storage`](#mxt-storage) | One press opens a carried storage | **Yes** |
 | [`mxt:upkeep`](../../../../../library/saturn/types/ability.md#saturnupkeep) | A periodic price | No |
 | [`mxt:word`](#mxt-word) | The two whitelisted effects | No |
@@ -86,6 +87,90 @@ Which state kinds an ability can store is decided by its `type`; a data pack doe
 | `mxt:word` | `mxt:active_state`, `mxt:cooldown`, and `mxt:charges` when `charges` is written |
 
 The fields of those six kinds, how they are written and how they are read are on [Ability Casting](../../../technical/ability.md).
+
+## `mxt:free_flight` {#free-flight}
+
+`mxt:free_flight` is a passive ability. In Survival, double-tap jump to start or stop flying, hold jump to ascend, and hold sneak to descend. Touch the ground before first taking off. Creative, Spectator and creative-flight permission already provided by another source take precedence. Riding, elytra gliding and swimming suspend free flight. The highest eligible `priority` wins, with ties resolved by the lexicographically smallest ability ID.
+
+```json title="data/example/saturn/ability/free_flight.json"
+{
+  "type": "mxt:free_flight",
+  "priority": 10,
+  "horizontal_speed": 6,
+  "vertical_speed": 3,
+  "altitude": { "type": "mxt:surface", "height": 24 },
+  "condition": { "type": "mxt:realm", "realm": "example:flight_training", "comparison": ">=" },
+  "conditions": { "type": "saturn:dimension", "dimension": "minecraft:overworld" },
+  "cost_interval": 20
+}
+```
+
+| Field | Default | Description |
+| --- | --- | --- |
+| `priority` | `0` | Selection priority. |
+| `horizontal_speed` | `6` | Horizontal speed in blocks per second. |
+| `vertical_speed` | `6` | Default ascent and descent speed in blocks per second. |
+| `ascent_speed / descent_speed` | `vertical_speed` | Optional directional overrides in blocks per second. |
+| `sprint_multiplier` | `2` | Multiplier for sprinting horizontal movement. |
+| `max_horizontal_speed` | `64` | Horizontal cap after sprint multiplication, in blocks per second. |
+| `altitude` | `mxt:unlimited` | Height strategy described below. |
+| `soft_limit` | `4` | Distance below the ceiling over which ascent slows, in blocks. |
+| `condition / conditions` | `always` | Saturn entity conditions. If both are set, both must pass. |
+| `costs / takeoff_costs` | `[]` | Saturn cost arrays for an upkeep interval and for takeoff. |
+| `cost_interval` | `20` | Game ticks between upkeep payments, 1–1200. |
+| `hover_cost_multiplier / sprint_cost_multiplier` | `1` | Scales upkeep at billing time. |
+| `allow_hover` | `true` | Disabling this causes idle flight to descend. |
+| `failure_policy` | `safe_descent` | `safe_descent`, `immediate` or `free_fall`. |
+| `descent_speed_on_failure` | `3` | Protected descent in blocks per second, 0.5–12. |
+
+Speed and cost multipliers accept Saturn numbers or formulas. A condition such as `saturn:dimension` can limit where the ability works. Takeoff pays the takeoff fee and first upkeep interval in one transaction. A failed transaction pays neither. Upkeep uses only the selected ability, and switching to a higher-priority ability starts a new billing interval for it. Protected descent limits horizontal movement and blocks ascent. It ends on touchdown or after at most 90 seconds. `immediate` revokes the permission and discards upward movement. `free_fall` revokes the permission and keeps momentum.
+
+| Height strategy | Configuration |
+| --- | --- |
+| `mxt:surface` | `height` is the number of blocks above natural terrain. The world generator provides the terrain sample, so player structures do not raise it. Roofed dimensions and unavailable terrain use `fallback`, which defaults to 24 blocks above takeoff. |
+| `mxt:absolute` | `y` is the highest world coordinate. |
+| `mxt:takeoff` | `height` is the number of blocks above the takeoff reference. Touching the ground updates that reference. Toggling in midair cannot raise it. |
+| `mxt:unlimited` | No additional ceiling. |
+
+Minor-stage grants can stay in the ledger after the player leaves a realm. The example uses `mxt:realm` to check the current realm, so dropping below the threshold invalidates this ability.
+
+When the local ceiling drops, the effective limit moves toward it gradually. Active flight above the limit descends. A player standing at a high elevation is unaffected. Add the example realm to the `example:training` realm chain to grant the ability at zero-based minor stage `0`. For an existing realm, add `minor_stage_abilities` to its definition.
+
+```json title="data/example/mxt/realm_stage/flight_training.json"
+{
+  "aura": "example:training",
+  "breakthrough_exp": 100,
+  "max_experience": 100,
+  "minor_stages": 2,
+  "next_realm": "example:flight_training_next",
+  "minor_stage_abilities": [{ "stage": 0, "ability": ["example:free_flight"] }]
+}
+```
+
+For a new data pack, add the three definitions below. Minor-stage progress is divided using the next realm’s breakthrough requirement, so the example realm needs `next_realm`.
+
+```json title="data/example/saturn/resource/training.json"
+{
+  "min": 0,
+  "max": 100,
+  "default_value": 0
+}
+```
+
+```json title="data/example/mxt/aura/training.json"
+{
+  "resource": "example:training",
+  "first_realm": "example:flight_training"
+}
+```
+
+```json title="data/example/mxt/realm_stage/flight_training_next.json"
+{
+  "aura": "example:training",
+  "breakthrough_exp": 200,
+  "max_experience": 200
+}
+```
 
 ## `mxt:mount` {#mxt-mount}
 
@@ -182,3 +267,7 @@ A terminal payload: it executes no target behaviour of its own.
 `amount` has to evaluate finite, non-negative and no larger than a single-precision float allows, or this cast is refused with `PERMISSION_DENIED`. Failing `requires_operator` refuses it the same way.
 
 It is not a pressable type; it is cast by a command or a script.
+
+## Flight safety policy
+
+`mxt:flight_control` accepts an optional `takeoff_condition`. Takeoff checks clearance and loaded chunks. `return_reserve` maps aura IDs to `NumberProvider` values and specifies the amount the artifact must retain after a fuel payment. A payment that breaches the reserve refunds the artifact’s deductions and ends the flight. `safe_drop` defaults to `0`. A positive value sets the maximum distance in blocks to look down for a supported landing when fuel runs out. The descent requires unobstructed space.

@@ -7,7 +7,7 @@ hide_table_of_contents: true
 
 <span id="weapon_binding" />
 
-`weapon_binding` gives **items that are already registered** a set of weapon attributes and behaviours: `attributes` are the vanilla attribute modifiers it contributes, and the three actions are right-click, hit and held-tick. It creates no items and replaces none of the item's own numbers.
+`weapon_binding` gives **items that are already registered** a set of weapon attributes and behaviours: `attributes` are the vanilla attribute modifiers it contributes, and the binding supports right-click, attack attempts, held ticks and abilities on damaging hits. It creates no items and replaces none of the item's own numbers.
 
 ## File Location {#file-location}
 
@@ -30,11 +30,14 @@ Like every other datapack registry it is read **while the world loads**, and `/r
 | `items` | Item entries | **required** | Which items this definition claims: a single item id, a `#`-prefixed item tag, or an array of either; the array may also hold `type`-carrying matcher entries, written as on the [`ItemMatcher`](../types/shared_data_types.md#itemmatcher) page. |
 | `attributes` | `AttributeEntry[]` | `[]` | The vanilla attribute modifiers this weapon contributes; an optional `value` updates the item's attribute component every tick. **A weapon's own attack damage and attack speed go here too** (`minecraft:attack_damage` / `minecraft:attack_speed`, with `operation` set to `add_value`). |
 | `use_action` | `EntityAction` | `mxt:no_op` | Right-click use behaviour. |
-| `attack_action` | `BiEntityAction` | `mxt:no_op` | Behaviour on a hit. |
+| `attack_action` | `BiEntityAction` | `mxt:no_op` | Runs when a player attempts to attack an entity. |
+| `hit_ability` | Saturn ability ID | omitted | Attempts one carried ability when the primary living target of a player’s main-hand attack takes damage. |
 | `tick_action` | `EntityAction` | `mxt:no_op` | Held-tick behaviour. |
 | `conditions` | `EntityCondition[]` | `[]` | Conditions checked before use, attacks and attribute application; supports inline conditions or described condition objects. |
 | `element` | element ID or `#element tag`, an array is allowed | `[]` | What element this weapon **is**: one entry is one element, a `#` tag is a set of them. The `mxt:element` component on the stack is unioned with it. |
 | `priority` | Int | `0` | Order between several definitions hitting one item: the larger number wins, and **a tie falls back to registry order**. |
+
+`hit_ability` uses Saturn’s normal costs, cooldown and ability conditions. The ability must be usable instantly. Formulas receive the hit entity as their target and can read `hit_damage`. Casting originates at that entity’s position. Air swings, fully blocked hits and secondary sweep targets do not trigger it.
 
 **A weapon's own attack damage and attack speed go in `attributes` too** (`minecraft:attack_damage` / `minecraft:attack_speed`, with `operation` set to `add_value`): they are **added on top of** the modifiers the item already ships with and **never replace** the item's own numbers. If you want "this weapon's base damage is exactly 8", change the item's own `minecraft:attribute_modifiers` (recipe components, `mxt:merge_components` or KJS), or start from a base item that carries no attack modifiers at all. Each entry says which attribute it belongs to, which vanilla modifier it uses and how much it moves the number; the modifier itself uses the vanilla attribute modifier shape.
 

@@ -4,14 +4,16 @@ title: "系统"
 
 系统为 Minecraft 提供可配置的“系统”助手。玩家可以用文字或语音查询任务、签到、查看商店和抽奖；通知与固定卡片在 HUD 显示。AI 用于辅助路由、知识问答和可选的自由聊天，本地功能可在离线模式使用。
 
+[原生任务、动态委托与数据包教程](./native-quests.md)
+
 ## 适用版本
 
 | 项目 | 本文档对应版本 |
 | --- | --- |
 | 系统 | 1.0-beta.5（26.1.2 主开发分支） |
 | Minecraft / Java | 26.1.2 / 25 |
-| NeoForge | 开发版本 26.1.2.126 |
-| 必装依赖 | Saturn 1.4-beta.1、Jupiter，客户端另需 ApricityUI 1.2.9。Assistant Core 与 Evaluate 随 System 分发。 |
+| NeoForge | 开发版本 26.1.2.130 |
+| 必装依赖 | Saturn 1.6.3、Jupiter、ApricityUI 1.3.3、Assistant Core 1.0。Evaluate 随 System 分发。 |
 | 可选依赖 | FTB Quests；语音录音可使用 Simple Voice Chat |
 
 | 版本分支 | 维护方式 | 同步情况 |

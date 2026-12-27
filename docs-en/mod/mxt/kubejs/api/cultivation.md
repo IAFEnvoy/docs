@@ -1,26 +1,27 @@
 ---
 title: 'MxtCultivation: Cultivation and Breakthroughs'
-description: Add cultivation progress to a resource chain, or attempt a breakthrough along it.
+description: Add cultivation progress, preview breakthrough requirements, or attempt a breakthrough along an aura’s realm chain.
 ---
 
 # `MxtCultivation`: Cultivation and Breakthroughs
 
 <span id="mxtcultivation-cultivation-and-breakthroughs" />
 
-`MxtCultivation` does two things: it adds to the cultivation progress of a resource, and it attempts a breakthrough along that resource's realm chain. A breakthrough runs the same server flow cultivation and events use.
+`MxtCultivation` adds cultivation progress, previews breakthroughs and attempts breakthroughs. All three methods identify the realm chain by its aura ID.
 
 ## Methods {#methods}
 
 | Method | Parameters | Return value | Description |
 | --- | --- | --- | --- |
-| `add(entity, resource, amount)` | `LivingEntity`, resource ID, finite non-negative number | `boolean` | Adds to the cultivation progress of that resource. On the client, with an unknown resource, a negative number or a non-finite number it returns `false`. |
-| `tryBreakthrough(entity, resource)` | `LivingEntity`, resource ID | `CultivationService.BreakthroughResult` | Attempts a breakthrough along the realm chain of that resource. |
+| `add(entity, aura, amount)` | `LivingEntity`, aura ID, finite non-negative number | `boolean` | Adds progress along the aura’s realm chain. It returns `false` on the client, for an unknown aura, or for a negative or non-finite amount. |
+| `tryBreakthrough(entity, aura)` | `LivingEntity`, aura ID | `Result<Void>` | Attempts a breakthrough along the aura’s realm chain. |
+| `previewBreakthrough(entity, aura)` | `LivingEntity`, aura ID | `Result<BreakthroughPreview>` | Reads the current and next realm, progress, threshold, cap, minor stage and resource quote. |
 
-The accessors of the breakthrough record are `advanced()`, `failure()`, `failedResource()` and `costs()`. It fires the normal `cultivationBreak` flow, breakthrough actions, particles, tribulations and associated abilities.
+After a successful query, read the snapshot with `getData()`. It provides `currentRealm()`, `nextRealm()`, `progress()`, `requiredProgress()`, `maximumProgress()`, `minorStage()`, `resourceCosts()`, `hasOtherCosts()`, `costs()` and `failure()`. The minor stage is zero-based. Inapplicable fields are `null`. An empty `failure()` means the current checks pass. `costs()` gives the priced Saturn entries, including item and script cost displays. Event-driven cost changes and vetoes apply during an actual breakthrough attempt. Players can also use `/mxt breakthrough preview <aura_id>`.
 
 ```js
-const result = MxtCultivation.tryBreakthrough(player, 'mxt:spirit_power')
-if (!result.advanced()) console.warn(`breakthrough refused: ${result.failure()}`)
+const preview = MxtCultivation.previewBreakthrough(player, 'example:qi').getData().orElse(null)
+if (preview != null) console.info(preview.resourceCosts())
 ```
 
 ## Related {#related}

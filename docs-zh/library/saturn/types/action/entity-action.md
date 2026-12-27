@@ -1392,3 +1392,7 @@ channel 可用 chat、action_bar。target=self 选择 actor / 物品持有者，
 </details>
 
 每轮重新检查条件。达到 `max_iterations` 后若仍满足条件，则抛出异常停止本次动作，防止错误数据包无限循环；已执行的动作不回滚。
+
+## `saturn:safe_dash`
+
+沿实体视线方向移动。`distance` 为 `NumberProvider`，最大单次有效距离为 64 格。`stop_at_obstacle` 默认为 `true`，在阻挡前停止，设为 `false` 时拒绝整次移动。`require_ground` 默认为 `false`，设为 `true` 时要求终点有碰撞支撑。移动沿实体碰撞箱检查世界边界、已加载区块和阻挡。骑乘中的实体与载有乘客的实体不会移动。

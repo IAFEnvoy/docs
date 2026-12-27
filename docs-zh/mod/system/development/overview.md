@@ -15,10 +15,10 @@ NLS 凭据为客户端 AppKey 与 AccessKey ID / Secret；`AliyunNlsToken` 通�
 | --- | --- |
 | 模组与 Agent Java toolchain / 字节码 | 25 / Java 25 |
 | Gradle / ModDev | 9.2.1 / 2.0.148 |
-| Minecraft / NeoForge | 26.1.2 / 26.1.2.114 |
-| ApricityUI | 1.2.9；客户端最低版本 1.2.9 |
+| Minecraft / NeoForge | 26.1.2 / 26.1.2.130 |
+| ApricityUI | 1.3.3 |
 | Jupiter | CurseMaven 8569832 |
-| Saturn | 1.3.1 / CurseMaven 9606807；客户端和服务端均必装，提供 CostTarget.display、Cost、模块 DataStorage、Codec 工具、压缩 NBT 文件、玩家信息视图及 HUD 编辑器 |
+| Saturn | 1.6.3 / CurseMaven 10624998；客户端和服务端均必装，提供 CostTarget.display、Cost、模块 DataStorage、Codec 工具、压缩 NBT 文件、玩家信息视图及 HUD 编辑器 |
 | Simple Voice Chat | 2.6.26+26.1.2 / CurseMaven 9307181；可选客户端录音，compileOnly + localRuntime，不打入发布 JAR |
 | Card JSON 编辑器（独立开发工具） | Vite 8.3.6；Node.js ^20.19.0 或 >=22.12.0，位于 html/card-editor；不进入模组 JAR |
 | Gson | 2.13.2；主项目直接声明依赖，Minecraft 提供运行时类 |

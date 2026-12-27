@@ -84,3 +84,7 @@ sidebar_position: 11
 ```
 
 </details>
+
+## 费用预览
+
+`CostPayment.quote()` 返回已定价交易的 `CostDisplay` 列表。每条报价由对应的费用目标生成，调用者可以呈现资源、物品和脚本费用。报价不读取余额或扣费。检查能否支付需要单独调用 `test()`。

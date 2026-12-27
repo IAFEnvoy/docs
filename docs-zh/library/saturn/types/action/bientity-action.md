@@ -571,3 +571,7 @@ actor 为玩家且 target 可驯服时，将 target 驯服给 actor，仅服务�
 `actor` 为发起方，`target` 为目标方；二者的顺序由调用方决定。
 
 每轮重新检查条件。达到 `max_iterations` 后若仍满足条件，则抛出异常停止本次动作，防止错误数据包无限循环；已执行的动作不回滚。
+
+## `saturn:safe_pull`
+
+将目标拉向动作原点，两个实体须在同一个维度。`distance` 为 `NumberProvider`，最多 64 格且不会越过原点。`stop_at_obstacle` 默认为 `true`，`require_ground` 默认为 `false`。路径检查与 `saturn:safe_dash` 相同。

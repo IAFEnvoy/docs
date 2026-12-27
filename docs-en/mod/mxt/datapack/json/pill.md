@@ -67,6 +67,8 @@ A stack of pills may carry an `mxt:pill` component of its own, overriding this d
 give @s mxt:pill[mxt:pill={pill:"example:warming_pill",toxicity_gain:2}]
 ```
 
+Use the stack’s `toxicity_gain` to distinguish batches of the same pill. Self-use and PlayerRevive feeding with `feed_downed` enabled both use the stack’s resolved effects and record use under the matching binding.
+
 The component has no `max_uses`, `cooldown`, `conditions` or `priority`, so it **cannot change the use cap, the cooldown or the consumption gate**.
 
 ## Caps and Cooldown Follow the Binding {#caps-and-cooldown-follow-the-binding}

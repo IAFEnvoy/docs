@@ -319,3 +319,5 @@ Then, in game:
 - [Define the Aura Environment](./aura-environment.md) — make the concentration vary by place, block and time, and put it on the HUD.
 - [Resource](../../../library/saturn/data/resource.md) and [Realm Stage](../datapack/json/realm_stage.md) — every remaining field, including resource bars, conversions and tribulations.
 - [Define an Element Reaction](./define-an-element-reaction.md) — how a second element claims damage types, and what attachments do once they add up.
+
+Next, [let players unlock free flight at a realm milestone](./enable-player-flight.md).

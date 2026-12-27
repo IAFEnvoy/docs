@@ -309,3 +309,11 @@ give @s mxt:formation_plate[mxt:formation_plate={allowed:["#mypack:wood_arrays"]
 ## 诊断 {#诊断}
 
 `/mxt formation list` 列出当前维度所有已激活阵法；`/mxt formation info` 列出覆盖玩家所在位置的阵法；`/mxt formation bind` 是这棵子树里唯一的写操作。三者都有顶层别名 `/formation ...`（可用服务端配置「命令别名 → /formation」关掉别名，`/mxt formation` 始终完整）。
+
+## 实例寿命与实体触发
+
+`lifetime_ticks` 默认为 `0`，表示没有寿命上限。正值从激活时开始计时，在服务端阵法调度时检查。`formation_age` 可在阵法动作公式中读取。
+
+`mxt:entity_trigger` 的 `phase` 可选 `enter`、`leave` 或 `interval`。填写 `action`，可用 `condition` 与 `min_age` 限制目标和阵龄。`interval_ticks` 从 `min_age` 起对齐到阵法节拍。`target_cooldown` 按实体限制重复触发，`max_triggers` 限制实例内的累计执行次数，`first_target` 每个节拍只执行一次。这些运行时计数保留在本次服务端运行的实例上，服务端重启后重新计数。离场效果需要实体仍可访问。
+
+`mxt:pull` 以控制器中心为牵引点。`distance` 可使用公式，另支持 `condition`、`require_ground` 和 `interval_ticks`。路径检查碰撞和阵法保护，阻挡时停在前方。

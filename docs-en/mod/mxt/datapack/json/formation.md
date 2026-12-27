@@ -311,3 +311,11 @@ An empty `allowed` is an **ambiguous case**, which is why it is a setting: by de
 ## Diagnostics {#diagnostics}
 
 `/mxt formation list` lists every activated array in the current dimension; `/mxt formation info` lists the arrays covering the player's position; `/mxt formation bind` is the only write in this subtree. All three have a top-level alias `/formation ...` (the alias can be turned off with the server setting "Command Aliases → /formation"; `/mxt formation` is always complete).
+
+## Instance lifetime and entity triggers
+
+`lifetime_ticks` defaults to `0` for unlimited lifetime. A positive lifetime starts at activation and is checked during server formation dispatch. Formation action formulas can read `formation_age`.
+
+The `mxt:entity_trigger` module accepts `enter`, `leave` and `interval` as `phase` values. Supply an `action` and optionally use `condition` or `min_age` to limit eligibility. `interval_ticks` runs relative to `min_age` on formation beats. `target_cooldown` limits repeat executions for one entity, `max_triggers` limits total executions in the instance, and `first_target` permits one execution per beat. The instance retains these counters for the current server run. They reset after a restart. Leave actions require the entity to still be accessible.
+
+The `mxt:pull` module pulls toward the controller center. `distance` accepts a formula. The module also supports `condition`, `require_ground` and `interval_ticks`. The path respects collision and formation protection and stops before an obstruction.

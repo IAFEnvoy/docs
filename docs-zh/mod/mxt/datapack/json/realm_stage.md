@@ -126,3 +126,5 @@ hide_table_of_contents: true
 还没有任何境界的凡人同样读**本链第一个境界**该档位：突破阈值与上限来自它的 `breakthrough_exp` / `max_experience`，条件来自它的 `breakthrough`，`first_realm` 只确定这次突破的目标。凡人没有"上一档"，所以没有一档承载他们当前的阈值——`aura` 上不再有任何突破阈值字段，`start_cultivate_conditions` 只用于开始修炼。
 
 一个阶段只认一条 `aura`，链只能通过 `next_realm` 单向推进，链身份是档案而不是数值本身：`cultivation` 附件按 `aura` 保存当前境界与修为进度，读状态时不需要再反查数值。链的顺序在加载时推导：把 `first_realm` 指的对应档位当作第一档，沿 `next_realm` 依次编号，于是任意两档都能比较先后，而且**上一档与下一档都是直接查这份顺序**，两个方向对称。链必须是一条直线，所以**两档把同一个 `next_realm` 写成目标**（分叉，点名对应档位跟着哪两档）会被报出来，并且与**成环、某一档的 `aura` 与链对不上**同一个口径：**走进分叉点的那几条链整条不被索引**，宁可拒绝也不留下顺序不全的结果；**某一档没从 `first_realm` 接上**（谁也到不了它）也单独报出来。**指向不存在的境界走不到这里**：`next_realm` 是注册表引用，指到一个当前包没有的境界会让整个数据包加载失败。
+
+可通过 `minor_stage_abilities` 授予[肉身飞行](../types/other/ability.md#free-flight)。

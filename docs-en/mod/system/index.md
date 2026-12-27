@@ -4,14 +4,16 @@ title: "System"
 
 System provides a configurable "system" assistant for Minecraft. Players can query quests and sign-ins and view the shop and lottery by text or voice; notifications and pinned cards are shown on the HUD. AI is used for assisted routing, knowledge Q&A and optional free chat, and local features work in offline mode.
 
+[Native quests, dynamic commissions and data packs](./native-quests.md)
+
 ## Applicable versions
 
 | Item | Version covered by this document |
 | --- | --- |
 | System | 1.0-beta.5 (26.1.2 main development branch) |
 | Minecraft / Java | 26.1.2 / 25 |
-| NeoForge | Development version 26.1.2.126 |
-| Required dependencies | Saturn 1.4-beta.1 and Jupiter, plus ApricityUI 1.2.9 on the client. System bundles Assistant Core and Evaluate. |
+| NeoForge | Development version 26.1.2.130 |
+| Required dependencies | Saturn 1.6.3, Jupiter, ApricityUI 1.3.3 and Assistant Core 1.0. Evaluate is bundled. |
 | Optional dependencies | FTB Quests; speech recording can use Simple Voice Chat |
 
 | Version branch | Maintenance | Sync status |

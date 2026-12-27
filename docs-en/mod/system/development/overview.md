@@ -15,10 +15,10 @@ The speech provider interfaces and the client recording and playback live in `sp
 | --- | --- |
 | Mod and Agent Java toolchain / bytecode | 25 / Java 25 |
 | Gradle / ModDev | 9.2.1 / 2.0.148 |
-| Minecraft / NeoForge | 26.1.2 / 26.1.2.114 |
-| ApricityUI | 1.2.9; client minimum version 1.2.9 |
+| Minecraft / NeoForge | 26.1.2 / 26.1.2.130 |
+| ApricityUI | 1.3.3 |
 | Jupiter | CurseMaven 8569832 |
-| Saturn | 1.3.1 / CurseMaven 9606807; required on both client and server, providing CostTarget.display, Cost, module DataStorage, Codec utilities, compressed NBT files, player information views and the HUD editor |
+| Saturn | 1.6.3 / CurseMaven 10624998; required on both client and server, providing CostTarget.display, Cost, module DataStorage, Codec utilities, compressed NBT files, player information views and the HUD editor |
 | Simple Voice Chat | 2.6.26+26.1.2 / CurseMaven 9307181; optional client recording, compileOnly + localRuntime, not bundled into the release JAR |
 | Card JSON editor (standalone development tool) | Vite 8.3.6; Node.js ^20.19.0 or >=22.12.0, located in html/card-editor; not included in the mod JAR |
 | Gson | 2.13.2; the main project declares the dependency directly, Minecraft provides the runtime classes |

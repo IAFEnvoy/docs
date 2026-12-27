@@ -151,3 +151,9 @@ hide_table_of_contents: true
 - `bow`、`trident`、`crossbow`：这三个会按「已蓄力多少」来缩放姿势，而阅读没有蓄力可言，看起来会像在拉一张并不存在的弓；`crossbow` 还多一层问题——第一人称渲染器里**根本没有这个分支**，所以第一人称什么动作都看不到。
 
 内置功法书 `mxt:technique_book` 固定使用 `eat` 姿势，不受定义中的 `hold_animation` 或 `mxt:technique_reading` 组件影响。`hold_animation` 仅适用于其他承载物，例如通过[功法绑定](./technique_binding.md)的 `carrier_item` 替换的物品，或由其 `items` 匹配的物品。
+
+## 主修分组
+
+`focus` 可省略。配置时 `group` 是分组 ID，`condition` 在切换时检查，`cooldown_ticks` 是该组选择后锁定的游戏刻数。可用 `switch_costs` 声明选择费用，付款后才切换。同组一次只主修一门，角色仍可学会同组的多门功法。使用 `/mxt technique focus <功法ID>` 选择，使用 `/mxt technique unfocus <分组ID>` 清空。清空仍保留该组的切换冷却。
+
+资源公式可以读 `focus_level`。它以当前资源 ID 为分组读取有效主修，没有主修时为 `0`，有主修时最少为 `1`。可以把它用于资源的 `max` 或灵气的 `regen`。遗忘主修功法、定义失效或分组变更后，该功法不再提供主修等级。

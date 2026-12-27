@@ -319,3 +319,5 @@ aura 上还有几个本篇没展开的字段——修为与存储数值的换算
 - [定义灵气环境](./aura-environment.md) —— 让浓度随地点、方块和时间变化，并把它放到 HUD 上。
 - [resource（资源）](../../../library/saturn/data/resource.md)与 [realm_stage（境界阶段）](../datapack/json/realm_stage.md) —— 所有剩下的字段，包括资源条、换算和天劫。
 - [定义元素反应](./define-an-element-reaction.md) —— 第二种元素如何认领伤害类型，附着攒够之后又能做什么。
+
+接下来可以[让玩家达到指定境界后解锁肉身飞行](./enable-player-flight.md)。
