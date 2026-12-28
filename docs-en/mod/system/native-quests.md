@@ -130,7 +130,7 @@ Keep the optional bridge enabled while migrating. No automatic conversion or syn
 
 ## beta.8 integration and migration
 
-Use Minecraft 26.1.2, Java 25, NeoForge 26.1.2.130, Saturn 1.6.3 (10624998) and ApricityUI 1.3.3. Upgrade both ends for the new payload. Use `com.iafenvoy.system:System:1.0-beta.8` in Maven Local. Existing constructors and data defaults remain available. Update record patterns for QuestPolicy and QuestLifecycleOutput. Dynamic quest history is filtered on load. Back up the world, player storage, external ledger and intent directory together.
+Use Minecraft 26.1.2, Java 25, NeoForge 26.1.2.130, Saturn 1.7.0 and ApricityUI 1.3.3. Upgrade both ends for the new payload. Use `com.iafenvoy.system:System:1.0-beta.8` in Maven Local. Existing constructors and data defaults remain available. Update record patterns for QuestPolicy, QuestRun and QuestLifecycleOutput. Dynamic quest history is filtered on load. Back up the world, player storage, external ledger and intent directory together.
 
 ### Read-only information
 
@@ -169,3 +169,26 @@ Optional `rules.policy.timing` fields are `delay`, `window`, `cooldown` and `min
 Non-session material debits and claims write intent files under `system/quest-intents`. Intent is not proof of payment. Inspect `Settlement.recovery(api, player, id)` and reconcile inventory, progress and the external ledger. Confirm verified local rewards with `Settlement.resolve(api, player, id, receipt, true)`. Pass false only after compensation. Unknown deliveries require compensation first. External payouts must persist the receipt and effect in one business transaction and acknowledge retries with the same receipt. Never discard markers independently. There is no atomic commit across storage systems.
 
 Set `questHudLimit` to 1–6 and `questHudRows` to 0–4. Native quests and intel share six pins, replacing the oldest on overflow. Use `AssistantCardDisplay.arrange(key, priority, collapsed)` and `suspend(owner, true/false)` on the client.
+
+## Overpowered personal quests
+
+Save as `data/example/system/quest/boost_iron.json`. Ordinary players accept, deliver four ingots and claim 5 XP. Authorized players automatically accept and track the same quest, deliver two ingots manually and automatically receive 15 XP.
+
+```json
+{
+  "title":"Supply iron",
+  "objectives":[{"id":"iron","title":"Iron","count":4,
+    "target":{"type":"system:submit","item":{"items":"minecraft:iron_ingot"}}}],
+  "xp":5,
+  "rules":{"policy":{"overpowered":{
+    "auto":true,"track":true,"auto_claim":true,"multiplier":0.5,"xp":15
+  }}}
+}
+```
+
+Only individual static WORLD quests qualify. Shared, first-winner, dynamic, external payout, persistent and session quests reject variants. Acceptance saves the variant choice, defaulting to ordinary for older records. Pausing or revoking hides accepted enhanced runs and blocks progress, delivery and claims. Progress and prior contributions remain recorded. Restoring authorization resumes the selected variant. Clocks and claim deadlines keep running. New runs recheck authorization. Both variants share identity, prerequisites, exclusions, access checks and history. The pack supplies the current parameters. Preserve existing definitions and objective IDs during active runs. Removing a variant blocks those runs until restored.
+
+- `optional` adds item goals marked ◇. Use unique IDs and up to 64 goals total. Only `hold`, `acquire`, `craft` and `use` qualify, without partial delivery or including existing acquisitions. These goals track progress without scaling, consumption, additional rewards or changes to completion percentage or required order.
+- `multiplier` scales item objective counts only, rounding up. Use `"replacements":{"iron":{"id":"iron","title":"Copper","count":6,"target":{"type":"system:submit","item":{"items":"minecraft:copper_ingot"}}}}` to replace an item goal by matching ID and type before scaling. Kill, exploration, external objectives and conditions stay intact.
+- `reward`, `xp` and `settlement` override the item, XP and entire Saturn settlement respectively. Fees need manual confirmation. Auto-claim attempts once at completion. Claim manually after a delay or inventory shortage.
+- `auto_submit:true` checks only non-consuming submissions (`consume:false`). Material debits and manual confirmations stay interactive. Use `only:true` with `requires` on separate quest IDs for optional side routes.

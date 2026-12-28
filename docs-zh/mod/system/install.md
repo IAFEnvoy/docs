@@ -3,7 +3,7 @@ title: "安装与开始"
 sidebar_position: 1
 ---
 
-安装与 Minecraft 26.1.2 匹配的系统、Saturn 和 Jupiter，客户端另外安装 ApricityUI。Assistant Core 与 Evaluate 随 System 分发。多人游戏中服务端与客户端都需要系统；不要把客户端专用 UI 类加载到独立服务端。
+在客户端和服务端安装 Minecraft 26.1.2 对应的 System 1.0-beta.8、Saturn 1.7.0 和 ApricityUI 1.3.3。Assistant Core 与 Evaluate 随 System 分发。多人游戏中服务端与客户端都需要系统；不要把客户端专用 UI 类加载到独立服务端。
 
 1.21.1 分支定期从主分支同步，可能落后几个版本。安装时选择与 1.21.1 对应的模组及依赖，具体功能以所安装版本为准。
 

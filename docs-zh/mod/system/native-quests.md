@@ -130,7 +130,7 @@ targets.register(modBus);
 
 ## beta.8 接入与迁移
 
-Minecraft 26.1.2，Java 25，NeoForge 26.1.2.130，Saturn 1.6.3（10624998），ApricityUI 1.3.3。两端同时更新 System。开发坐标为 `com.iafenvoy.system:System:1.0-beta.8`。保留 beta.7 坐标。新增字段可省略，旧构造器仍可调用。新增网络包需要同步升级，按 record 分量做模式匹配的代码要适配 QuestPolicy 和 QuestLifecycleOutput 的新增分量。旧任务卡历史和缓存会被过滤。升级前备份世界、玩家数据、外部账本及意图目录。
+Minecraft 26.1.2，Java 25，NeoForge 26.1.2.130，Saturn 1.7.0，ApricityUI 1.3.3。两端同时更新 System。开发坐标为 `com.iafenvoy.system:System:1.0-beta.8`。保留 beta.7 坐标。新增字段可省略，旧构造器仍可调用。新增网络包需要同步升级，按 record 分量做模式匹配的代码要适配 QuestPolicy、QuestRun 和 QuestLifecycleOutput 的新增分量。旧任务卡历史和缓存会被过滤。升级前备份世界、玩家数据、外部账本及意图目录。
 
 ### 只读情报
 
@@ -169,3 +169,26 @@ public final class Bulletin {
 非会话扣料和领奖前写入世界下的 `system/quest-intents`。文件表示尝试过，不能证明到账。对本地不明结果禁止盲重试。运维通过 `Settlement.recovery(api, player, id)` 获取回执，核对背包、进度和外部流水。奖励已确认到账时以 `Settlement.resolve(api, player, id, receipt, true)` 确认，本地补偿完成后传 false 允许重试。未知扣料只允许先补偿再传 false。外部 payout 必须在同一笔业务事务内记录回执与入账，重复收到原回执应返回已有结果。不要单独删标记。文件、世界、背包和外部系统之间没有原子提交保证。
 
 客户端 `questHudLimit` 为 1–6，`questHudRows` 为 0–4。原生任务与情报共用六个固定位置，超额替换最早固定项。客户端可调用 `AssistantCardDisplay.arrange(key, priority, collapsed)` 调整优先级和折叠，`suspend(owner, true/false)` 临时避让。
+
+## 超模个人任务
+
+保存为 `data/example/system/quest/boost_iron.json`。普通玩家手动接取并交付四块铁锭后可领取 5 点经验。授权玩家会自动接取并追踪，手动交付两块后自动获得 15 点经验。
+
+```json
+{
+  "title":"Supply iron",
+  "objectives":[{"id":"iron","title":"Iron","count":4,
+    "target":{"type":"system:submit","item":{"items":"minecraft:iron_ingot"}}}],
+  "xp":5,
+  "rules":{"policy":{"overpowered":{
+    "auto":true,"track":true,"auto_claim":true,"multiplier":0.5,"xp":15
+  }}}
+}
+```
+
+仅限静态 WORLD 个人任务。共享、首胜竞争、动态委托、外部支付、跨世界个人和会话任务拒绝变体。接取时记录所选版本，旧记录默认普通。暂停或撤权会隐藏已接取的超模版本，停止推进、交付和领奖，保留进度及已投入材料的记录。恢复授权后按原版本继续，外部时钟和领取期限不会暂停。再次接取时按当前权限选择。两个版本共用实例、次数、前置、互斥和权限。保存的是版本选择，具体参数由当前数据包提供。已有任务期间请保留旧定义和目标 ID。直接删除超模段会使在途变体不可用，恢复定义后才能继续。
+
+- `optional` 是额外物品目标列表，和必做目标合计最多 64 项，ID 不得重复。仅允许 `hold`、`acquire`、`craft`、`use`，不允许部分交付或计入已有获取量。卡片以 ◇ 标记，只记录进度，不乘倍率、不消耗、不改变完成率或必做顺序、不另发奖励。
+- `multiplier` 只调整物品目标数量，向上取整。可用 `"replacements":{"iron":{"id":"iron","title":"Copper","count":6,"target":{"type":"system:submit","item":{"items":"minecraft:copper_ingot"}}}}` 替换同名同类型物品目标，再按倍率计算。击杀、探索、外部目标和条件不变。
+- `reward`、`xp` 和 `settlement` 分别覆盖对应奖励或整组 Saturn 结算。费用必须手动确认。自动领取仅在完成瞬间尝试，满包或延迟领取时请手动领取。
+- `auto_submit:true` 只核验不消耗物品的提交目标（`consume:false`）。消耗材料或手动确认的计划仍需玩家操作。使用 `only:true` 配合 `requires` 在独立 ID 下提供可选支线。

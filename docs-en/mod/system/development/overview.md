@@ -18,18 +18,18 @@ The speech provider interfaces and the client recording and playback live in `sp
 | Minecraft / NeoForge | 26.1.2 / 26.1.2.130 |
 | ApricityUI | 1.3.3 |
 | Jupiter | CurseMaven 8569832 |
-| Saturn | 1.6.3 / CurseMaven 10624998; required on both client and server, providing CostTarget.display, Cost, module DataStorage, Codec utilities, compressed NBT files, player information views and the HUD editor |
+| Assistant Core / Evaluate | 1.0 / 1.0-beta.3 (Jar-in-Jar) |
+| Saturn | 1.7.0 / `-PsaturnJar=...`; required on both client and server, providing CostTarget.display, Cost, module DataStorage, Codec utilities, compressed NBT files, player information views and the HUD editor |
 | Simple Voice Chat | 2.6.26+26.1.2 / CurseMaven 9307181; optional client recording, compileOnly + localRuntime, not bundled into the release JAR |
 | Card JSON editor (standalone development tool) | Vite 8.3.6; Node.js ^20.19.0 or >=22.12.0, located in html/card-editor; not included in the mod JAR |
 | Gson | 2.13.2; the main project declares the dependency directly, Minecraft provides the runtime classes |
 | FTB Quests / Library / Teams | 26.1.2.8 / 26.1.2.9 / 26.1.2.4, optional compileOnly |
 | LangChain4J | Removed; the JDK HTTP gateway is used |
 | Local intent routing | `lexical-tfidf-v1`, JDK + existing Gson; no new third-party dependencies, native libraries or model files |
-| Artifact size limit | The full System JAR must not exceed 10,000,000 bytes, enforced by the `jar` task |
 
 AUI 1.2.9 splits layout state out of `RenderElement` into `LayoutState`. Card collapse and page refresh invalidate the layout through `Element.getLayout().invalidateLayoutSubtree()` and then commit the update through `AssistantPages.commit`.
 
-Player queries and cards use Saturn's `data.information.PlayerViews`, `PlayerInformation` and `InformationText`, and the display result type is `data.information.model.InformationEntry`. Queries still select the basic/status groups and the existing row allowlist and keep the limits of 32 rows and 256 characters per row; groups are resolved from the current world into Holders by ResourceKey, results are used directly through entry.value()/label()/tooltip(), and ordering and importance are read from the original row definitions. Saturn is a required dependency with a minimum version of 1.3.1; the notification position editor reuses its HUD framework and the world save uses its `NBT_COMPRESSED` entry point. The cost display API is included in release 1.3.1, available as `curse.maven:saturn-lib-1767455:9606807`. The version and the CurseMaven file ID are managed by `saturn_version` and `saturn_file_id` in `gradle.properties`, and dependency metadata uses the same minimum version.
+Saturn 1.7.0 supplies player views, HUD support, cost quotes and item matching. Pass `-PsaturnJar=...` with an empty `saturn_file_id` to use a local build. See [Overpowered Mode](../overpowered.md).
 
 The Agent mechanism and interfaces remain in `com.iafenvoy.system.agent`: engine, executors, context, the Module/Tool/Store/Journal contracts, routing and model calls. Concrete workflows and feature assembly live in `module/builtin`, MC business logic, binding and trade live in `assistant`, parameter results, persistence and resource loading live in `data`, and speech behavior and quest narration live in `speech`. Business DataStorage stays in `module/builtin/storage`, and the execution ledger implementation lives in `data/store`. General utilities, configuration, game screens, networking and the optional compatibility layer keep their corresponding packages; all code still shares the main source set and the Java 25 toolchain. For the detailed boundaries see [Package responsibilities and data flow](architecture.md) and [Functional modularity](modules.md).
 

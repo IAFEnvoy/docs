@@ -6,14 +6,16 @@ title: "系统"
 
 [原生任务、动态委托与数据包教程](./native-quests.md)
 
+[超模授权、生产托管与 Java 扩展](./overpowered.md)
+
 ## 适用版本
 
 | 项目 | 本文档对应版本 |
 | --- | --- |
-| 系统 | 1.0-beta.5（26.1.2 主开发分支） |
+| 系统 | 1.0-beta.8（26.1.2 主开发分支） |
 | Minecraft / Java | 26.1.2 / 25 |
 | NeoForge | 开发版本 26.1.2.130 |
-| 必装依赖 | Saturn 1.6.3、Jupiter、ApricityUI 1.3.3、Assistant Core 1.0。Evaluate 随 System 分发。 |
+| 必装依赖 | Saturn 1.7.0、ApricityUI 1.3.3。内嵌 Assistant Core 1.0 和 Evaluate 1.0-beta.3。 |
 | 可选依赖 | FTB Quests；语音录音可使用 Simple Voice Chat |
 
 | 版本分支 | 维护方式 | 同步情况 |

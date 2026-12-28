@@ -13,6 +13,7 @@ The `server` object that is written into a module definition, with `type` select
 | [`system:player`](./player.md) | Provides player profile queries and a host information card. |
 | [`system:items`](./items.md) | Queries items and recipe sources and builds item and source cards. |
 | [`system:signin`](./signin.md) | Provides sign-in, reward selection and reward crediting with optional shared valuation settings. |
+| [`system:commission`](./commission.md) | Accept item commissions, confirm deliveries and claim rewards. |
 | [`system:inbox`](./inbox.md) | Shows pending entitlements and performs item delivery. |
 | [`system:shop`](./shop.md) | Browses offers, previews the cost and purchases after confirmation. |
 | [`system:value_shop`](./value_shop.md) | Generates unlimited-stock shop offers in searches, up to the player's progression ceiling. |

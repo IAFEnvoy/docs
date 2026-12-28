@@ -17,8 +17,13 @@ sidebar_position: 10
 | `rewards` | ID、#tag 或混合数组 | 否 | 省略 | 可选签到奖励 ID、#tag 或混合数组。 |
 | `progression_profile` | [进度估值](../../data/progression-profile.md) ID | 否 | 使用 `offline` | 离线选择时优先使用该共享配置。内置模块引用 `system:default`。 |
 | `offline` | 对象 | 否 | P90、倍率 0.8～1.3、采集配方 | 未引用共享配置时，可内联 `percentile`、`lower_factor`、`upper_factor` 和 `recipes`。 |
+| `excluded_rewards` | ID 数组 | 否 | `[]` | 最多 4096 项，优先于本实例允许列表。 |
+| `overpowered_progression_profile` | 进度估值 ID | 否 | 无 | 设置后支持超模本地选包，内置引用 `system:overpowered_signin`。 |
+| `automatic` | 布尔 | 否 | `true` | 超模在线时自动签到。关闭仍可手动签到。 |
+| `rules.daily_cycle` | ID 数组 | 否 | `[]` | 普通模式按成功次数轮换，最多 366 项。指定奖励不可用时停止，不跳过。 |
+| `rules.milestones` | 数组 | 否 | `[]` | 最多 128 项，每项含唯一 `id`、`metric`（`total`、`streak`、`week` 或 `month`）、正整数 `target` 和 `reward`。 |
 
-选项省略时不添加此处的目录限制；显式空数组表示没有可选项。内置模块配置使用各自目录的 `#system:default`。所有启用同类配置的选项取并集，扣款与领取前再次检查权限。
+在系统界面输入 `/signin` 签到，或用 `/signin_status` 只查询。省略 `rewards` 不限制目录，空数组不允许任何奖励。提交时按当前实例复核奖励与条件。多个实例与模式共享每天一次的额度。更改服务器时区后，新旧时区都进入新日期才能再签。自动签到不补算离线日。
 
 ## JSON 示例
 

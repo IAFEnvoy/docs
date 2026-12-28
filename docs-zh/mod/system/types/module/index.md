@@ -13,6 +13,7 @@ sidebar_position: 0
 | [`system:player`](./player.md) | 提供玩家资料查询与宿主信息卡片。 |
 | [`system:items`](./items.md) | 查询物品和配方来源，生成物品与来源卡片。 |
 | [`system:signin`](./signin.md) | 提供签到、奖励选择及奖励入账，支持共享进度估值。 |
+| [`system:commission`](./commission.md) | 接取固定物品委托、确认交付和领取报酬。 |
 | [`system:inbox`](./inbox.md) | 展示待领取权益并执行物品交付。 |
 | [`system:shop`](./shop.md) | 浏览商品、预览费用并经确认购买。 |
 | [`system:value_shop`](./value_shop.md) | 在商城搜索按玩家进度定上限的无限出售商品。 |

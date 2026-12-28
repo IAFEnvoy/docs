@@ -6,14 +6,16 @@ System provides a configurable "system" assistant for Minecraft. Players can que
 
 [Native quests, dynamic commissions and data packs](./native-quests.md)
 
+[Overpowered Mode, production loops and Java integration](./overpowered.md)
+
 ## Applicable versions
 
 | Item | Version covered by this document |
 | --- | --- |
-| System | 1.0-beta.5 (26.1.2 main development branch) |
+| System | 1.0-beta.8 (26.1.2 main development branch) |
 | Minecraft / Java | 26.1.2 / 25 |
 | NeoForge | Development version 26.1.2.130 |
-| Required dependencies | Saturn 1.6.3, Jupiter, ApricityUI 1.3.3 and Assistant Core 1.0. Evaluate is bundled. |
+| Required dependencies | Saturn 1.7.0 and ApricityUI 1.3.3. Assistant Core 1.0 and Evaluate 1.0-beta.3 are bundled. |
 | Optional dependencies | FTB Quests; speech recording can use Simple Voice Chat |
 
 | Version branch | Maintenance | Sync status |
