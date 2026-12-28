@@ -360,7 +360,7 @@ body.ore-theme {margin:0;overflow:hidden;background:var(--ore-canvas);color:var(
 <div id="actor-visual">
 <div class="hint">工程外观 · 选择预设替换配置，留空沿用角色</div>
 <button class="button button-normal button-small" id="actor-skin" data-look='{"renderer":"npco:player_skin","settings":{"source":"viewer","arms":"wide"}}'>玩家</button>
-<button class="button button-normal button-small" id="actor-sheep" data-look='{"renderer":"npco:entity_renderer","settings":{"entity_type":"minecraft:sheep","visual_nbt":{"Color":3}}}'>羊</button>
+<button class="button button-normal button-small" id="actor-sheep" data-look='{"renderer":"npco:entity_renderer","settings":{"entity_type":"minecraft:sheep","nbt":{"Color":3}}}'>羊</button>
 <button class="button button-normal button-small" id="actor-villager" data-look='{"renderer":"npco:entity_renderer","settings":{"entity_type":"minecraft:villager"}}'>村民</button>
 <button class="button button-normal button-small" id="actor-geo" data-look='{"renderer":"npco:geckolib","settings":{"geometry":"example:guide","texture":"example:textures/guide.png"}}'>GeckoLib</button>
 <button class="button button-normal button-small" id="actor-clear" data-look="">沿用角色</button>
@@ -370,12 +370,8 @@ body.ore-theme {margin:0;overflow:hidden;background:var(--ore-canvas);color:var(
 <div class="option" style="display:none" data-kind="skin" data-path="settings.arms" data-type="text"><div class="hint">手臂</div><input id="look-arms" class="form-input" placeholder="wide / slim"></div>
 <div class="option" style="display:none" data-kind="skin" data-path="settings.profile" data-type="text"><div class="hint">玩家档案</div><input id="look-profile" class="form-input" placeholder="玩家名"></div>
 <div class="option" style="display:none" data-kind="skin" data-path="settings.texture" data-type="text"><div class="hint">皮肤纹理</div><input id="look-texture" class="form-input" placeholder="town:textures/guard.png"></div>
-<div class="option" style="display:none" data-kind="sheep" data-path="settings.visual_nbt.Color" data-type="int"><div class="hint">羊毛颜色</div><input id="look-color" class="form-input" placeholder="0 – 15"></div>
-<div class="option" style="display:none" data-kind="sheep" data-path="settings.visual_nbt.Sheared" data-type="bool"><div class="hint">已剪毛</div><input id="look-sheared" class="form-input" placeholder="true / false"></div>
-<div class="option" style="display:none" data-kind="sheep villager" data-path="settings.visual_nbt.Baby" data-type="bool"><div class="hint">幼年</div><input id="look-baby" class="form-input" placeholder="true / false"></div>
-<div class="option" style="display:none" data-kind="villager" data-path="settings.visual_nbt.Profession" data-type="text"><div class="hint">职业</div><input id="look-profession" class="form-input" placeholder="minecraft:farmer"></div>
-<div class="option" style="display:none" data-kind="villager" data-path="settings.visual_nbt.Type" data-type="text"><div class="hint">群系</div><input id="look-type" class="form-input" placeholder="minecraft:plains"></div>
-<div class="option" style="display:none" data-kind="villager" data-path="settings.visual_nbt.Level" data-type="int"><div class="hint">交易等级</div><input id="look-level" class="form-input" placeholder="1 – 5"></div>
+<div class="option" style="display:none" data-kind="entity" data-path="settings.entity_type" data-type="text"><div class="hint">实体类型</div><input id="look-entity-type" class="form-input" placeholder="minecraft:sheep"></div>
+<div class="option" style="display:none" data-kind="entity" data-path="settings.nbt" data-type="json"><div class="hint">实体 NBT 外观数据 · JSON compound</div><input id="look-nbt" class="form-input" placeholder='{"Color":3}'></div>
 <div class="option" style="display:none" data-kind="geo" data-path="settings.geometry" data-type="text"><div class="hint">模型</div><input id="look-geometry" class="form-input" placeholder="town:guide"></div>
 <div class="option" style="display:none" data-kind="geo" data-path="settings.texture" data-type="text"><div class="hint">纹理</div><input id="look-material" class="form-input" placeholder="town:textures/guide.png"></div>
 <div class="option" style="display:none" data-kind="geo" data-path="settings.animations.idle" data-type="text"><div class="hint">动画文件</div><input id="look-animation" class="form-input" placeholder="town:guide"></div>

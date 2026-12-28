@@ -12,7 +12,7 @@ Player skins, entity visuals and GeckoLib share this format. Visual equipment ha
 | Field | Description |
 | --- | --- |
 | `renderer` | Defaults to npco:player_skin and selects the settings format |
-| `settings` | Use entity_type and visual_nbt for mobs or arms and equipment for skins |
+| `settings` | Use entity_type and nbt for mobs or arms and equipment for skins |
 | `visual_scale` / `visual_offset` | Default scale 1 and zero offset vector |
 | `fallback` | Fallback appearance ID, avoid cycles |
 | `animation_map` | Maps gesture names to animations |
@@ -39,7 +39,7 @@ From the bundled harbor. Use your own namespace for a copy.
   "renderer": "npco:entity_renderer",
   "settings": {
     "entity_type": "minecraft:sheep",
-    "visual_nbt": {
+    "nbt": {
       "Color": 14,
       "Sheared": true
     }
@@ -60,5 +60,24 @@ From the bundled harbor. Use your own namespace for a copy.
   },
   "visual_scale": 1.0,
   "fallback": "harbor:lan_skin"
+}
+```
+
+
+## Entity appearance NBT
+
+The client recursively merges the optional `settings.nbt` JSON object into the temporary entity's default save. Lists are replaced, while unspecified compound fields keep their defaults. Use `npco:player_skin` for players. Omit UUID, position, passengers, inventory, teams and mod attachments. The settings are sent to clients, so keep private data out.
+
+Rename `visual_nbt` to `nbt` in old appearances. Use `Age: -24000` for baby sheep and villagers. Nest villager profession, type and level under `VillagerData` with lowercase keys. Modded entities must support client-side creation and loading their own save format.
+
+```json
+{
+  "renderer": "npco:entity_renderer",
+  "settings": {
+    "entity_type": "minecraft:villager",
+    "nbt": {
+      "VillagerData": {"profession": "minecraft:farmer", "level": 3}
+    }
+  }
 }
 ```

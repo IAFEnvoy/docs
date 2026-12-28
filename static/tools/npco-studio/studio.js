@@ -898,7 +898,7 @@
     function lookKind(look){
         const renderer=look.renderer??"npco:player_skin";
         return renderer==="npco:player_skin"?"skin":renderer==="npco:geckolib"?"geo":
-            renderer==="npco:entity_renderer"?String(look.settings?.entity_type??"").replace(/^minecraft:/,""):"";
+            renderer==="npco:entity_renderer"?"entity":"";
     }
     function setLook(raw){
         const look=raw?JSON.parse(raw):{};
@@ -911,7 +911,8 @@
             if(!visible)continue;
             const path=row.dataset.path.split(".");
             const input=row.querySelector("input");
-            input.value=path.reduce((obj,key)=>obj?.[key],look)??"";
+            const value=path.reduce((obj,key)=>obj?.[key],look);
+            input.value=value&&typeof value==="object"?JSON.stringify(value):value??"";
             lookFields.push({input,path,type:row.dataset.type,original:input.value});
         }
         $("actor-look").value=raw;
@@ -928,11 +929,12 @@
             if(!v||v===original)continue;
             if(lookKind(look)!==loadedKind)throw Error("渲染类型已变更，请先应用 JSON");
             const key=path.at(-1);
-            if(type==="bool" && !["true","false"].includes(v))throw Error(key+" 需要 true / false");
-            if(type==="int" && (!/^[0-9]+$/.test(v) || (key==="Color"?Number(v)>15:Number(v)<1||Number(v)>5)))
-                throw Error(key+" 超出范围");
             const target=path.slice(0,-1).reduce((obj,k)=>obj[k]??={},look);
-            target[key]=type==="bool"?v==="true":type==="int"?Number(v):v;
+            if(type==="json"){
+                const parsed=JSON.parse(v);
+                if(!parsed||typeof parsed!=="object"||Array.isArray(parsed))throw Error("NBT 外观数据需要 JSON object");
+                target[key]=parsed;
+            }else target[key]=v;
         }
         if(values[0])look.visual_scale=Number(values[0]);
         if("visual_scale" in look && !(Number.isFinite(look.visual_scale)&&look.visual_scale>0&&look.visual_scale<=16))

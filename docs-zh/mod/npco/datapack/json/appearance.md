@@ -12,7 +12,7 @@ sidebar_position: 3
 | 字段 | 说明 |
 | --- | --- |
 | `renderer` | 默认 npco:player_skin，按渲染器选择 settings 格式 |
-| `settings` | 生物模型填 entity_type 和 visual_nbt，皮肤可指定 arms 和装备 |
+| `settings` | 生物模型填 entity_type 和 nbt，皮肤可指定 arms 和装备 |
 | `visual_scale` / `visual_offset` | 默认 1 和三维零向量 |
 | `fallback` | 备用外观 ID，避免循环引用 |
 | `animation_map` | 把动作名映射到动画 |
@@ -39,7 +39,7 @@ sidebar_position: 3
   "renderer": "npco:entity_renderer",
   "settings": {
     "entity_type": "minecraft:sheep",
-    "visual_nbt": {
+    "nbt": {
       "Color": 14,
       "Sheared": true
     }
@@ -60,5 +60,24 @@ sidebar_position: 3
   },
   "visual_scale": 1.0,
   "fallback": "harbor:lan_skin"
+}
+```
+
+
+## 实体外观 NBT
+
+`settings.nbt` 是可选 JSON 对象。客户端将其递归合并到临时实体的默认存档。列表整体替换，未填的子字段保留默认值。玩家用 `npco:player_skin`。不要填 UUID、位置、乘客、背包、队伍或模组附件。配置会发给客户端，请勿包含私密数据。
+
+旧外观需手动将 `visual_nbt` 改为 `nbt`。羊和村民的幼年用 `Age: -24000`。村民的职业、群系和等级放在 `VillagerData` 下，键名用小写。模组实体需要能在客户端独立创建和读取存档，具体字段以实体自身实现为准。
+
+```json
+{
+  "renderer": "npco:entity_renderer",
+  "settings": {
+    "entity_type": "minecraft:villager",
+    "nbt": {
+      "VillagerData": {"profession": "minecraft:farmer", "level": 3}
+    }
+  }
 }
 ```
