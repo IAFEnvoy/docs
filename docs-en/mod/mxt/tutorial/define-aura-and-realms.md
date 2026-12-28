@@ -141,7 +141,7 @@ Each `realm_stage` file is one stage. A stage names exactly one aura, and `next_
       "operation": "add_value"
     }
   ],
-  "costs": [{"id": "example:qi", "amount": 50}],
+  "costs": [{"type": "saturn:resource", "resource": "example:qi", "amount": 50}],
   "auto_breakthrough": false
 }
 ```
@@ -155,10 +155,10 @@ Each `realm_stage` file is one stage. A stage names exactly one aura, and `next_
   "max_experience": 4000,
   "breakthrough": {
     "conditions": [
-      {"type": "mxt:resource_compare", "resource": "example:qi", "min": 200}
+      {"type": "saturn:resource_compare", "resource": "example:qi", "min": 200}
     ]
   },
-  "costs": [{"id": "example:qi", "amount": 200}],
+  "costs": [{"type": "saturn:resource", "resource": "example:qi", "amount": 200}],
   "auto_breakthrough": false
 }
 ```
@@ -167,6 +167,7 @@ Each `realm_stage` file is one stage. A stage names exactly one aura, and `next_
 // data/example/mxt/realm_stage/core_formation.json
 {
   "aura": "example:qi",
+  "breakthrough_exp": 4000,
   "max_experience": 8000,
   "passive_modifiers": [
     {

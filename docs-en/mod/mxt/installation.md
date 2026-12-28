@@ -14,14 +14,15 @@ MiXianTu is a NeoForge mod, so it installs like any other mod: set up a matching
 | Item | Requirement |
 |---|---|
 | Minecraft | `26.1.2` |
-| NeoForge | `26.1.2.99` or newer |
+| Java | `25` |
+| NeoForge | `26.1.2.130` or newer |
 | Side | Client and server (`BOTH`) |
 
 ## Dependencies {#dependencies}
 
 Jupiter, ApricityUI and Saturn are required dependencies and are **not** bundled inside the mod jar, so they have to be installed separately next to MiXianTu. Every other required dependency is packaged inside the MiXianTu jar through Jar-in-Jar and needs no manual download.
 
-Saturn is the library this mod builds on - abilities, triggers, actions and conditions, resources and the registry skeleton all live there - and the version you install is the authority.
+Saturn is the library this mod builds on - abilities, triggers, actions and conditions, resources and the registry skeleton all live there - see the [1.1 requirements](./release-1-1.md) before upgrading.
 
 | Dependency | Download |
 |---|---|

@@ -45,3 +45,5 @@ Merge these fields into the existing object in `data/example/mxt/realm_stage/fou
 3. While flying close to the ground, set the `example:qi` balance to 0. The next failed upkeep payment ends flight, and vanilla gravity takes over.
 
 See the [free flight configuration reference](../datapack/types/other/ability.md#free-flight).
+
+For other living entities, see [Free flight and NPCOverhaul](../java/free-flight.md).

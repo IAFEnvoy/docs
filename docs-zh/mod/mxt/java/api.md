@@ -9,6 +9,8 @@ description: 别的模组可以直接调用的运行时入口：读数据包注�
 
 本页列出供其他模组调用的运行时入口，包括注册表查询、灵气计算、技能执行与物品定义解析。定义、条件、行为和消耗等可由数据包表达的内容无需使用 Java。
 
+参见[通用御空与 NPCOverhaul 适配](./free-flight.md)和[无实体修炼模拟](./cultivation-chain.md)。
+
 使用 API 时应遵循以下约定：
 
 - **这些入口留在各自的模块包里**（`registry`、`util`、`runtime/*`、`data`），只有**要实现**的接口在 `com.iafenvoy.mxt.api`，见[接口](./interfaces/index.md)。

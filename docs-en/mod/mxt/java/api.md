@@ -9,6 +9,8 @@ description: "The runtime entry points another mod can call directly: reading da
 
 This page lists runtime entry points for other mods, including registry access, aura queries, ability execution and item-definition resolution. Definitions, conditions, actions and costs that can be expressed in datapacks do not require Java.
 
+See [Free flight and NPCOverhaul](./free-flight.md) and [Entity-free cultivation](./cultivation-chain.md).
+
 Three things up front:
 
   **These entry points stay in their own module packages** (`registry`, `util`, `runtime/*`, `data`); only the interfaces you are meant to **implement** live in `com.iafenvoy.mxt.api`, see [Interfaces](./interfaces/index.md).

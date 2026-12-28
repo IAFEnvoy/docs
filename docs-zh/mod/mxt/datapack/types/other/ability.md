@@ -89,6 +89,8 @@ hide_table_of_contents: true
 
 ## `mxt:free_flight` {#free-flight}
 
+玩家以外的生物需要外部控制器，见[通用御空](../../../java/free-flight.md)。`conditions` 是该类型的附加实体条件，默认通过，与能力通用的 `condition` 同时生效。
+
 `mxt:free_flight` 是被动能力。持有者在生存模式下从地面双击跳跃起飞或结束飞行，跳跃键上升，潜行键下降。首次起飞前需要接触地面。创造模式、旁观模式及其他来源已提供的创造飞行权限优先。骑乘、鞘翅滑翔、游泳时暂停肉身飞行。多个合格能力取 `priority` 最大的一项，同优先级取 ID 字典序最小的一项。
 
 ```json title="data/example/saturn/ability/free_flight.json"

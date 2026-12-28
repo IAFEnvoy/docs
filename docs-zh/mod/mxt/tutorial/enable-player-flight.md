@@ -45,3 +45,5 @@ title: 赋予飞行能力
 3. 在低空飞行时将 `example:qi` 余额设为 0。下一次扣费失败时会解除飞行，玩家按原版重力下落。
 
 查看[肉身飞行字段参考](../datapack/types/other/ability.md#free-flight)。
+
+要让其他生物使用同一份能力，参见[通用御空与 NPCOverhaul 适配](../java/free-flight.md)。

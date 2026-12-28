@@ -90,6 +90,8 @@ The fields of those six kinds, how they are written and how they are read are on
 
 ## `mxt:free_flight` {#free-flight}
 
+Other living entities need an [external controller](../../../java/free-flight.md). The optional `conditions` field adds an entity condition alongside the common ability `condition`. It defaults to true.
+
 `mxt:free_flight` is a passive ability. In Survival, double-tap jump to start or stop flying, hold jump to ascend, and hold sneak to descend. Touch the ground before first taking off. Creative, Spectator and creative-flight permission already provided by another source take precedence. Riding, elytra gliding and swimming suspend free flight. The highest eligible `priority` wins, with ties resolved by the lexicographically smallest ability ID.
 
 ```json title="data/example/saturn/ability/free_flight.json"

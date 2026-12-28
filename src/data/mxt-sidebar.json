@@ -11,6 +11,11 @@
         "en": "Installation"
       },
       {
+        "page": "release-1-1",
+        "zh": "1.1 更新与升级",
+        "en": "1.1 Release Notes"
+      },
+      {
         "page": "faq",
         "zh": "常见问题",
         "en": "FAQ"
@@ -956,6 +961,16 @@
         "page": "java/api",
         "zh": "公开 API",
         "en": "Public API"
+      },
+      {
+        "page": "java/free-flight",
+        "zh": "通用御空与 NPCOverhaul",
+        "en": "Free Flight and NPCOverhaul"
+      },
+      {
+        "page": "java/cultivation-chain",
+        "zh": "无实体修炼模拟",
+        "en": "Entity-Free Cultivation"
       },
       {
         "page": "java/interfaces/index",
