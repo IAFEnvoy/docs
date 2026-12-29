@@ -47,3 +47,7 @@ System samples the player's inventory, equipped items and, optionally, unlocked 
 ```
 
 Set `"progression_profile": "example:staged"` in each module definition. Without a profile reference, sign-in uses its inline `offline` settings, and unlimited selling uses the default P90 with an optional `ceiling_multiplier`. When a profile and `ceiling_multiplier` are both present, the latter overrides the upper multiplier for unlimited selling.
+
+## Item exchanges and recipe unlocks
+
+The default profile samples outputs of recipes the player has unlocked. Borrowing an item can unlock recipes that still count after the item is returned. The resulting percentile can rise or fall. Set `settings.recipes` to `false` to sample only the current inventory. Items can still change hands, so gate high-value rewards on the recipient’s own progress and set a cap for each stage.

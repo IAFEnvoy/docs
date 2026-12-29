@@ -146,7 +146,7 @@ Descriptor 的 `tools` 为必需工具，`optionalTools` 为可选只读工具 I
 
 助手输入框通过状态快照取得服务端注册表的指令候选。`HelpModule` 从同一注册表生成模块指令说明，FTBQ 未安装时不会显示任务指令。客户端界面切换、设置、历史和当前动作选择仍由客户端处理；它们的执行与补全共用本地指令表。
 
-游戏聊天的 `/system <instruction>` 使用通用参数节点转发给同一 Agent 指令解析器，补全实时读取注册表。平台的 `grant/revoke/reset`、`usage`、`routing/ask/simple/full` 已分别收进绑定、用量及核心功能的 `commands(root)`。新增 Agent 指令只改工作流声明；需要独立的 Brigadier 节点时由所属功能贡献。客户端本地指令、补全及 `/system settings` 也从客户端功能装配，扩展应避开已有别名。
+模块指令在助手输入框执行。需要原版聊天入口时，所属功能必须单独注册 Brigadier 节点。客户端本地指令及补全由客户端模块提供，扩展应避开已有别名。
 
 ## 请求、响应与类型分派
 
@@ -163,7 +163,7 @@ Descriptor 的 `tools` 为必需工具，`optionalTools` 为可选只读工具 I
 {"type":"system:preferences","history":true,"external":true}
 ```
 
-响应类型为 `system:reply`、`system:notice`、`system:open`、`system:binding`、`system:state` 和 `system:history`。状态与历史不占用卡片类型；历史恢复为只读，不播报、不执行按钮；历史条目按 `role` 判别，`assistant` 直接携带 `AgentResult` 对象，不再嵌套 JSON 字符串。回复关联请求 UUID，通知直接进入消息队列；导航携带 `CURRENT/SIMPLE/FULL`，绑定变更携带 `BOUND/REVOKED/INVALIDATED`。请求 ID 只作关联，不再传递 `bound/open/event/revoked` 等操作字符串。网络协议为 1，两端需一起更新。
+响应类型为 `system:reply`、`system:notice`、`system:open`、`system:binding`、`system:state` 和 `system:history`。状态与历史不占用卡片类型；历史恢复为只读，不播报、不执行按钮；历史条目按 `role` 判别，`assistant` 直接携带 `AgentResult` 对象，不再嵌套 JSON 字符串。回复关联请求 UUID，通知直接进入消息队列；导航携带 `CURRENT/SIMPLE/FULL`，绑定变更携带 `BOUND/REVOKED/INVALIDATED`。请求 ID 只作关联，不再传递 `bound/open/event/revoked` 等操作字符串。网络协议为 16，两端需一起更新。
 
 服务端请求和客户端响应使用 util.TypeDispatch 分派运行行为；控制动作和 NLS 事件使用 Map。卡片本身通过 buildCard 提供展示与播报，ClientCards 按 ID/版本处理 SHOW/REPLACE/REMOVE，不再登记按类型刷新或口播处理器。ReplyResponse 完成请求与是否含卡片无关；客户端跟踪页面归属和超时，迟到更新不能抢新页。详见[卡片数据流](https://github.com/IAFEnvoy/System-Mod/blob/master/docs/card-flow-design.md)。
 

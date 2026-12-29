@@ -67,4 +67,4 @@ AgentLifecycle.disconnected 和 accessChanged 在调用方线程执行，只用�
 
 关闭服务时按创建顺序的逆序释放：模块会话与工作者、任务口播、搜索、Agent 执行器/模型/玩家文件，最后数据库；某个资源关闭失败会记录日志并继续释放其他资源。创建中途失败也使用同一资源列表收尾。
 
-此次调整保持注册表 ID、持久化 Codec 字段、网络协议 1 和可选依赖的隔离方式。它改变 Java 类型路径和装配 API，其他 Java 扩展需要更新导入及构造调用。验证范围见[编译与验收](https://github.com/IAFEnvoy/System-Mod/blob/master/docs/testing.md)。
+此次调整保持注册表 ID、持久化 Codec 字段、网络协议 16 和可选依赖的隔离方式。它改变 Java 类型路径和装配 API，其他 Java 扩展需要更新导入及构造调用。验证范围见[编译与验收](https://github.com/IAFEnvoy/System-Mod/blob/master/docs/testing.md)。

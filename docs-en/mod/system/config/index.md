@@ -21,7 +21,7 @@ All configuration lives under `config/system/`. On first read, missing files are
 
 ## Editing and saving
 
-Client settings are all opened from `/system settings`, and are saved automatically once a change takes effect. When editing files directly, close the related screens first; the server reads the configuration on resource reload, and the client reads it on client resource reload; parameters that require rebuilding the runtime (for example the storage budget) still need a restart. `ConfigInstance.set(...)` marks the config dirty automatically, and saves are merged per tick; do not modify a snapshot in Java and forget to mark it.
+Client settings are all opened from the assistant’s `/settings` command, and are saved automatically once a change takes effect. When editing files directly, close the related screens first; the server reads the configuration on resource reload, and the client reads it on client resource reload; parameters that require rebuilding the runtime (for example the storage budget) still need a restart. `ConfigInstance.set(...)` marks the config dirty automatically, and saves are merged per tick; do not modify a snapshot in Java and forget to mark it.
 
 Configuration fields mostly use lenientOptionalFieldOf: a formatting error in a single item is treated as that field being absent, and a nested object failure may also fall back to that field's default value as a whole. This does not mean invalid values have taken effect; after editing, check the log and verify the settings.
 

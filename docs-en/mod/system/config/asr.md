@@ -15,7 +15,7 @@ File: `config/system/system-asr.json`. Side: **client**. A missing file is read 
 | `region` | String | no | `"shanghai"` | NLS region, `shanghai` by default. |
 | `autoSend` | Boolean | no | `false` | Send immediately after successful recognition; when off, the text is placed in the input box. |
 
-These credentials and the speech usage belong only to the current client and are not synced to the server. Prefer editing them in the speech tab of `/system settings`; settings are marked and saved automatically after being submitted. Closing a notification, confirming early or switching the speech session cancels the corresponding narration.
+These credentials and the speech usage belong only to the current client and are not synced to the server. Prefer editing them in the speech tab of the assistant’s `/settings` command; settings are marked and saved automatically after being submitted. Closing a notification, confirming early or switching the speech session cancels the corresponding narration.
 
 ## Bundled default file
 

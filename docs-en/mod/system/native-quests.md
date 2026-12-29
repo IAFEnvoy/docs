@@ -4,7 +4,7 @@ title: Native quests and dynamic commissions
 
 ## Quest cards
 
-For Minecraft 26.1.2, NeoForge and System 1.0-beta.8. Bind a system with `system:quest` enabled, then run `/system quests` to open the assistant's collection card. Native quests work without AI or FTB Quests. A pack must supply definitions. If the list is empty, check module access, visibility conditions and data pack loading logs.
+For Minecraft 26.1.2, NeoForge and System 1.0. Bind a system with `system:quest` enabled, then run `/system quests` to open the assistant's collection card. Native quests work without AI or FTB Quests. A pack must supply definitions. If the list is empty, check module access, visibility conditions and data pack loading logs.
 
 1. Enter keywords or filters in the quest search box, for example `source:system:quest state:active sort:progress`. Each page holds up to 12 entries. A blank search hides history by default.
 2. Narrow the results with `chapter:example:start` or `group:town`. Use `state:history` for past quests, `state:tracked` for pins and `state:expiring sort:deadline` for timed quests. Where a source provides distance, `state:nearby sort:distance` finds targets within 256 blocks.
@@ -128,9 +128,9 @@ Restore a consistent world snapshot while offline. Call `api.resetTimeline()` fo
 
 Keep the optional bridge enabled while migrating. No automatic conversion or synchronization of completion history is provided.
 
-## beta.8 integration and migration
+## 1.0 integration and migration
 
-Use Minecraft 26.1.2, Java 25, NeoForge 26.1.2.130, Saturn 1.7.0 and ApricityUI 1.3.3. Upgrade both ends for the new payload. Use `com.iafenvoy.system:System:1.0-beta.8` in Maven Local. Existing constructors and data defaults remain available. Update record patterns for QuestPolicy, QuestRun and QuestLifecycleOutput. Dynamic quest history is filtered on load. Back up the world, player storage, external ledger and intent directory together.
+Use Minecraft 26.1.2, Java 25, NeoForge 26.1.2.130, Saturn 1.7.0 and ApricityUI 1.3.3. Upgrade both ends for the new payload. Use `com.iafenvoy.system:System:1.0` in Maven Local. Existing constructors and data defaults remain available. Update record patterns for QuestPolicy, QuestRun and QuestLifecycleOutput. Dynamic quest history is filtered on load. Back up the world, player storage, external ledger and intent directory together.
 
 ### Read-only information
 

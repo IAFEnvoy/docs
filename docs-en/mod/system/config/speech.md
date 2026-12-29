@@ -22,7 +22,7 @@ File: `config/system/system-speech.json`. Side: **client**. A missing file is re
 | `questDescription` | Boolean | no | `false` | Narrate the filtered quest background, off by default. |
 | `notificationSoundEnabled` | Boolean | no | `true` | Sound when a notification is first expanded, at 75% of the narration volume. |
 
-These credentials and the speech usage belong only to the current client and are not synced to the server. Prefer editing them in the speech tab of `/system settings`; settings are marked and saved automatically after being submitted. Closing a notification, confirming early or switching the speech session cancels the corresponding narration.
+These credentials and the speech usage belong only to the current client and are not synced to the server. Prefer editing them in the speech tab of the assistant’s `/settings` command; settings are marked and saved automatically after being submitted. Closing a notification, confirming early or switching the speech session cancels the corresponding narration.
 
 ## Bundled default file
 

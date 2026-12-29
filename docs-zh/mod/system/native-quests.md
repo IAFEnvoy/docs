@@ -4,7 +4,7 @@ title: 原生任务与动态委托
 
 ## 任务卡片
 
-适用于 Minecraft 26.1.2、NeoForge 和 System 1.0-beta.8。绑定启用了 `system:quest` 的系统后，输入 `/system quests` 打开助手中的集合卡片。原生任务无需模型或 FTB Quests。数据包作者需提供任务定义，空列表时先检查模块、可见条件和数据包加载日志。
+适用于 Minecraft 26.1.2、NeoForge 和 System 1.0。绑定启用了 `system:quest` 的系统后，输入 `/system quests` 打开助手中的集合卡片。原生任务无需模型或 FTB Quests。数据包作者需提供任务定义，空列表时先检查模块、可见条件和数据包加载日志。
 
 1. 在任务搜索框输入关键词或组合筛选，例如 `source:system:quest state:active sort:progress`。每页最多 12 项。空查询默认隐藏历史记录。
 2. 用 `chapter:example:start` 或 `group:town` 缩小范围。用 `state:history` 查看历史，`state:tracked` 查看追踪，`state:expiring sort:deadline` 查看限时任务。来源提供距离时可用 `state:nearby sort:distance` 查找 256 格以内的目标。
@@ -128,9 +128,9 @@ targets.register(modBus);
 
 迁移期间可保留可选兼容模块。现有完成记录需要手动迁移，不会自动转换或同步。
 
-## beta.8 接入与迁移
+## 1.0 接入与迁移
 
-Minecraft 26.1.2，Java 25，NeoForge 26.1.2.130，Saturn 1.7.0，ApricityUI 1.3.3。两端同时更新 System。开发坐标为 `com.iafenvoy.system:System:1.0-beta.8`。保留 beta.7 坐标。新增字段可省略，旧构造器仍可调用。新增网络包需要同步升级，按 record 分量做模式匹配的代码要适配 QuestPolicy、QuestRun 和 QuestLifecycleOutput 的新增分量。旧任务卡历史和缓存会被过滤。升级前备份世界、玩家数据、外部账本及意图目录。
+Minecraft 26.1.2，Java 25，NeoForge 26.1.2.130，Saturn 1.7.0，ApricityUI 1.3.3。两端同时更新 System。开发坐标为 `com.iafenvoy.system:System:1.0`。新增字段可省略，旧构造器仍可调用。新增网络包需要同步升级，按 record 分量做模式匹配的代码要适配 QuestPolicy、QuestRun 和 QuestLifecycleOutput 的新增分量。旧任务卡历史和缓存会被过滤。升级前备份世界、玩家数据、外部账本及意图目录。
 
 ### 只读情报
 

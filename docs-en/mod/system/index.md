@@ -6,24 +6,20 @@ System provides a configurable "system" assistant for Minecraft. Players can que
 
 [Native quests, dynamic commissions and data packs](./native-quests.md)
 
-[Overpowered Mode, production loops and Java integration](./overpowered.md)
+[Overpowered Mode](./overpowered.md) · [Production loops](./production-loops.md)
 
 ## Applicable versions
 
 | Item | Version covered by this document |
 | --- | --- |
-| System | 1.0-beta.8 (26.1.2 main development branch) |
+| System | 1.0 release |
 | Minecraft / Java | 26.1.2 / 25 |
-| NeoForge | Development version 26.1.2.130 |
-| Required dependencies | Saturn 1.7.0 and ApricityUI 1.3.3. Assistant Core 1.0 and Evaluate 1.0-beta.3 are bundled. |
+| NeoForge | 26.1.2.130 or later |
+| Required dependencies | Saturn 1.7.0 and ApricityUI 1.3.3 |
+| Bundled | Assistant Core 1.0, Evaluate 1.0-beta.3 and CommonMark 0.32.0 |
 | Optional dependencies | FTB Quests; speech recording can use Simple Voice Chat |
 
-| Version branch | Maintenance | Sync status |
-| --- | --- | --- |
-| 26.1.2 (master) | Main development branch | Baseline for the features and data formats in this document |
-| 1.21.1 | Periodic sync | May lag several versions behind the main branch; features and fields follow the actual version of that branch |
-
-1.21.1 is not updated immediately with every change on the main branch. Check the installed version before using the new features or JSON fields below; do not apply the 26.1.2 dependency versions to 1.21.1.
+This release targets Minecraft 26.1.2. Check the corresponding branch for dependencies, features and data formats on other versions.
 
 :::info Extension of Saturn
 System is built on [Saturn](../../library/saturn/index.md): types such as abilities, costs, triggers, state storage and player information are provided by Saturn.
@@ -34,7 +30,7 @@ System is built on [Saturn](../../library/saturn/index.md): types such as abilit
 - Players: [Installation and getting started](./install.md), [Usage and configuration](./guides/usage.md), [Voice input](./guides/asr.md), [Voice narration](./guides/tts.md).
 - Server administrators: [AI permissions and modes](./guides/ai-modes.md), [Config files](./config/index.md), [Usage and cost](./guides/usage-statistics.md), [System coins and wallets](./guides/economy.md), [External APIs](./guides/external-apis.md).
 - Modpack authors: [Data definitions](./data/index.md), [Module types](./types/module/index.md), [Card templates](./cards/template.md), [Card nodes](./types/node/index.md).
-- Mod authors: [Agent and module extension](./development/agent.md), [Registries](./development/registries.md), [Card build events](./cards/overview.md).
+- Mod authors: [Development setup](./development/overview.md), [Agent and module extension](./development/agent.md), [Registries](./development/registries.md), [Card build events](./cards/overview.md).
 
 Data packs define the system name, available modules, rewards, offers, lottery pools and prompts; resource packs define card layouts, translations and images. Player and business state is handled by the server, and the client only displays snapshots and sends explicit button actions.
 

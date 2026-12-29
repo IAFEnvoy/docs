@@ -47,3 +47,7 @@ sidebar_position: 11
 ```
 
 在各自的模块定义中设置 `"progression_profile": "example:staged"`。未引用配置时，签到继续使用模块的 `offline`，无限出售继续使用默认 P90 和可选的 `ceiling_multiplier`。同时配置共享条目和 `ceiling_multiplier` 时，后者覆盖无限出售的上界倍率。
+
+## 物品交换与配方解锁
+
+默认配置会采样玩家已解锁的配方产物。借入物品可能解锁新配方，归还后这些配方仍参与估值，分位数可能上升或下降。若希望只统计当前库存，将 `settings.recipes` 设为 `false`。物品仍可转赠，建议为高价值奖励另设玩家本人的进度条件和阶段上限。
