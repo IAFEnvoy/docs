@@ -1,10 +1,11 @@
 ---
 title: Rules and targets
 description: Choose which rule applies when themes overlap.
-sidebar_position: 3
+slug: /mod/apricity-screens/rules
+sidebar_position: 1
 ---
 
-Place rules in `assets/<namespace>/apricity_screens/rules/*.json`. Each screen selects one primary rule. A replacement can also load a [shared panorama](./panorama.md). Higher priority wins, then higher pack precedence, then ascending rule ID. Ineligible rules are skipped. A layout failure restores the native screen.
+Place rules in `assets/<namespace>/apricity_screens/rules/*.json`. Each screen selects one primary rule. A replacement can also load a [shared panorama](../tutorial/panorama.md). Higher priority wins, then higher pack precedence, then ascending rule ID. Ineligible rules are skipped. A layout failure restores the native screen.
 
 |Field|Type / default|Purpose|
 |---|---|---|
@@ -14,10 +15,10 @@ Place rules in `assets/<namespace>/apricity_screens/rules/*.json`. Each screen s
 |`priority`|Integer, `0`|Larger numbers win|
 |`enabled`|Boolean, `true`|Set to `false` to skip|
 |`full_override`|Boolean, `false`|Only `replace` accepts `true`|
-|`adapter`|String, `auto`|[Adapter selection](./adapters.md)|
+|`adapter`|String, `auto`|[Adapter selection](../java/adapters.md)|
 |`shared_panorama`|Boolean, `false`|Draw the matching panorama behind a replacement|
 |`language_variants`|Map, `{}`|Map game language codes to page variants|
-|`palette`|Optional resource ID|[Client color provider](./panorama.md#styles)|
+|`palette`|Optional resource ID|[Client color provider](../tutorial/panorama.md#styles)|
 
 ## Rendering modes
 

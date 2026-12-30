@@ -39,6 +39,54 @@ Three things up front:
 | Compute an item's currency value | [`CurrencyValueService`](#currencyvalueservice) | `runtime.economy` |
 | Add a runtime item-use gesture | [`ItemUseCycle` / `ItemUseCycles`](#itemusecycles) | Saturn `api` / `runtime.hold` |
 
+## Extension hooks {#extensions}
+
+Register these listeners on the NeoForge game bus. Supply your own `applyEffect` callback.
+
+```java
+@SubscribeEvent
+public static void terminal(TerminalCultivationEvent event) {
+    if (event.realm.is(ResourceKey.create(MxtResourceKeys.REALM_STAGE, Identifier.parse("example:peak"))))
+        event.offer(1200);
+}
+
+@SubscribeEvent
+public static void pulse(FormationEvent.TickEffects event) {
+    if (!event.due(Identifier.parse("example:circle"), 40)) return;
+    applyEffect(event.getLevel(), event.getController());
+}
+```
+
+### Terminal cultivation
+
+`TerminalCultivationEvent` applies only to a validated terminal stage. The first finite positive offer in event priority order wins. Without one, progress stops. Read `aura`, `realm`, `cultivation` and `context` consistently on both sides. Avoid recursive queries and attachment writes. The cap applies to remaining room, progress writes, minor stages and previews. No successor is created. Static entity-free snapshots do not run this hook.
+
+### Formation lifecycle and materials
+
+Cancel `FormationEvent.Activate` during preflight. `Activated` follows payment, insertion and timestamping, before opening actions. On the 10-tick `TickEffects` beat, `due(id, ticks)` matches the first beat after each elapsed interval measured from activation. Use intervals of at least 10 ticks. Unloaded beats are skipped. Restoring a saved instance does not emit `Activated`. Filter with `is(id)`, `activatedAt()`, `ageTicks()` and `Deactivate.getReason()`. The preflight preview has no activation timestamp.
+
+Register once during setup. Run the returned `Runnable` to unsubscribe. Intervals range from 1 to 24000 ticks and default to the first full interval after activation. Pass `FormationIntervals.Origin.WORLD` before the callback for world time. Callbacks run on the server thread and skip unloaded ticks.
+
+```java
+Runnable unsubscribe = FormationEvents.register(Identifier.parse("example:circle"), 5,
+        event -> applyEffect(event.getLevel(), event.getController()));
+```
+
+Call `FormationWorldService.activateWithMaterials(level, pos, id, definition, resources, formula, owner, inventory, materials)` on the server thread with an owned, writable `Container` and a `List<ItemStack>`. Items and components must match exactly. Counts span slots and duplicate requirements accumulate. Only Saturn exact resource fees are supported. Preflight failure and cancellation leave materials untouched. Late payment failure restores changed slots. Notifications and opening actions run after commit and their external effects cannot be rolled back.
+
+### Custom brushes
+
+Implement `TalismanBrush` on an unstackable item. The default storage component and pigment tag work out of the box. Override `accepts`, `perPortion` and `capacity` as needed. For custom storage implement both `pigment` and `setPigment` and support stack copies and synchronization. Wire clicks to `BrushPigmentService.dipFromSlot` or `dipFromCarried`, or inherit the interactions from `TalismanBrushItem`.
+
+### Technique conflicts
+
+Call `setCanceled(true)` on the server-side `TechniqueActivationEvent` before payment to veto a focus switch or cast. An empty `getAbility()` indicates a focus switch. Saturn ability use emits one event for all matching learned grant sources in `getTechniques()`. Cancellation vetoes the entire cast even when other sources grant it.
+
+### Ongoing demand
+
+`OngoingConsumption.query(entity)` quotes cultivation, free flight and channelled skills on demand on the server. Contribute additional rates with `CollectConsumptionEvent.add(rate)`. Each entry in `rates()` gives a source ID, target kind and ID, amount and interval in ticks. Sum resources at 20 TPS with `perSecond(Kind.RESOURCE, id)`. Use `Kind.AURA` for ambient aura. Check `complete()` for pricing failures. Quotes never settle and exclude takeoff, regeneration and supply adjustments. Use `OngoingConsumption.formation(instance, definition, account, formula, supplied)` separately for the owner share after supply and stock.
+
+
 ## Reading data definitions {#definitions}
 
 ### `MxtDatapackRegistries` {#mxtdatapackregistries}

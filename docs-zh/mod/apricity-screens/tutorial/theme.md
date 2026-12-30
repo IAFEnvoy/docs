@@ -1,10 +1,11 @@
 ---
 title: 制作第一个主题
 description: 将原版主菜单按钮绑定到 HTML 页面。
-sidebar_position: 2
+slug: /mod/apricity-screens/theme
+sidebar_position: 1
 ---
 
-把[示例资源包](./index.md)解压到 `resourcepacks` 下的新文件夹，确保 `pack.mcmeta` 位于该文件夹根目录。停用 ZIP 版本，在文件夹内新增以下两个 UTF-8 文件。
+把[示例资源包](../index.md)解压到 `resourcepacks` 下的新文件夹，确保 `pack.mcmeta` 位于该文件夹根目录。停用 ZIP 版本，在文件夹内新增以下两个 UTF-8 文件。
 
 ## 匹配主菜单
 
@@ -46,6 +47,8 @@ body {margin:0; width:100vw; height:100vh; color:#effdf9; background-color:#1128
 
 优先使用翻译键。`#0` 表示第一个控件，`image` 匹配图片按钮，`edit` 匹配输入框。编号优先于其他键。如果多个控件使用同一个键，请用 [F8](./debug.md) 查看编号。不要在 HTML 中重复声明相同的动作键。
 
-使用自包含的 HTML 和内联 CSS。加载器拒绝脚本、外链样式表、内嵌框架、`@import` 和 `aui-mouse-events`。每份规则或页面上限为 512 KiB。加载器跳过服务器资源包，请只使用可信的本地资源包。
+使用内联 CSS 或[本地样式表](./composition.md)。加载器拒绝脚本、外链样式表、内嵌框架、`@import` 和 `aui-mouse-events`。每份规则或页面上限为 512 KiB。加载器跳过服务器资源包，请只使用可信的本地资源包。
 
 [让多个菜单共用天空盒背景](./panorama.md)。删去 `title.html` 中 `body` 的纯色背景，即可露出下层景色。
+
+按属性名查阅[特殊 data 属性速查](./data-attributes.md)。

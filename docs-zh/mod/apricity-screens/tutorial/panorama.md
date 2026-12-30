@@ -1,6 +1,7 @@
 ---
 title: 共享天空盒与页面过渡
-sidebar_position: 3.5
+slug: /mod/apricity-screens/panorama
+sidebar_position: 2
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';

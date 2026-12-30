@@ -10,9 +10,9 @@ Apricity Screens lets client resource packs move Minecraft buttons, panels and i
 
 ## Requirements
 
-This guide covers Apricity Screens **1.0-beta.2** for Minecraft **26.1.2**. On the client, use NeoForge **26.1.2.130** or a later compatible build and ApricityUI **1.3.3-fix.1** or later. Themes do not change server inventory data.
+This guide covers Apricity Screens **1.0-beta.4** for Minecraft **26.1.2**. On the client, use NeoForge **26.1.2.130** or a later compatible build and ApricityUI **1.3.3-fix.1** or later. Themes do not change server inventory data.
 
-## Try the example
+## Try the container example
 
 <a href={useBaseUrl('/resources/apricity-screens/workbench-26.1.2.zip')} download data-no-link-preview>Download the inventory and furnace pack</a>
 
@@ -26,7 +26,14 @@ Only these two screens change. The main menu and creative inventory stay the sam
 
 ## Next steps
 
-- [Share a panorama across menus](./panorama.md)
-- [Create a title theme](./theme.md) or check [rules and targets](./rules.md).
-- [Lay out slots and gauges](./containers.md) or [adapt another mod](./adapters.md).
-- [Inspect a screen and restore native controls](./debug.md).
+### Tutorials
+
+[Create a theme](./tutorial/theme.md), [share a panorama](./tutorial/panorama.md) or [lay out slots](./tutorial/containers.md). For content pages, [compose a list](./tutorial/composition.md) and [add interactions](./tutorial/interaction.md). Check the [data attribute reference](./tutorial/data-attributes.md) and [F8 inspection guide](./tutorial/debug.md) when troubleshooting.
+
+### JSON Data Formats
+
+Use [rules and targets](./json/rules.md) to change an existing screen. For a new page with a hotkey, see [screen definitions and Fieldnotes](./json/screens.md). Keep a roster in [list data](./json/lists.md) so authors can update it independently.
+
+### Java API
+
+[Register data and extensions](./java/extensions.md) or [adapt a modded screen](./java/adapters.md).

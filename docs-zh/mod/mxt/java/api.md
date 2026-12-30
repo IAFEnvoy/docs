@@ -39,6 +39,54 @@ description: 别的模组可以直接调用的运行时入口：读数据包注�
 | 算一件物品的货币价值 | [`CurrencyValueService`](#currencyvalueservice) | `runtime.economy` |
 | 添加一种运行期长按用途 | [`ItemUseCycle` / `ItemUseCycles`](#itemusecycles) | Saturn `api` / `runtime.hold` |
 
+## 附属模组扩展入口 {#extensions}
+
+以下事件订阅 NeoForge 游戏事件总线。示例中的 `applyEffect` 由附属实现。
+
+```java
+@SubscribeEvent
+public static void terminal(TerminalCultivationEvent event) {
+    if (event.realm.is(ResourceKey.create(MxtResourceKeys.REALM_STAGE, Identifier.parse("example:peak"))))
+        event.offer(1200);
+}
+
+@SubscribeEvent
+public static void pulse(FormationEvent.TickEffects event) {
+    if (!event.due(Identifier.parse("example:circle"), 40)) return;
+    applyEffect(event.getLevel(), event.getController());
+}
+```
+
+### 终境修炼
+
+`TerminalCultivationEvent` 只对已验证链上没有后继的境界发出。按事件优先级取第一个有限正数，未提供上限时停止积累。监听器可读取 `aura`、`realm`、`cultivation`、`context`，两端应给出一致结果，勿在事件内回调修为查询或修改附件。剩余空间、修为写入、小境界切分和突破预览使用该上限。没有新的突破目标，无实体静态快照不执行动态扩展。
+
+### 阵法与材料
+
+`FormationEvent.Activate` 是可取消的预检。`Activated` 在付费、入表和记录激活时间之后、开阵动作之前发出。`TickEffects` 每 10 刻检查一次，`due(id, ticks)` 从激活时刻算起，在一个周期过去后的首个节拍命中，周期至少 10 刻。卸载期间不补发，重载已有阵法不会再发 `Activated`。通过 `is(id)`、`activatedAt()`、`ageTicks()` 和 `Deactivate.getReason()` 筛选；预检时尚未记录激活时间。
+
+精确周期可在初始化时注册一次，返回的 `Runnable` 调用 `run()` 即可退订。默认从激活后第一个完整周期起算，周期支持 1 至 24000 刻。第四参数重载的第三个参数可传 `FormationIntervals.Origin.WORLD`。回调在服务端线程执行，卸载期间不补发。
+
+```java
+Runnable unsubscribe = FormationEvents.register(Identifier.parse("example:circle"), 5,
+        event -> applyEffect(event.getLevel(), event.getController()));
+```
+
+服务端调用 `FormationWorldService.activateWithMaterials(level, pos, id, definition, resources, formula, owner, inventory, materials)`。传入可直接写入的自有 `Container` 和 `List<ItemStack>`，按物品及组件精确匹配，数量可跨槽，重复要求累计。仅支持 Saturn 可精确支付的资源费用。预检失败或取消不扣材料，最终扣费失败恢复已改槽位。成功通知及开阵动作在提交后执行，外部副作用不在回滚范围内。
+
+### 自定义符笔
+
+单件物品实现 `TalismanBrush`。默认沿用内置组件和颜料标签。可覆盖 `accepts`、`perPortion` 和 `capacity`。自定义存储同时实现 `pigment` 和 `setPigment`，保证复制与同步。直接实现接口时由物品接入 `BrushPigmentService.dipFromSlot` 或 `dipFromCarried`；继承 `TalismanBrushItem` 可沿用点击交互。
+
+### 功法互斥
+
+服务端监听 `TechniqueActivationEvent` 并调用 `setCanceled(true)` 可阻止付款及切换或施放。`getAbility()` 为空表示主修切换。技能施放按 Saturn 已授来源匹配，多个已学功法共同授予同一技能时只发布一次，`getTechniques()` 返回全部匹配项。取消会阻止该次技能使用，即使还有其他来源。
+
+### 持续消耗
+
+`OngoingConsumption.query(entity)` 在服务端按需报价，涵盖修炼、御空和持续施法。通过 `CollectConsumptionEvent.add(rate)` 补充外部来源。`rates()` 按定义 ID、目标类型、目标 ID、每期数量和间隔刻列出。`perSecond(Kind.RESOURCE, id)` 按 20 TPS 汇总资源，`Kind.AURA` 单独统计环境灵气。检查 `complete()` 排除报价失败。结果不扣费，不含起飞费、自然恢复或实际分配折扣。阵法另用 `OngoingConsumption.formation(instance, definition, account, formula, supplied)` 查询给定供给和库存下的维护余额。
+
+
 ## 数据定义读取 {#definitions}
 
 ### `MxtDatapackRegistries` {#mxtdatapackregistries}

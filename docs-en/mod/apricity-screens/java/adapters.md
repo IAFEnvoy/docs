@@ -1,12 +1,13 @@
 ---
 title: Modded screens
 description: Choose a generic adapter or register a custom meter on the client.
-sidebar_position: 5
+slug: /mod/apricity-screens/adapters
+sidebar_position: 2
 ---
 
 ## Resource pack authors
 
-Open the machine, press [F8](./debug.md) and copy the full class name into `target`. Replace the example class below with the actual class. Create `assets/example/apricity_screens/pages/machine.html` using the [container example](./containers.md) and the machine’s own slot indices.
+Open the machine, press [F8](../tutorial/debug.md) and copy the full class name into `target`. Replace the example class below with the actual class. Create `assets/example/apricity_screens/pages/machine.html` using the [container example](../tutorial/containers.md) and the machine’s own slot indices.
 
 ```json title="assets/example/apricity_screens/rules/machine.json"
 {

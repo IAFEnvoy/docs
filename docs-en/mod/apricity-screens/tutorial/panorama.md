@@ -1,6 +1,7 @@
 ---
 title: Shared panoramas and transitions
-sidebar_position: 3.5
+slug: /mod/apricity-screens/panorama
+sidebar_position: 2
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';

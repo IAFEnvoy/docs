@@ -1,12 +1,13 @@
 ---
 title: Container layouts
 description: Move a furnace slot, style a grid and display live progress.
-sidebar_position: 4
+slug: /mod/apricity-screens/containers
+sidebar_position: 3
 ---
 
-Open `assets/example/apricity_screens/pages/furnace.html` in the [sample pack](./index.md). Its rule uses `minecraft:furnace`, `replace` and `full_override: true`. Move the output from `left:132px` to `left:144px`, reload with `F3+T` and take out a finished item. The menu still uses slot `2`.
+Open `assets/example/apricity_screens/pages/furnace.html` in the [sample pack](../index.md). Its rule uses `minecraft:furnace`, `replace` and `full_override: true`. Move the output from `left:132px` to `left:144px`, reload with `F3+T` and take out a finished item. The menu still uses slot `2`.
 
-![Furnace with the fuel gauge and smelting percentage](./furnace.webp)
+![Furnace with the fuel gauge and smelting percentage](../furnace.webp)
 
 ## Panel and slots
 
@@ -50,8 +51,10 @@ With `data-slot-origin="panel"`, slot positions are offsets from the panel. Keep
 
 ## Text and meters
 
-`data-bind` refreshes text at most ten times per second. Bind `screen:title`, `container:inventory`, `container:slots`, `container:rows` (row-based storage), `furnace:progress` (percentage), `brewing:ticks`, `brewing:fuel` or `anvil:cost`.
+`data-bind` refreshes text at most twenty times per second. Bind `screen:title`, `container:inventory`, `container:slots`, `container:rows` (row-based storage), `furnace:progress` (percentage), `brewing:ticks`, `brewing:fuel` or `anvil:cost`.
 
 `data-meter` accepts `furnace:progress`, `furnace:fuel`, `brewing:progress` and `brewing:fuel`. Set `data-track` and `data-fill` on the element. Bars fill rightward unless `data-direction="up"` is present.
 
 On an enchanting table, reserve 108 × 57 units starting at panel offset `(60, 14)` for the three choices. On an anvil, use `data-action="edit"` to position the rename field.
+
+Find individual fields in the [data attribute reference](./data-attributes.md).

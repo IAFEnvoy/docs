@@ -27,7 +27,7 @@ hide_table_of_contents: true
 
 `tick` 与 `interval` 的范围完全一样，区别只在节流：按维护周期跑就写 `mxt:tick`，要另一个节奏就写自带 `interval_ticks` 的模块。**两条边都要自己认**：只作用于实体的模块（`mxt:attack` / `mxt:buff` / `mxt:send_message`）在"阵法自身"那一趟什么都不做，只作用于阵法自身的模块（`mxt:particle`）在逐实体那一趟什么都不做。
 
-**`interval_ticks` 是全部四个会节流的模块共有的字段**（`attack` / `buff` / `send_message` / `particle`），单位是 **tick**：必须是 **10 的倍数**（写别的数整个定义加载失败），最小 `10`、最大 `24000`。阵法每 **10 tick** 一拍，而维护费、`mxt:tick` 与实体进出的判定按 **20 tick** 的维护周期算——**显示器可以比账单跑得细**，这个字段就是为此存在的。相位取自**世界时钟**而不是模块自己的计数器，所以同一座阵法里的每个实体、以及同一份定义的多座阵法，都**在同一拍一起跑**——把间隔调大不会让一座阵法里的几个人轮流收到消息。
+`interval_ticks` 接受 `1..24000` 的整数。`attack`、`buff`、`pull`、`send_message` 和 `particle` 默认采用 `interval_origin: "world"`，按世界时间整除触发。改为 `"activation"` 时从激活后第一个完整周期开始执行。例如间隔 5 刻时在阵龄 5、10、15 刻执行。维护与 `mxt:tick` 每 20 刻执行，进出检测每 10 刻执行。
 
 ### 上下文 {#上下文}
 
@@ -66,7 +66,7 @@ hide_table_of_contents: true
 | `attribute_to_owner` | Boolean | `true` | 把**第一位阵主**（名单首位，即当初立阵的那位）记成加害者 |
 | `effects` | 数组 | `[]` | 每周期施加的状态效果，字段与 `mxt:apply_effect` 完全一致：`effect` / `duration_ticks` / `amplifier` |
 | `target_condition` | `EntityCondition` | 恒真 | 对**目标实体**的额外筛选（只打亡灵、只打玩家之类），在敌我判断之后求值 |
-| `interval_ticks` | Integer，10 的倍数 `10..24000` | `20` | 每多少 tick 打一次（`20` = 一个维护周期） |
+| `interval_ticks` | Integer `1..24000` | `20` | 每多少 tick 打一次（`20` = 一个维护周期） |
 
 ```json
 {"type": "mxt:attack", "damage": 8, "damage_type": "minecraft:lightning_bolt"}
@@ -88,7 +88,7 @@ hide_table_of_contents: true
 | --- | --- | --- | --- |
 | `abilities` | 技能 id 或 `#标签`的列表 | `[]` | 授予匹配实体的技能 |
 | `target` | Enum | `all` | 模块作用于哪些实体：`all`、`allies` 或 `owner` |
-| `interval_ticks` | Integer，10 的倍数 `10..24000` | `20` | 每多少 tick 重新授予一次 |
+| `interval_ticks` | Integer `1..24000` | `20` | 每多少 tick 重新授予一次 |
 
 ```json
 {"type": "mxt:buff", "abilities": ["example:blessing"], "target": "allies"}
@@ -230,7 +230,7 @@ FTB Chunks 已安装且其全局保护未停用时，视为存在生效的领地
 | --- | --- | --- | --- |
 | `shape` | 图形 id | **必填** | 画哪一份图形，指向 [`formation_shape`](../../json/formation_shape.md)。本体自带 `mxt:five`（环 + 五角星）、`mxt:six`（环 + 两个三角）、`mxt:eight`（环 + 两个方框）。 |
 | `duration_ticks` | Integer `0..24000` | `0` | 从立阵起用多少 tick 把图形画完；`0` 表示不画动画，第一次收到就是完整的 |
-| `interval_ticks` | Integer，10 的倍数 `10..24000` | `10` | 每多少 tick 发一次心跳（默认就是每一拍）。它只决定服务端多久确认一次「还在渲染」、以及同时对齐一次进度，**不决定画面流畅度** |
+| `interval_ticks` | Integer `1..24000` | `10` | 每多少 tick 发一次心跳（默认就是每一拍）。它只决定服务端多久确认一次「还在渲染」、以及同时对齐一次进度，**不决定画面流畅度** |
 | `display_distance` | Double `1..4096` | 不写＝跟视距 | 阵列半径之外最多再多远还发图形（格）。写小了就是把显示范围压窄，写大了不生效——超过视距的那部分地面客户端本来就没有区块 |
 
 ```json
@@ -259,7 +259,7 @@ FTB Chunks 已安装且其全局保护未停用时，视为存在生效的领地
 | `message` | 文本 | **必填** | 字符串按翻译键读，对象按完整文本组件读 |
 | `channel` | Enum | `chat` | `chat` 发到聊天栏，`action_bar` 发到物品栏上方的动作栏 |
 | `recipients` | `EntityCondition` | 恒真 | 对**每个被覆盖的实体**逐一判定，不成立就不发给他 |
-| `interval_ticks` | Integer，10 的倍数 `10..24000` | `20` | 每多少 tick 发一次 |
+| `interval_ticks` | Integer `1..24000` | `20` | 每多少 tick 发一次 |
 
 ```json
 {"type": "mxt:send_message", "message": "example.array.warning", "channel": "action_bar"}

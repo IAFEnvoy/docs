@@ -1,10 +1,11 @@
 ---
 title: 规则与界面目标
 description: 确定多份主题之间的生效顺序。
-sidebar_position: 3
+slug: /mod/apricity-screens/rules
+sidebar_position: 1
 ---
 
-规则放在 `assets/<namespace>/apricity_screens/rules/*.json`。每个界面选取一条主规则，替换页面还可以加载[共享天空盒](./panorama.md)。先比较 `priority`，数值大者优先；再比较资源包优先级，最后按规则 ID 升序选择。不符合条件的规则会跳过。选中后若布局失败，则恢复原界面。
+规则放在 `assets/<namespace>/apricity_screens/rules/*.json`。每个界面选取一条主规则，替换页面还可以加载[共享天空盒](../tutorial/panorama.md)。先比较 `priority`，数值大者优先；再比较资源包优先级，最后按规则 ID 升序选择。不符合条件的规则会跳过。选中后若布局失败，则恢复原界面。
 
 |字段|类型与默认值|作用|
 |---|---|---|
@@ -14,10 +15,10 @@ sidebar_position: 3
 |`priority`|整数，`0`|数值越大越优先|
 |`enabled`|布尔值，`true`|设为 `false` 跳过该规则|
 |`full_override`|布尔值，`false`|仅 `replace` 可以设为 `true`|
-|`adapter`|字符串，`auto`|[适配器选择](./adapters.md)|
+|`adapter`|字符串，`auto`|[适配器选择](../java/adapters.md)|
 |`shared_panorama`|布尔值，`false`|在替换页面下绘制匹配的天空盒|
 |`language_variants`|映射，`{}`|将游戏语言代码映射为页面变体|
-|`palette`|可选资源 ID|[客户端配色提供器](./panorama.md#styles)|
+|`palette`|可选资源 ID|[客户端配色提供器](../tutorial/panorama.md#styles)|
 
 ## 绘制模式
 

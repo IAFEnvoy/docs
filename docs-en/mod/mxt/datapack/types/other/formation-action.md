@@ -27,7 +27,7 @@ Every module is offered four beats, and which of them it answers is its own choi
 
 `tick` and `interval` cover exactly the same ground and differ only in throttling: write `mxt:tick` to run on the upkeep period, and one of the modules that carries its own `interval_ticks` for any other rhythm. **Both sides have to be recognised by the module**: a module that only works on entities (`mxt:attack` / `mxt:buff` / `mxt:send_message`) does nothing on the array's own pass, and one that only works on the array (`mxt:particle`) does nothing on the per-entity pass.
 
-**`interval_ticks` is a field shared by all four throttled modules** (`attack` / `buff` / `send_message` / `particle`); its unit is **ticks**, it must be a **multiple of 10** (any other value fails the whole definition), and it runs from `10` to `24000`. A formation takes a beat every **10 ticks**, while the upkeep bill, `mxt:tick` and the enter/exit check are counted in the **20-tick** upkeep period — a display being allowed to refresh faster than the array pays is exactly why this field exists. The phase comes from the **world clock** rather than a counter kept per module, so every entity inside one formation — and every formation running one definition — runs **on the same beat**; a larger interval never makes the people inside one formation receive a message in turn.
+`interval_ticks` accepts integers from 1 to 24000. `attack`, `buff`, `pull`, `send_message` and `particle` default to `interval_origin: "world"` and fire on multiples of the interval in world time. With `"activation"`, the first pulse follows one full interval. An interval of 5 fires at ages 5, 10 and 15. Upkeep and `mxt:tick` run every 20 ticks. Entry and exit checks run every 10 ticks.
 
 ### The context {#the-context}
 
@@ -66,7 +66,7 @@ Attacks entities inside the radius.
 | `attribute_to_owner` | Boolean | `true` | Credits the **first owner** (the head of the list, the one who raised the formation) as the attacker |
 | `effects` | Array | `[]` | Status effects applied each period; the fields are exactly those of `mxt:apply_effect`: `effect` / `duration_ticks` / `amplifier` |
 | `target_condition` | `EntityCondition` | always true | An extra filter on the **target entity** (undead only, players only, …), evaluated after the friend-or-foe decision |
-| `interval_ticks` | Integer, a multiple of 10, `10..24000` | `20` | How often to strike, in ticks (`20` = one upkeep period) |
+| `interval_ticks` | Integer `1..24000` | `20` | How often to strike, in ticks (`20` = one upkeep period) |
 
 ```json
 {"type": "mxt:attack", "damage": 8, "damage_type": "minecraft:lightning_bolt"}
@@ -88,7 +88,7 @@ Grants abilities to entities inside the radius.
 | --- | --- | --- | --- |
 | `abilities` | List of ability IDs or `#tags` | `[]` | Abilities granted to matching entities |
 | `target` | Enum | `all` | Which entities the module applies to: `all`, `allies` or `owner` |
-| `interval_ticks` | Integer, a multiple of 10, `10..24000` | `20` | How often to re-grant, in ticks |
+| `interval_ticks` | Integer `1..24000` | `20` | How often to re-grant, in ticks |
 
 ```json
 {"type": "mxt:buff", "abilities": ["example:blessing"], "target": "allies"}
@@ -230,7 +230,7 @@ Draws a formation's figure with particles: the figure is one [`formation_shape`]
 | --- | --- | --- | --- |
 | `shape` | Figure id | **required** | Which figure to draw, naming a [`formation_shape`](../../json/formation_shape.md). The mod ships `mxt:five` (ring plus pentagram), `mxt:six` (ring plus two triangles) and `mxt:eight` (ring plus two squares). |
 | `duration_ticks` | Integer `0..24000` | `0` | How many ticks the figure takes to draw itself from the moment the array was raised; `0` skips the animation and the first order already carries the whole figure |
-| `interval_ticks` | Integer, a multiple of 10, `10..24000` | `10` | How often a keep-alive is sent, in ticks (the default is every beat). It only decides how often the server confirms "still drawing" and re-aligns the progress, **not how smooth the picture is** |
+| `interval_ticks` | Integer `1..24000` | `10` | How often a keep-alive is sent, in ticks (the default is every beat). It only decides how often the server confirms "still drawing" and re-aligns the progress, **not how smooth the picture is** |
 | `display_distance` | Double `1..4096` | unset follows the view distance | How far past the array's own radius the figure is still sent, in blocks. A smaller value narrows what is drawn; a larger one changes nothing, because the client has no chunks out there anyway |
 
 ```json
@@ -259,7 +259,7 @@ Sends a message to the players a formation covers.
 | `message` | Text | **required** | A string is read as a translation key, an object as a full text component |
 | `channel` | Enum | `chat` | `chat` puts it in the chat log, `action_bar` above the hotbar |
 | `recipients` | `EntityCondition` | always true | Asked **per covered entity**; when it does not hold, that entity is not told |
-| `interval_ticks` | Integer, a multiple of 10, `10..24000` | `20` | How often to send, in ticks |
+| `interval_ticks` | Integer `1..24000` | `20` | How often to send, in ticks |
 
 ```json
 {"type": "mxt:send_message", "message": "example.array.warning", "channel": "action_bar"}

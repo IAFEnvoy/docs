@@ -1,12 +1,13 @@
 ---
 title: 适配其他模组
 description: 选择通用适配器，或在客户端注册自定义进度条。
-sidebar_position: 5
+slug: /mod/apricity-screens/adapters
+sidebar_position: 2
 ---
 
 ## 资源包作者
 
-打开机器界面，按 [F8](./debug.md) 查看完整类名，用它替换下例中的 `target`。参考[容器示例](./containers.md)编写 `assets/example/apricity_screens/pages/machine.html`，槽位编号以实际机器为准。
+打开机器界面，按 [F8](../tutorial/debug.md) 查看完整类名，用它替换下例中的 `target`。参考[容器示例](../tutorial/containers.md)编写 `assets/example/apricity_screens/pages/machine.html`，槽位编号以实际机器为准。
 
 ```json title="assets/example/apricity_screens/rules/machine.json"
 {

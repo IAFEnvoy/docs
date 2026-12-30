@@ -1,10 +1,11 @@
 ---
 title: Your first theme
 description: Bind native title buttons to an HTML page.
-sidebar_position: 2
+slug: /mod/apricity-screens/theme
+sidebar_position: 1
 ---
 
-Extract the [example pack](./index.md) into a new folder under `resourcepacks`. Keep `pack.mcmeta` at its root. Disable the ZIP copy and add these two UTF-8 files to the folder.
+Extract the [example pack](../index.md) into a new folder under `resourcepacks`. Keep `pack.mcmeta` at its root. Disable the ZIP copy and add these two UTF-8 files to the folder.
 
 ## Match the title screen
 
@@ -46,6 +47,8 @@ Enable the folder pack and return to the title screen. Open **Options** and go b
 
 Prefer translation keys. `#0` means the first widget, `image` an image button and `edit` a text field. Numbered matches take precedence. Use [F8](./debug.md) to distinguish widgets sharing a key. Do not repeat an action key in HTML.
 
-Use self-contained HTML and inline CSS. Scripts, external stylesheet links, iframes, `@import` and `aui-mouse-events` are rejected. Rules and pages are each limited to 512 KiB. Server packs are skipped. Use trusted local packs only.
+Use inline CSS or a [local stylesheet](./composition.md). Scripts, external stylesheet links, iframes, `@import` and `aui-mouse-events` are rejected. Rules and pages are each limited to 512 KiB. Server packs are skipped. Use trusted local packs only.
 
 [Share a panorama across menus](./panorama.md). Remove the solid body background from `title.html` so the scenery shows through.
+
+Find individual fields in the [data attribute reference](./data-attributes.md).

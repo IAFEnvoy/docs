@@ -1,12 +1,13 @@
 ---
 title: 容器布局
 description: 移动熔炉槽位、设置网格样式并显示实时进度。
-sidebar_position: 4
+slug: /mod/apricity-screens/containers
+sidebar_position: 3
 ---
 
-打开[示例资源包](./index.md)中的 `assets/example/apricity_screens/pages/furnace.html`。对应规则使用 `minecraft:furnace`、`replace` 和 `full_override: true`。将输出槽的 `left:132px` 改成 `left:144px`，按 `F3+T` 重载后取出成品。位置变了，菜单中的槽位编号仍是 `2`。
+打开[示例资源包](../index.md)中的 `assets/example/apricity_screens/pages/furnace.html`。对应规则使用 `minecraft:furnace`、`replace` 和 `full_override: true`。将输出槽的 `left:132px` 改成 `left:144px`，按 `F3+T` 重载后取出成品。位置变了，菜单中的槽位编号仍是 `2`。
 
-![带燃料条和烧炼百分比的熔炉](./furnace.webp)
+![带燃料条和烧炼百分比的熔炉](../furnace.webp)
 
 ## 面板与槽位
 
@@ -50,8 +51,10 @@ slot, slot-grid {display:block;position:absolute;width:16px;height:16px;}
 
 ## 文字与进度条
 
-`data-bind` 每秒最多刷新十次文字。可以绑定 `screen:title`（标题）、`container:inventory`（物品栏译名）、`container:slots`（槽位总数）、`container:rows`（箱子等储物界面的行数）、`furnace:progress`（烧炼百分比）、`brewing:ticks`（剩余酿造刻）、`brewing:fuel`（燃料余量）或 `anvil:cost`（铁砧费用）。
+`data-bind` 每秒最多刷新二十次文字。可以绑定 `screen:title`（标题）、`container:inventory`（物品栏译名）、`container:slots`（槽位总数）、`container:rows`（箱子等储物界面的行数）、`furnace:progress`（烧炼百分比）、`brewing:ticks`（剩余酿造刻）、`brewing:fuel`（燃料余量）或 `anvil:cost`（铁砧费用）。
 
 `data-meter` 支持 `furnace:progress`、`furnace:fuel`、`brewing:progress`、`brewing:fuel`。在元素上用 `data-track` 与 `data-fill` 设置底色和填充色。默认向右填充，`data-direction="up"` 改为向上填充。
 
 附魔台需从面板内 `(60, 14)` 起为三个选项预留 108 × 57 的区域。铁砧使用 `data-action="edit"` 定位重命名输入框。
+
+按属性名查阅[特殊 data 属性速查](./data-attributes.md)。
