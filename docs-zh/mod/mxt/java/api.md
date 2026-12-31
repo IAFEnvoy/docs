@@ -83,7 +83,7 @@ if (preview.advanced() > 0) {
 - 用 `CultivationAdvance.lastApplied(server, memberId)` 核对实际落档。仅在 `receipt.advanced() > 0` 时比较标记的 `operation()`、`member()` 和 `end()` 与请求的两个 UUID 和 `receipt.end()`。部分推进取实际终点。标记随离线会话保存，在 Resume 前复制到玩家。普通逐刻修炼、预览和重放不改标记。旧档或无可读会话及在线玩家时可能为空。后续成功推进会覆盖标记，缺失或不匹配时请核查存档，勿自动补发。
 - `advanced()` 是实际推进刻数，`end()` 是首个未结算刻。按灵气 ID 读取 `progress()` 修为变化，按资源 ID 读取 `resources()` 净变化与 `fees()` 实付费用。净变化已扣费，不要二次扣除。只按最终回执处理外部消耗。
 - `stop()` 标记首个中断原因。资源不足时整刻回退，遇到突破或雷劫不自动处理。每次调用最多模拟 4096 刻，遇到 `BATCH_LIMIT` 可从回执终点继续。环境与属性按调用时的快照计算，不推进世界、实体或其他系统的计时器。
-- 只自动支付 Saturn 资源费用。需要现场公共灵气分配时返回 `SHARED_POOL`。物品费用、非空动作或外部选择返回 `CHOICE`，不使用手持物、背包或悬浮物品。监听 `CultivationAdvanceEvent` 可按 `cultivator.playerId()` 和 `logicalTick` 取消当前刻。预览也触发该事件，监听器和自定义条件应只读且可重复计算。
+- 只自动支付 Saturn 资源费用。需要现场公共灵气分配时返回 `SHARED_POOL`。物品费用、非空动作或外部选择返回 `CHOICE`，不使用手持物、背包或悬浮物品。监听 `CultivationAdvanceEvent` 可按 `event.getCultivator().playerId()` 和 `event.getLogicalTick()` 取消当前刻。预览也触发该事件，监听器和自定义条件应只读且可重复计算。
 
 ### 终境修炼
 
