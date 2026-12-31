@@ -14,6 +14,7 @@ The mod itself provides framework items, slots, commands and interaction; the ac
 | Meet the items the mod ships | [Built-in Items](./items.md) |
 | Look up keybinds, the wheel and paging | [Keys and Wheel](./keys-and-wheel.md) |
 | Place the HUD, read the bars and open the character panel | [HUD and Panels](./hud.md) |
+| Meditate, log out and check your gains | [Cultivation and Offline Retreats](./offline-cultivation.md) |
 | Use the Spirit Crafting Table, display stands and Curios slots | [Workstations, Display Stands and Slots](./workstations.md) |
 | Brew pills, draw talismans and refill pigment | [Alchemy and the Brush](./brush-and-pigment.md) |
 | Look up Rift Anchor placement and editing controls | [Rifts](./rift.md) |

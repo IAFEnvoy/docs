@@ -47,13 +47,13 @@ Problems that only show up when a formula is evaluated — a name no variable pr
 
 ## Can I Make My Own Content Pack and Distribute It? {#can-i-make-my-own-content-pack-and-distribute-it}
 
-You can build content packs on this framework, and distributing them is not restricted in any way.
+Yes. You can make and distribute your own content packs. Check that you have permission to redistribute the textures, sounds and other assets you include.
 
-:::warning License
+MiXianTu uses [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html), which allows commercial use. Follow the license notice and corresponding source requirements when distributing the mod or a modified version. If you modify the mod and players interact with that version over a network, prominently offer them a way to obtain its corresponding source free of charge.
 
-The mod's code and assets are **All Rights Reserved**, and commercial distribution (such as a paid server) requires extra permission — see LICENSE for details.
+## Does cultivation continue after logout?
 
-:::
+If you leave while cultivating, the retreat can continue while the server ticks. A closed single-player world or a paused or stopped server earns no progress. See [Cultivation and Offline Retreats](./player-guide/offline-cultivation.md).
 
 ## Where Can I Edit Datapacks Without Writing JSON by Hand? {#where-can-i-edit-datapacks-without-writing-json-by-hand}
 
