@@ -57,6 +57,34 @@ public static void pulse(FormationEvent.TickEffects event) {
 }
 ```
 
+### 加速修炼 {#cultivation-advance}
+
+在逻辑服务端线程调用。每名玩家的逻辑时间从 0 开始，在线和离线的正常修炼每处理一刻都前进 1。加速额外推进修炼，不修改世界时间。传入的两个 ID 均为 UUID。
+
+```java
+import com.iafenvoy.mxt.runtime.cultivation.CultivationAdvance;
+import com.iafenvoy.mxt.runtime.cultivation.CultivationAdvance.Request;
+```
+
+```java
+var state = CultivationAdvance.query(server, memberId).orElseThrow();
+long from = state.cursor();
+var request = new Request(operationId, memberId, from, Math.addExact(from, 200L));
+var preview = CultivationAdvance.preview(server, request);
+if (preview.advanced() > 0) {
+    var result = CultivationAdvance.settle(server, request);
+    long actualTicks = result.advanced();
+}
+```
+
+- `query` 在玩家不在线且没有离线会话时返回空。状态包含是否在线、是否修炼、修炼方式、雷劫状态、各路线的当前境界、从 0 开始的小境序号、下一境、突破阈值、剩余容量、阻塞原因和资源余额。
+- 请求使用成员逻辑时间的左闭右开区间。预览不占用时间，不产生回执。结算按当前状态重新计算，只有 `from == cursor` 才能开始。普通修炼已推进时会返回 `STALE_INTERVAL`，起点超前返回 `GAP`。
+- **首次结算前保存整个请求**。重启后用 `CultivationAdvance.receipt(server, request)` 查询，或重放原请求。操作 UUID、成员 UUID、起止时间全部相同才视作重试。重试直接返回原回执，包括零推进的业务中断。请勿重新读取游标拼装重试。多人共用操作 UUID 时按成员独立结算。
+- 用 `CultivationAdvance.lastApplied(server, memberId)` 核对实际落档。仅在 `receipt.advanced() > 0` 时比较标记的 `operation()`、`member()` 和 `end()` 与请求的两个 UUID 和 `receipt.end()`。部分推进取实际终点。标记随离线会话保存，在 Resume 前复制到玩家。普通逐刻修炼、预览和重放不改标记。旧档或无可读会话及在线玩家时可能为空。后续成功推进会覆盖标记，缺失或不匹配时请核查存档，勿自动补发。
+- `advanced()` 是实际推进刻数，`end()` 是首个未结算刻。按灵气 ID 读取 `progress()` 修为变化，按资源 ID 读取 `resources()` 净变化与 `fees()` 实付费用。净变化已扣费，不要二次扣除。只按最终回执处理外部消耗。
+- `stop()` 标记首个中断原因。资源不足时整刻回退，遇到突破或雷劫不自动处理。每次调用最多模拟 4096 刻，遇到 `BATCH_LIMIT` 可从回执终点继续。环境与属性按调用时的快照计算，不推进世界、实体或其他系统的计时器。
+- 只自动支付 Saturn 资源费用。需要现场公共灵气分配时返回 `SHARED_POOL`。物品费用、非空动作或外部选择返回 `CHOICE`，不使用手持物、背包或悬浮物品。监听 `CultivationAdvanceEvent` 可按 `cultivator.playerId()` 和 `logicalTick` 取消当前刻。预览也触发该事件，监听器和自定义条件应只读且可重复计算。
+
 ### 终境修炼
 
 `TerminalCultivationEvent` 只对已验证链上没有后继的境界发出。按事件优先级取第一个有限正数，未提供上限时停止积累。监听器可读取 `aura`、`realm`、`cultivation`、`context`，两端应给出一致结果，勿在事件内回调修为查询或修改附件。剩余空间、修为写入、小境界切分和突破预览使用该上限。没有新的突破目标，无实体静态快照不执行动态扩展。
@@ -335,6 +363,16 @@ public interface QualityProvider {
 ### `AbilityService` {#abilityservice}
 
 `com.iafenvoy.saturn.runtime.ability` 提供 `AbilityService` 与 `AbilityActivationService`。服务端的轮盘和脚本通过后者受理激活，施放、持续动作与消耗由 Saturn 结算。技能类型、授予来源与运行接口见 [Saturn 开发 API](../../../library/saturn/development/api.md) 和[技能类型](../../../library/saturn/types/ability.md)。MiXianTu 的数据包可额外配置[元素亲和](../datapack/json/ability_affinity.md)。
+
+### 暂停闭关与确认恢复
+
+在 NeoForge 游戏事件总线上监听以下事件，用 `event.cultivator.playerId()` 识别玩家。
+
+- 取消 `OfflineCultivationEvent.BeforeTick` 只暂停这一刻的普通离线修炼。该会话不分配灵气、不扣费、不增加收益和游标。冻结期间每刻取消，解除后自然继续。显式加速另由 `CultivationAdvanceEvent` 控制。
+- `OfflineCultivationEvent.BeforeResume` 在写入玩家前触发。`event.sessionId` 是会话 UUID，`event.lastApplied` 是待恢复快照的可选加速凭据。此时修炼对象指向在线玩家。
+- 取消恢复会保留原会话，停止该成员的普通修炼和新加速。重登和重启都不会自动解除。原有 `Resume` 在实际应用后触发。
+
+在服务端线程确认数据安全后，用 `OfflineCultivationService.deferredSession(server, memberId)` 查找待确认会话。核对编号后调用 `OfflineCultivationService.retryResume(player, sessionId)`。仅当前在线玩家和匹配的会话可重试，重试再次触发恢复前事件。返回 `true` 表示已应用。
 
 ## 伤害 {#damage}
 

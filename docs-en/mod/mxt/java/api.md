@@ -57,6 +57,34 @@ public static void pulse(FormationEvent.TickEffects event) {
 }
 ```
 
+### Accelerated cultivation {#cultivation-advance}
+
+Call on the logical server thread. Each member's clock starts at zero and advances once per normal online or offline cultivation tick. Acceleration adds cultivation ticks without changing world time. Both IDs are UUIDs.
+
+```java
+import com.iafenvoy.mxt.runtime.cultivation.CultivationAdvance;
+import com.iafenvoy.mxt.runtime.cultivation.CultivationAdvance.Request;
+```
+
+```java
+var state = CultivationAdvance.query(server, memberId).orElseThrow();
+long from = state.cursor();
+var request = new Request(operationId, memberId, from, Math.addExact(from, 200L));
+var preview = CultivationAdvance.preview(server, request);
+if (preview.advanced() > 0) {
+    var result = CultivationAdvance.settle(server, request);
+    long actualTicks = result.advanced();
+}
+```
+
+- `query` returns empty when neither a connected player nor an offline session exists. The state includes online and active flags, method, tribulation, resource balances and routes with current realm, zero-based minor stage, next realm, breakthrough threshold, remaining capacity and barriers.
+- Use a half-open interval on the member's clock. Preview reserves nothing and writes no receipt. Settlement recomputes against current state and requires `from == cursor`. Normal ticks can invalidate an earlier preview with `STALE_INTERVAL`. A future start returns `GAP`.
+- **Save the full request before settlement**. After restart use `CultivationAdvance.receipt(server, request)` or replay it unchanged. Operation, member and both endpoints form the retry key. Retries return the original receipt even for a blocked zero-tick result. Never reconstruct a retry from the latest clock. Members sharing an operation settle independently.
+- Check the saved state with `CultivationAdvance.lastApplied(server, memberId)`. For `receipt.advanced() > 0`, compare `operation()`, `member()` and `end()` with the two request UUIDs and `receipt.end()`, including partial progress. The offline session stores the stamp and copies it to the player before Resume. Normal ticks, previews and retries leave it unchanged. Older saves or unavailable players and sessions may return empty. Later advances replace the stamp. Investigate a missing or mismatched stamp before granting anything again.
+- `advanced()` counts accepted ticks and `end()` identifies the first unprocessed tick. `progress()` is signed progress by aura ID. `resources()` is signed net change and `fees()` is the actual payment by resource ID. Fees are already deducted. Base external charges on the final receipt.
+- `stop()` identifies the first interruption. An unaffordable tick is discarded in full. Breakthroughs and tribulations require separate handling. Each call simulates up to 4096 ticks. Continue at the receipt endpoint after `BATCH_LIMIT`. Environment and attributes are snapshots. Other timers do not advance.
+- Only Saturn resource costs are paid automatically. Shared aura requires live allocation and returns `SHARED_POOL`. Item costs, nonempty actions and external choices return `CHOICE`. No held, floating or inventory items are consumed. Cancel `CultivationAdvanceEvent` based on `cultivator.playerId()` and `logicalTick` to block a tick. Listeners and custom predicates must be read-only and repeatable as previews also run them.
+
 ### Terminal cultivation
 
 `TerminalCultivationEvent` applies only to a validated terminal stage. The first finite positive offer in event priority order wins. Without one, progress stops. Read `aura`, `realm`, `cultivation` and `context` consistently on both sides. Avoid recursive queries and attachment writes. The cap applies to remaining room, progress writes, minor stages and previews. No successor is created. Static entity-free snapshots do not run this hook.
@@ -335,6 +363,16 @@ See the [Reincarnation Java API](../../reincarnation/java.md#api) for lifespan a
 ### `AbilityService` {#abilityservice}
 
 `com.iafenvoy.saturn.runtime.ability` provides `AbilityService` and `AbilityActivationService`. The wheel and server scripts use the activation service. Saturn handles casting, channelled actions and payment. See the [Saturn Development API](../../../library/saturn/development/api.md) and [Ability Types](../../../library/saturn/types/ability.md) for type, grant and runtime contracts. MiXianTu data packs can also configure [element affinity](../datapack/json/ability_affinity.md).
+
+### Pausing and approving offline cultivation
+
+Listen on the NeoForge game event bus. Identify the player with `event.cultivator.playerId()`.
+
+- Cancel `OfflineCultivationEvent.BeforeTick` each frozen tick to skip ordinary offline cultivation, shared aura allocation, costs, gains and cursor movement for that member. Explicit acceleration has its own `CultivationAdvanceEvent`.
+- `OfflineCultivationEvent.BeforeResume` runs before applying the snapshot. Read the session UUID from `event.sessionId` and its optional acceleration stamp from `event.lastApplied`. The cultivator represents the connected player.
+- Cancellation holds the snapshot and blocks normal cultivation and new acceleration for that member across reconnects and restarts. The existing `Resume` event runs after application.
+
+On the server thread, inspect `OfflineCultivationService.deferredSession(server, memberId)`. Once safe, verify the ID and call `OfflineCultivationService.retryResume(player, sessionId)`. Only the connected player and matching session can retry. The retry fires the cancellable event again and returns `true` only after application.
 
 ## Damage {#damage}
 
